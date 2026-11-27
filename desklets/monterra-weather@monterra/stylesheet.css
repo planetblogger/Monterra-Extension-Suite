@@ -1,0 +1,136 @@
+/* Monterra Weather – card in the Monterra style.
+   Background, symbol and highlight colours come from the desklet (they follow the accent
+   colour, the theme and the opacity setting); everything else lives here.
+   Variants: .mw-accent (white on the accent), .mw-accent-dark-text (yellow), .mw-light, .mw-dark
+
+   Typography like Monterra: Inter, semibold numerals with tabular figures.
+
+   SCALING: the desklet sets the card's font-size (13 px × "Scale" setting). All sizes below
+   are in em, so the whole card grows sharp and evenly – text is rendered at the new size,
+   nothing is blown up as a picture. Only hairlines (borders, divider) stay at 1 px.
+   Note: em refers to the element's own font-size (labels) or the inherited 13 px (boxes). */
+
+.mw-card {
+  font-family: "Inter", "Inter Variable", "Ubuntu", sans-serif;
+  font-feature-settings: "tnum", "cv11";
+  border-radius: 1.5385em;                       /* 20 px */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  margin: 0.3077em 0.9231em 1.7692em 0.9231em;  /* 4 12 23 12 px free space for the shadow */
+  padding: 1.0769em 1.2308em 1.0769em 1.2308em;  /* 14 / 16 px */
+}
+.mw-small  { width: 10.3077em; height: 10.7692em; }   /* 134 × 140 px */
+.mw-medium { width: 23.0769em; }                      /* 300 px */
+.mw-large  { width: 23.0769em; }
+
+/* ---------------------------------------------------------------- text */
+.mw-city {
+  font-size: 1.0385em;                           /* 13.5 px */
+  font-weight: 600;
+  letter-spacing: 0.0074em;
+}
+.mw-temp {
+  font-size: 3.3846em;                           /* 44 px */
+  font-weight: 600;
+  letter-spacing: -0.0341em;                     /* −1.5 px */
+}
+.mw-small .mw-temp { font-size: 2.9231em; }      /* 38 px */
+.mw-large .mw-temp { font-size: 3.6923em; }      /* 48 px */
+.mw-cond {
+  font-size: 0.9615em;                           /* 12.5 px */
+  font-weight: 600;
+  margin-top: 0.16em;
+}
+.mw-hilo {
+  font-size: 0.9231em;                           /* 12 px */
+  font-weight: 500;
+}
+.mw-details {
+  font-size: 0.8846em;                           /* 11.5 px */
+  font-weight: 500;
+  margin-top: 0.3478em;
+}
+.mw-hint {
+  text-align: center;
+  font-size: 0.8846em;
+  font-weight: 500;
+  margin-top: 0.2609em;
+}
+
+.mw-main-icon  { margin: 0 0 0.3077em 0; }
+.mw-small-icon { margin-bottom: 0.3846em; }
+.mw-message-icon { margin: 0.7692em 0 0.4615em 0; }
+
+/* ---------------------------------------------------------------- hourly */
+.mw-line {
+  height: 1px;
+  margin: 0.7692em 0 0.6923em 0;
+}
+.mw-hour { spacing: 0.3077em; }
+.mw-hour-time {
+  font-size: 0.8846em;                           /* 11.5 px */
+  font-weight: 500;
+}
+.mw-now { font-weight: 700; }
+.mw-hour-temp {
+  font-size: 1em;                                /* 13 px */
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- daily */
+.mw-days { spacing: 0.5385em; }
+.mw-day  { spacing: 0.6154em; }
+.mw-day-name {
+  font-size: 1em;
+  font-weight: 600;
+  width: 3.5385em;                               /* 46 px */
+}
+.mw-day-iconbox { width: 5.0769em; spacing: 0.3077em; }
+.mw-pop {
+  font-size: 0.8462em;                           /* 11 px */
+  font-weight: 600;
+}
+.mw-day-min, .mw-day-max {
+  font-size: 1em;
+  font-weight: 600;
+  width: 2.6154em;                               /* 34 px */
+  text-align: right;
+}
+.mw-day-min { font-weight: 500; }
+.mw-track {
+  width: 7.3846em;                               /* 96 px – must match BAR_W in desklet.js */
+  height: 0.3846em;                              /* 5 px */
+  border-radius: 0.3846em;
+}
+.mw-now-dot {
+  border-radius: 0.6154em;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.30);
+}
+
+/* ---------------------------------------------------------------- variants */
+.mw-accent StLabel { color: #ffffff; }
+.mw-accent .mw-dim  { color: rgba(255, 255, 255, 0.72); }
+.mw-accent .mw-pop  { color: rgba(255, 255, 255, 0.85); }
+.mw-accent .mw-line { background-color: rgba(255, 255, 255, 0.24); }
+.mw-accent .mw-track { background-color: rgba(255, 255, 255, 0.22); }
+
+.mw-accent-dark-text { border: 1px solid rgba(0, 0, 0, 0.08); }
+.mw-accent-dark-text StLabel { color: #1d1d1f; }
+.mw-accent-dark-text .mw-dim  { color: rgba(29, 29, 31, 0.62); }
+.mw-accent-dark-text .mw-pop  { color: rgba(29, 29, 31, 0.75); }
+.mw-accent-dark-text .mw-line { background-color: rgba(0, 0, 0, 0.12); }
+.mw-accent-dark-text .mw-track { background-color: rgba(0, 0, 0, 0.12); }
+
+.mw-light { border: 1px solid rgba(0, 0, 0, 0.08); }
+.mw-light StLabel { color: #1d1d1f; }
+.mw-light .mw-dim  { color: rgba(29, 29, 31, 0.56); }
+.mw-light .mw-pop  { color: rgba(29, 29, 31, 0.56); }
+.mw-light .mw-line { background-color: rgba(0, 0, 0, 0.09); }
+.mw-light .mw-track { background-color: rgba(0, 0, 0, 0.08); }
+
+.mw-dark { border: 1px solid rgba(255, 255, 255, 0.10); }
+.mw-dark StLabel { color: #f2f2f7; }
+.mw-dark .mw-dim  { color: rgba(242, 242, 247, 0.58); }
+.mw-dark .mw-pop  { color: rgba(242, 242, 247, 0.58); }
+.mw-dark .mw-line { background-color: rgba(255, 255, 255, 0.12); }
+.mw-dark .mw-track { background-color: rgba(255, 255, 255, 0.12); }

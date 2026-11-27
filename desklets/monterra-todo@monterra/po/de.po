@@ -1,0 +1,174 @@
+# Monterra To-Do – de
+msgid ""
+msgstr ""
+"Project-Id-Version: monterra-todo@monterra 1.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+msgid "Accent colour – card in the accent colour"
+msgstr "Akzentfarbe – Karte in der Akzentfarbe"
+
+msgid "All done"
+msgstr "Alles erledigt"
+
+msgid "Appearance"
+msgstr "Darstellung"
+
+msgid "Automatic (from the theme)"
+msgstr "Automatisch (vom Theme)"
+
+msgid "Automatic takes the accent colour of the Monterra theme (blue with other themes)."
+msgstr "„Automatisch“ übernimmt die Akzentfarbe des Monterra-Themes (bei anderen Themes Blau)."
+
+msgid "Background opacity"
+msgstr "Deckkraft des Hintergrunds"
+
+msgid "Blue"
+msgstr "Blau"
+
+msgid "Brown"
+msgstr "Braun"
+
+msgid "Click the circle to tick a task off, double-click a task to edit it. Enter saves and starts the next task, Esc cancels."
+msgstr "Kreis anklicken zum Abhaken, Aufgabe doppelklicken zum Bearbeiten. Eingabe speichert und beginnt die nächste Aufgabe, Esc bricht ab."
+
+msgid "Completed tasks are hidden."
+msgstr "Erledigte Aufgaben sind ausgeblendet."
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Graphite"
+msgstr "Graphit"
+
+msgid "Green"
+msgstr "Grün"
+
+msgid "Grey"
+msgstr "Grau"
+
+msgid "Indigo"
+msgstr "Indigo"
+
+msgid "Larger"
+msgstr "Größer"
+
+msgid "Leave empty for \"To-Do\". Several lists: add the widget more than once."
+msgstr "Leer lassen für „To-Do“. Mehrere Listen: das Widget mehrfach hinzufügen."
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "List"
+msgstr "Liste"
+
+#, no-c-format
+msgid "Makes the whole widget larger or smaller, e.g. 150–200 % on 4K screens without display scaling. Quicker: Ctrl + mouse wheel over the widget, or right-click → Larger / Smaller."
+msgstr "Macht das ganze Widget größer oder kleiner, z. B. 150–200 % auf 4K-Bildschirmen ohne Anzeigeskalierung. Schneller: Strg + Mausrad über dem Widget oder Rechtsklick → Größer / Kleiner."
+
+msgid "Monterra To-Do"
+msgstr "Monterra To-Do"
+
+msgid "Monterra – light or dark card, follows the theme"
+msgstr "Monterra – helle oder dunkle Karte, folgt dem Theme"
+
+msgid "Move completed tasks to the end"
+msgstr "Erledigte Aufgaben ans Ende stellen"
+
+msgid "Narrow"
+msgstr "Schmal"
+
+msgid "New task"
+msgstr "Neue Aufgabe"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Nothing to do – enjoy the day."
+msgstr "Nichts zu tun – genieß den Tag."
+
+msgid "Orange"
+msgstr "Orange"
+
+#, no-c-format
+msgid "Original size (100 %)"
+msgstr "Originalgröße (100 %)"
+
+msgid "Pink"
+msgstr "Pink"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Red"
+msgstr "Rot"
+
+msgid "Remove completed tasks"
+msgstr "Erledigte Aufgaben entfernen"
+
+msgid "Restore deleted task"
+msgstr "Gelöschte Aufgabe wiederherstellen"
+
+#, no-c-format
+msgid "Scale (%)"
+msgstr "Skalierung (%)"
+
+msgid "Scroll when the list is longer than"
+msgstr "Blättern, wenn die Liste länger ist als"
+
+msgid "Show completed tasks"
+msgstr "Erledigte Aufgaben anzeigen"
+
+msgid "Small to-do list in the Monterra style: tick off, add and edit tasks right on the desktop. Several lists possible."
+msgstr "Kleine To-Do-Liste im Monterra-Stil: Aufgaben direkt auf dem Schreibtisch abhaken, hinzufügen und bearbeiten. Mehrere Listen möglich."
+
+msgid "Smaller"
+msgstr "Kleiner"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Tasks"
+msgstr "Aufgaben"
+
+msgid "Teal"
+msgstr "Petrol"
+
+msgid "The accent colour card turns darker with a dark theme."
+msgstr "Die Akzentkarte wird bei dunklem Theme dunkler."
+
+msgid "The lists are saved in ~/.local/share/monterra-todo/. Removing the widget keeps its tasks there as a backup."
+msgstr "Die Listen liegen in ~/.local/share/monterra-todo/. Wird das Widget entfernt, bleiben seine Aufgaben dort als Sicherung erhalten."
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "To-Do"
+msgstr "To-Do"
+
+msgid "Wide"
+msgstr "Breit"
+
+msgid "Width"
+msgstr "Breite"
+
+msgid "Yellow"
+msgstr "Gelb"
+
+msgid "tasks"
+msgstr "Aufgaben"
+
+#, c-format
+msgid "%d open"
+msgid_plural "%d open"
+msgstr[0] "%d offen"
+msgstr[1] "%d offen"

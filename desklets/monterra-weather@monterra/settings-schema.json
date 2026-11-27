@@ -1,0 +1,140 @@
+{
+  "head-location": {
+    "type": "header",
+    "description": "Location"
+  },
+  "location": {
+    "type": "entry",
+    "default": "",
+    "description": "Location",
+    "tooltip": "A city, e.g. \"Hamburg\" or \"Paris, France\", or coordinates such as \"53.55, 9.99\". Leave empty to use the city of your time zone."
+  },
+  "display-name": {
+    "type": "entry",
+    "default": "",
+    "description": "Display name (optional)",
+    "tooltip": "Shown instead of the place name found by the search."
+  },
+  "location-status": {
+    "type": "label",
+    "description": "Tip: a country or region after a comma helps with ambiguous names (\"Frankfurt, Brandenburg\")."
+  },
+  "head-look": {
+    "type": "header",
+    "description": "Appearance"
+  },
+  "size": {
+    "type": "combobox",
+    "default": "medium",
+    "description": "Size",
+    "options": {
+      "Small": "small",
+      "Medium – with hourly forecast": "medium",
+      "Large – with 5-day forecast": "large"
+    }
+  },
+  "scale": {
+    "type": "scale",
+    "default": 100,
+    "min": 50,
+    "max": 300,
+    "step": 10,
+    "description": "Scale (%)",
+    "tooltip": "Makes the whole widget larger or smaller, e.g. 150–200 % on 4K screens without display scaling. Quicker: Ctrl + mouse wheel over the widget, or right-click → Larger / Smaller."
+  },
+  "style": {
+    "type": "combobox",
+    "default": "accent",
+    "description": "Style",
+    "options": {
+      "Accent colour – card in the accent colour": "accent",
+      "Monterra – light or dark card, follows the theme": "theme",
+      "Light": "light",
+      "Dark": "dark"
+    },
+    "tooltip": "The accent colour card turns darker with a dark theme."
+  },
+  "accent": {
+    "type": "combobox",
+    "default": "auto",
+    "description": "Accent colour",
+    "tooltip": "Automatic takes the accent colour of the Monterra theme (blue with other themes).",
+    "options": {
+      "Automatic (from the theme)": "auto",
+      "Blue": "Blue",
+      "Indigo": "Indigo",
+      "Purple": "Purple",
+      "Pink": "Pink",
+      "Red": "Red",
+      "Orange": "Orange",
+      "Yellow": "Yellow",
+      "Green": "Green",
+      "Teal": "Teal",
+      "Cyan": "Cyan",
+      "Brown": "Brown",
+      "Grey": "Grey",
+      "Graphite": "Graphite"
+    }
+  },
+  "opacity": {
+    "type": "scale",
+    "default": 92,
+    "min": 40,
+    "max": 100,
+    "step": 2,
+    "description": "Background opacity"
+  },
+  "show-details": {
+    "type": "switch",
+    "default": true,
+    "description": "Show feels-like temperature, wind and humidity",
+    "tooltip": "Medium and large size only."
+  },
+  "head-data": {
+    "type": "header",
+    "description": "Data"
+  },
+  "units": {
+    "type": "combobox",
+    "default": "metric",
+    "description": "Units",
+    "options": {
+      "°C and km/h": "metric",
+      "°F and mph": "imperial"
+    }
+  },
+  "interval": {
+    "type": "spinbutton",
+    "default": 20,
+    "min": 10,
+    "max": 120,
+    "step": 5,
+    "units": "minutes",
+    "description": "Update every"
+  },
+  "refresh-button": {
+    "type": "button",
+    "description": "Update now",
+    "callback": "refreshNow"
+  },
+  "credits": {
+    "type": "label",
+    "description": "Weather data by Open-Meteo.com (CC BY 4.0) – free, no account needed."
+  },
+  "resolved-query": {
+    "type": "generic",
+    "default": ""
+  },
+  "resolved-name": {
+    "type": "generic",
+    "default": ""
+  },
+  "resolved-lat": {
+    "type": "generic",
+    "default": 0.0
+  },
+  "resolved-lon": {
+    "type": "generic",
+    "default": 0.0
+  }
+}

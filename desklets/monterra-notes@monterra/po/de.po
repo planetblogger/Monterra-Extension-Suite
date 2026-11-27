@@ -1,0 +1,174 @@
+# Monterra Notes – de
+msgid ""
+msgstr ""
+"Project-Id-Version: monterra-notes@monterra 1.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+msgid "Accent colour – card in the accent colour"
+msgstr "Akzentfarbe – Karte in der Akzentfarbe"
+
+msgid "Appearance"
+msgstr "Darstellung"
+
+msgid "Automatic (from the theme)"
+msgstr "Automatisch (vom Theme)"
+
+msgid "Automatic takes the accent colour of the Monterra theme (blue with other themes)."
+msgstr "„Automatisch“ übernimmt die Akzentfarbe des Monterra-Themes (bei anderen Themes Blau)."
+
+msgid "Background opacity"
+msgstr "Deckkraft des Hintergrunds"
+
+msgid "Blue"
+msgstr "Blau"
+
+msgid "Brown"
+msgstr "Braun"
+
+msgid "Clear drawing"
+msgstr "Zeichnung löschen"
+
+msgid "Click to write – or draw with a pen"
+msgstr "Klicken zum Schreiben – oder mit dem Stift zeichnen"
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Graphite"
+msgstr "Graphit"
+
+msgid "Green"
+msgstr "Grün"
+
+msgid "Grey"
+msgstr "Grau"
+
+msgid "Height of the note"
+msgstr "Höhe der Notiz"
+
+msgid "Indigo"
+msgstr "Indigo"
+
+msgid "Large"
+msgstr "Groß"
+
+msgid "Larger"
+msgstr "Größer"
+
+msgid "Leave empty for \"Note\". Several notes: add the widget more than once."
+msgstr "Leer lassen für „Notiz“. Mehrere Notizen: das Widget mehrfach hinzufügen."
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Line width"
+msgstr "Strichstärke"
+
+#, no-c-format
+msgid "Makes the whole widget larger or smaller, e.g. 150–200 % on 4K screens without display scaling. Quicker: Ctrl + mouse wheel over the widget, or right-click → Larger / Smaller."
+msgstr "Macht das ganze Widget größer oder kleiner, z. B. 150–200 % auf 4K-Bildschirmen ohne Anzeigeskalierung. Schneller: Strg + Mausrad über dem Widget oder Rechtsklick → Größer / Kleiner."
+
+msgid "Medium"
+msgstr "Mittel"
+
+msgid "Monterra Notes"
+msgstr "Monterra Notizen"
+
+msgid "Monterra – light or dark card, follows the theme"
+msgstr "Monterra – helle oder dunkle Karte, folgt dem Theme"
+
+msgid "Narrow"
+msgstr "Schmal"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Note"
+msgstr "Notiz"
+
+msgid "Notes are saved in ~/.local/share/monterra-notes/. Removing the widget keeps its note there as a backup."
+msgstr "Die Notizen liegen in ~/.local/share/monterra-notes/. Wird das Widget entfernt, bleibt seine Notiz dort als Sicherung erhalten."
+
+msgid "Notes in the Monterra style: type or write by hand – a graphics tablet pen draws with pressure, its eraser end erases. Several notes possible."
+msgstr "Notizen im Monterra-Stil: tippen oder von Hand schreiben – ein Grafiktablett-Stift zeichnet mit Druckstärke, sein Radierer-Ende radiert. Mehrere Notizen möglich."
+
+msgid "Orange"
+msgstr "Orange"
+
+#, no-c-format
+msgid "Original size (100 %)"
+msgstr "Originalgröße (100 %)"
+
+msgid "Pen"
+msgstr "Stift"
+
+msgid "Pink"
+msgstr "Pink"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Red"
+msgstr "Rot"
+
+#, no-c-format
+msgid "Scale (%)"
+msgstr "Skalierung (%)"
+
+msgid "Show writing lines"
+msgstr "Schreiblinien anzeigen"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Smaller"
+msgstr "Kleiner"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Teal"
+msgstr "Petrol"
+
+msgid "The accent colour card turns darker with a dark theme."
+msgstr "Die Akzentkarte wird bei dunklem Theme dunkler."
+
+msgid "Thick"
+msgstr "Dick"
+
+msgid "Thin"
+msgstr "Dünn"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Type: click the note. Handwriting: a tablet pen draws right away (with pressure), its eraser end erases. With the mouse, choose the pen or eraser in the bar first."
+msgstr "Tippen: Notiz anklicken. Handschrift: Ein Tablett-Stift zeichnet sofort (mit Druckstärke), sein Radierer-Ende radiert. Mit der Maus zuerst Stift oder Radierer in der Leiste wählen."
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+msgid "Use pen pressure"
+msgstr "Stiftdruck nutzen"
+
+msgid "Wide"
+msgstr "Breit"
+
+msgid "Width"
+msgstr "Breite"
+
+msgid "With a graphics tablet the line gets wider the harder you press."
+msgstr "Mit einem Grafiktablett wird der Strich breiter, je fester du drückst."
+
+msgid "Yellow"
+msgstr "Gelb"

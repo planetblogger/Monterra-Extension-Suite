@@ -1,0 +1,89 @@
+/* Monterra Notes – card in the Monterra style (same look as Monterra Weather and To-Do).
+   Background, symbol, ink and caret colours come from the desklet (accent colour, theme,
+   opacity); everything else lives here.
+   Variants: .mn-accent (white on the accent), .mn-accent-dark-text (yellow), .mn-light, .mn-dark
+
+   SCALING: the desklet sets the card's font-size (13 px × "Scale"). All sizes are in em, so
+   everything is drawn sharp at the new size. em = the element's own font-size (labels) or the
+   inherited 13 px (boxes). No CSS box-shadow – the shadow is drawn once by the desklet. */
+
+.mn-card {
+  font-family: "Inter", "Inter Variable", "Ubuntu", sans-serif;
+  font-feature-settings: "tnum", "cv11";
+  border-radius: 1.5385em;                       /* 20 px */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  margin: 0.3077em 0.9231em 1.7692em 0.9231em;  /* 4 12 23 12 px free space for the shadow */
+  padding: 0.9231em 1.0769em 1.0769em 1.0769em;  /* 12 14 14 14 px */
+}
+.mn-w-narrow { width: 18.4615em; }               /* 240 px */
+.mn-w-normal { width: 23.0769em; }               /* 300 px */
+.mn-w-wide   { width: 29.2308em; }               /* 380 px */
+.mn-h-small  .mn-page { height: 12.3077em; }     /* 160 px */
+.mn-h-medium .mn-page { height: 18.4615em; }     /* 240 px */
+.mn-h-large  .mn-page { height: 26.1538em; }     /* 340 px */
+
+/* ---------------------------------------------------------------- header */
+.mn-header { spacing: 0.5385em; margin: 0 0 0.6154em 0.1538em; }
+.mn-title {
+  font-size: 1.1538em;                           /* 15 px */
+  font-weight: 700;
+  letter-spacing: -0.0133em;
+}
+.mn-tools { spacing: 0.1538em; }
+.mn-tool {
+  padding: 0.3077em;                             /* 4 px */
+  border-radius: 0.6154em;
+}
+.mn-tool:hover   { background-color: rgba(255, 255, 255, 0.14); }
+.mn-tool:checked { background-color: rgba(255, 255, 255, 0.24); }
+.mn-color-dot {
+  width: 0.9231em;                               /* 12 px */
+  height: 0.9231em;
+  margin: 0.1538em;
+  border-radius: 99px;
+}
+
+/* ---------------------------------------------------------------- page */
+.mn-page { }
+.mn-textbox { padding: 0 0.1538em; }
+.mn-text {
+  font-size: 1.0769em;                           /* 14 px */
+  font-weight: 500;
+}
+.mn-placeholder { font-weight: 500; }
+.mn-entry {
+  font-size: 1.0769em;
+  font-weight: 500;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------- variants */
+.mn-accent StLabel { color: #ffffff; }
+.mn-accent .mn-placeholder { color: rgba(255, 255, 255, 0.55); }
+.mn-accent .mn-entry { color: #ffffff; }
+
+.mn-accent-dark-text { border: 1px solid rgba(0, 0, 0, 0.08); }
+.mn-accent-dark-text StLabel { color: #1d1d1f; }
+.mn-accent-dark-text .mn-placeholder { color: rgba(29, 29, 31, 0.50); }
+.mn-accent-dark-text .mn-entry { color: #1d1d1f; }
+.mn-accent-dark-text .mn-tool:hover   { background-color: rgba(0, 0, 0, 0.06); }
+.mn-accent-dark-text .mn-tool:checked { background-color: rgba(0, 0, 0, 0.10); }
+
+.mn-light { border: 1px solid rgba(0, 0, 0, 0.08); }
+.mn-light StLabel { color: #1d1d1f; }
+.mn-light .mn-placeholder { color: rgba(29, 29, 31, 0.42); }
+.mn-light .mn-entry { color: #1d1d1f; }
+.mn-light .mn-tool:hover   { background-color: rgba(0, 0, 0, 0.05); }
+.mn-light .mn-tool:checked { background-color: rgba(0, 0, 0, 0.08); }
+
+.mn-dark { border: 1px solid rgba(255, 255, 255, 0.10); }
+.mn-dark StLabel { color: #f2f2f7; }
+.mn-dark .mn-placeholder { color: rgba(242, 242, 247, 0.42); }
+.mn-dark .mn-entry { color: #f2f2f7; }
+.mn-dark .mn-tool:hover   { background-color: rgba(255, 255, 255, 0.07); }
+.mn-dark .mn-tool:checked { background-color: rgba(255, 255, 255, 0.12); }

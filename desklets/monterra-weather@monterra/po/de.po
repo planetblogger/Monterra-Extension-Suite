@@ -1,0 +1,275 @@
+# Monterra Weather – de
+msgid ""
+msgstr ""
+"Project-Id-Version: monterra-weather@monterra 1.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, no-c-format
+msgid "%H:00"
+msgstr "%H Uhr"
+
+msgid "A city, e.g. \"Hamburg\" or \"Paris, France\", or coordinates such as \"53.55, 9.99\". Leave empty to use the city of your time zone."
+msgstr "Eine Stadt, z. B. „Hamburg“ oder „Paris, Frankreich“, oder Koordinaten wie „53.55, 9.99“. Leer lassen, um die Stadt deiner Zeitzone zu verwenden."
+
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+msgid "Accent colour – card in the accent colour"
+msgstr "Akzentfarbe – Karte in der Akzentfarbe"
+
+msgid "Appearance"
+msgstr "Darstellung"
+
+msgid "Automatic (from the theme)"
+msgstr "Automatisch (vom Theme)"
+
+msgid "Automatic takes the accent colour of the Monterra theme (blue with other themes)."
+msgstr "„Automatisch“ übernimmt die Akzentfarbe des Monterra-Themes (bei anderen Themes Blau)."
+
+msgid "Background opacity"
+msgstr "Deckkraft des Hintergrunds"
+
+msgid "Blue"
+msgstr "Blau"
+
+msgid "Brown"
+msgstr "Braun"
+
+msgid "Clear"
+msgstr "Klar"
+
+msgid "Cloudy"
+msgstr "Bewölkt"
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Display name (optional)"
+msgstr "Anzeigename (optional)"
+
+msgid "Drizzle"
+msgstr "Nieselregen"
+
+msgid "Elegant weather widget in the Monterra style: current conditions, hourly and 5-day forecast. Data by Open-Meteo.com, no account or API key needed."
+msgstr "Elegantes Wetter-Widget im Monterra-Stil: aktuelles Wetter, stündliche und 5-Tage-Vorhersage. Daten von Open-Meteo.com, ohne Konto oder API-Schlüssel."
+
+#, no-c-format
+msgid "Feels like %s"
+msgstr "Gefühlt %s"
+
+msgid "Fog"
+msgstr "Nebel"
+
+msgid "Freezing Drizzle"
+msgstr "Gefrierender Niesel"
+
+msgid "Freezing Rain"
+msgstr "Glatteisregen"
+
+msgid "Graphite"
+msgstr "Graphit"
+
+msgid "Green"
+msgstr "Grün"
+
+msgid "Grey"
+msgstr "Grau"
+
+#, no-c-format
+msgid "H:%s  L:%s"
+msgstr "H:%s  T:%s"
+
+msgid "Heavy Rain"
+msgstr "Starkregen"
+
+msgid "Heavy Showers"
+msgstr "Starke Schauer"
+
+msgid "Heavy Snow"
+msgstr "Starker Schneefall"
+
+#, no-c-format
+msgid "Humidity %s"
+msgstr "Luftfeuchte %s"
+
+msgid "Indigo"
+msgstr "Indigo"
+
+msgid "Large – with 5-day forecast"
+msgstr "Groß – mit 5-Tage-Vorhersage"
+
+msgid "Larger"
+msgstr "Größer"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Loading weather…"
+msgstr "Wetter wird geladen …"
+
+msgid "Location"
+msgstr "Ort"
+
+msgid "Location not found"
+msgstr "Ort nicht gefunden"
+
+#, no-c-format
+msgid "Makes the whole widget larger or smaller, e.g. 150–200 % on 4K screens without display scaling. Quicker: Ctrl + mouse wheel over the widget, or right-click → Larger / Smaller."
+msgstr "Macht das ganze Widget größer oder kleiner, z. B. 150–200 % auf 4K-Bildschirmen ohne Anzeigeskalierung. Schneller: Strg + Mausrad über dem Widget oder Rechtsklick → Größer / Kleiner."
+
+msgid "Medium and large size only."
+msgstr "Nur bei mittlerer und großer Größe."
+
+msgid "Medium – with hourly forecast"
+msgstr "Mittel – mit stündlicher Vorhersage"
+
+msgid "Monterra Weather"
+msgstr "Monterra Wetter"
+
+msgid "Monterra – light or dark card, follows the theme"
+msgstr "Monterra – helle oder dunkle Karte, folgt dem Theme"
+
+msgid "Mostly Clear"
+msgstr "Überwiegend klar"
+
+msgid "Mostly Sunny"
+msgstr "Überwiegend sonnig"
+
+msgid "No connection"
+msgstr "Keine Verbindung"
+
+msgid "No connection – showing the last known weather"
+msgstr "Keine Verbindung – zuletzt bekanntes Wetter"
+
+msgid "Now"
+msgstr "Jetzt"
+
+msgid "Orange"
+msgstr "Orange"
+
+#, no-c-format
+msgid "Original size (100 %)"
+msgstr "Originalgröße (100 %)"
+
+msgid "Partly Cloudy"
+msgstr "Teilweise bewölkt"
+
+msgid "Pink"
+msgstr "Pink"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Rain"
+msgstr "Regen"
+
+msgid "Red"
+msgstr "Rot"
+
+msgid "Right-click → Configure… to choose a place."
+msgstr "Rechtsklick → Konfigurieren …, um einen Ort zu wählen."
+
+#, no-c-format
+msgid "Scale (%)"
+msgstr "Skalierung (%)"
+
+msgid "Show feels-like temperature, wind and humidity"
+msgstr "Gefühlte Temperatur, Wind und Luftfeuchte anzeigen"
+
+msgid "Showers"
+msgstr "Schauer"
+
+msgid "Shown instead of the place name found by the search."
+msgstr "Wird anstelle des gefundenen Ortsnamens angezeigt."
+
+msgid "Size"
+msgstr "Größe"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Smaller"
+msgstr "Kleiner"
+
+msgid "Snow"
+msgstr "Schnee"
+
+msgid "Snow Grains"
+msgstr "Schneegriesel"
+
+msgid "Snow Showers"
+msgstr "Schneeschauer"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Sunny"
+msgstr "Sonnig"
+
+msgid "Teal"
+msgstr "Petrol"
+
+msgid "The accent colour card turns darker with a dark theme."
+msgstr "Die Akzentkarte wird bei dunklem Theme dunkler."
+
+msgid "The weather will appear as soon as the internet is reachable."
+msgstr "Das Wetter erscheint, sobald das Internet erreichbar ist."
+
+msgid "Thunderstorm"
+msgstr "Gewitter"
+
+msgid "Thunderstorm with Hail"
+msgstr "Gewitter mit Hagel"
+
+msgid "Tip: a country or region after a comma helps with ambiguous names (\"Frankfurt, Brandenburg\")."
+msgstr "Tipp: Ein Land oder Bundesland nach einem Komma hilft bei mehrdeutigen Namen („Frankfurt, Brandenburg“)."
+
+msgid "Today"
+msgstr "Heute"
+
+msgid "Units"
+msgstr "Einheiten"
+
+msgid "Update every"
+msgstr "Aktualisieren alle"
+
+msgid "Update now"
+msgstr "Jetzt aktualisieren"
+
+#, no-c-format
+msgid "Updated %s"
+msgstr "Aktualisiert %s"
+
+msgid "Weather"
+msgstr "Wetter"
+
+msgid "Weather data by Open-Meteo.com"
+msgstr "Wetterdaten von Open-Meteo.com"
+
+msgid "Weather data by Open-Meteo.com (CC BY 4.0) – free, no account needed."
+msgstr "Wetterdaten von Open-Meteo.com (CC BY 4.0) – kostenlos, ohne Konto."
+
+#, no-c-format
+msgid "Wind %s"
+msgstr "Wind %s"
+
+msgid "Yellow"
+msgstr "Gelb"
+
+msgid "minutes"
+msgstr "Minuten"
+
+msgid "°C and km/h"
+msgstr "°C und km/h"
+
+msgid "°F and mph"
+msgstr "°F und mph"
