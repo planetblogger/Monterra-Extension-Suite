@@ -2,7 +2,7 @@
   "uuid": "monterra-todo@monterra",
   "name": "Monterra To-Do",
   "description": "Small to-do list in the Monterra style: tick off, add and edit tasks right on the desktop. Several lists possible.",
-  "version": "1.2.2",
+  "version": "1.2.4",
   "cinnamon-version": [
     "5.8",
     "6.0",

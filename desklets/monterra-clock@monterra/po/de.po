@@ -1,0 +1,385 @@
+# Monterra Clock – de
+msgid ""
+msgstr ""
+"Project-Id-Version: monterra-clock@monterra 1.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, no-c-format
+msgid "%A, %B %-d"
+msgstr "%A, %-d. %B"
+
+#, no-c-format
+msgid "%A, %B %-d, %Y"
+msgstr "%A, %-d. %B %Y"
+
+#, no-c-format
+msgid "%B %-d"
+msgstr "%-d. %B"
+
+#, no-c-format
+msgid "%B %-d, %Y"
+msgstr "%-d. %B %Y"
+
+#, no-c-format
+msgid "%a, %b %-d"
+msgstr "%a, %-d. %b"
+
+#, no-c-format
+msgid "%a, %b %-d, %Y"
+msgstr "%a, %-d. %b %Y"
+
+msgid "12 hours (AM/PM)"
+msgstr "12 Stunden (AM/PM)"
+
+msgid "24 hours"
+msgstr "24 Stunden"
+
+msgid "A city in English (e.g. Lima, Manila) or a time zone such as America/Lima."
+msgstr "Eine Stadt auf Englisch (z. B. Lima, Manila) oder eine Zeitzone wie America/Lima."
+
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+msgid "Accent colour – card in the accent colour"
+msgstr "Akzentfarbe – Karte in der Akzentfarbe"
+
+msgid "Amsterdam"
+msgstr "Amsterdam"
+
+msgid "Analog – round dial with hands"
+msgstr "Analog – rundes Zifferblatt mit Zeigern"
+
+msgid "Anchorage"
+msgstr "Anchorage"
+
+msgid "Appearance"
+msgstr "Darstellung"
+
+msgid "Athens"
+msgstr "Athen"
+
+msgid "Auckland"
+msgstr "Auckland"
+
+msgid "Automatic (from the theme)"
+msgstr "Automatisch (vom Theme)"
+
+msgid "Automatic (like the panel clock)"
+msgstr "Automatisch (wie die Uhr in der Leiste)"
+
+msgid "Automatic follows System Settings → Date & Time."
+msgstr "„Automatisch“ folgt Systemeinstellungen → Datum und Uhrzeit."
+
+msgid "Automatic takes the accent colour of the Monterra theme (blue with other themes)."
+msgstr "„Automatisch“ übernimmt die Akzentfarbe des Monterra-Themes (bei anderen Themes Blau)."
+
+msgid "Background opacity"
+msgstr "Deckkraft des Hintergrunds"
+
+msgid "Bangkok"
+msgstr "Bangkok"
+
+msgid "Beijing"
+msgstr "Peking"
+
+msgid "Berlin"
+msgstr "Berlin"
+
+msgid "Blue"
+msgstr "Blau"
+
+msgid "Bogotá"
+msgstr "Bogotá"
+
+msgid "Brown"
+msgstr "Braun"
+
+msgid "Brussels"
+msgstr "Brüssel"
+
+msgid "Budapest"
+msgstr "Budapest"
+
+msgid "Buenos Aires"
+msgstr "Buenos Aires"
+
+msgid "Cairo"
+msgstr "Kairo"
+
+msgid "Chicago"
+msgstr "Chicago"
+
+msgid "Clock"
+msgstr "Uhr"
+
+msgid "Clock face"
+msgstr "Zifferblatt"
+
+msgid "Copenhagen"
+msgstr "Kopenhagen"
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Dark dial at night (analog)"
+msgstr "Dunkles Zifferblatt bei Nacht (analog)"
+
+msgid "Dark – for light wallpapers"
+msgstr "Dunkel – für helle Hintergrundbilder"
+
+msgid "Date and time settings"
+msgstr "Einstellungen für Datum und Uhrzeit"
+
+msgid "Denver"
+msgstr "Denver"
+
+msgid "Digital"
+msgstr "Digital"
+
+msgid "Dubai"
+msgstr "Dubai"
+
+msgid "Dublin"
+msgstr "Dublin"
+
+msgid "From 6 pm to 6 am the dial turns dark – handy for clocks in other time zones."
+msgstr "Von 18 bis 6 Uhr wird das Zifferblatt dunkel – praktisch für Uhren in anderen Zeitzonen."
+
+msgid "Graphite"
+msgstr "Graphit"
+
+msgid "Green"
+msgstr "Grün"
+
+msgid "Grey"
+msgstr "Grau"
+
+msgid "Helsinki"
+msgstr "Helsinki"
+
+msgid "Hong Kong"
+msgstr "Hong Kong"
+
+msgid "Honolulu"
+msgstr "Honolulu"
+
+msgid "Indigo"
+msgstr "Indigo"
+
+msgid "Istanbul"
+msgstr "Istanbul"
+
+msgid "Johannesburg"
+msgstr "Johannesburg"
+
+msgid "Karachi"
+msgstr "Karachi"
+
+msgid "Kyiv"
+msgstr "Kyjiw"
+
+msgid "Label"
+msgstr "Beschriftung"
+
+msgid "Large – with month calendar"
+msgstr "Groß – mit Monatskalender"
+
+msgid "Larger"
+msgstr "Größer"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Light – for dark wallpapers"
+msgstr "Hell – für dunkle Hintergrundbilder"
+
+msgid "Lisbon"
+msgstr "Lissabon"
+
+msgid "London"
+msgstr "London"
+
+msgid "Los Angeles"
+msgstr "Los Angeles"
+
+msgid "Madrid"
+msgstr "Madrid"
+
+#, no-c-format
+msgid "Makes the whole widget larger or smaller, e.g. 150–200 % on 4K screens without display scaling. Quicker: Ctrl + mouse wheel over the widget, or right-click → Larger / Smaller."
+msgstr "Macht das ganze Widget größer oder kleiner, z. B. 150–200 % auf 4K-Bildschirmen ohne Anzeigeskalierung. Schneller: Strg + Mausrad über dem Widget oder Rechtsklick → Größer / Kleiner."
+
+msgid "Medium – with date"
+msgstr "Mittel – mit Datum"
+
+msgid "Mexico City"
+msgstr "Mexiko-Stadt"
+
+msgid "Monterra Clock"
+msgstr "Monterra Uhr"
+
+msgid "Monterra – light or dark card, follows the theme"
+msgstr "Monterra – helle oder dunkle Karte, folgt dem Theme"
+
+msgid "Moscow"
+msgstr "Moskau"
+
+msgid "Nairobi"
+msgstr "Nairobi"
+
+msgid "New Delhi"
+msgstr "Neu-Delhi"
+
+msgid "New York"
+msgstr "New York"
+
+msgid "Orange"
+msgstr "Orange"
+
+#, no-c-format
+msgid "Original size (100 %)"
+msgstr "Originalgröße (100 %)"
+
+msgid "Oslo"
+msgstr "Oslo"
+
+msgid "Other time zone"
+msgstr "Andere Zeitzone"
+
+msgid "Other – enter it below"
+msgstr "Andere – unten eingeben"
+
+msgid "Own time zone"
+msgstr "Eigene Zeitzone"
+
+msgid "Paris"
+msgstr "Paris"
+
+msgid "Perth"
+msgstr "Perth"
+
+msgid "Pink"
+msgstr "Pink"
+
+msgid "Prague"
+msgstr "Prag"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Red"
+msgstr "Rot"
+
+msgid "Reykjavík"
+msgstr "Reykjavík"
+
+msgid "Rome"
+msgstr "Rom"
+
+msgid "Santiago de Chile"
+msgstr "Santiago de Chile"
+
+#, no-c-format
+msgid "Scale (%)"
+msgstr "Skalierung (%)"
+
+msgid "Seoul"
+msgstr "Seoul"
+
+msgid "Several clocks: add the widget more than once and pick a city for each."
+msgstr "Mehrere Uhren: das Widget mehrfach hinzufügen und für jede eine Stadt wählen."
+
+msgid "Show seconds"
+msgstr "Sekunden anzeigen"
+
+msgid "Show the calendar week"
+msgstr "Kalenderwoche anzeigen"
+
+msgid "Show the year in the date"
+msgstr "Jahr im Datum anzeigen"
+
+msgid "Shown above the time. Leave empty for the city of the chosen time zone (nothing with your own time zone)."
+msgstr "Steht über der Uhrzeit. Leer lassen für die Stadt der gewählten Zeitzone (bei deiner eigenen Zeitzone erscheint nichts)."
+
+msgid "Singapore"
+msgstr "Singapur"
+
+msgid "Size"
+msgstr "Größe"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Smaller"
+msgstr "Kleiner"
+
+msgid "Stockholm"
+msgstr "Stockholm"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Sydney"
+msgstr "Sydney"
+
+msgid "São Paulo"
+msgstr "São Paulo"
+
+msgid "Teal"
+msgstr "Petrol"
+
+msgid "Text colour without background"
+msgstr "Schriftfarbe ohne Hintergrund"
+
+msgid "The accent colour card turns darker with a dark theme."
+msgstr "Die Akzentkarte wird bei dunklem Theme dunkler."
+
+msgid "Time and date in the Monterra style – digital or analog, on a card or transparent right on the wallpaper, optionally with a month calendar or another time zone. Several clocks possible."
+msgstr "Uhrzeit und Datum im Monterra-Stil – digital oder analog, auf einer Karte oder transparent direkt auf dem Hintergrundbild, wahlweise mit Monatskalender oder anderer Zeitzone. Mehrere Uhren möglich."
+
+msgid "Time format"
+msgstr "Zeitformat"
+
+msgid "Time zone"
+msgstr "Zeitzone"
+
+msgid "Tokyo"
+msgstr "Tokio"
+
+msgid "Toronto"
+msgstr "Toronto"
+
+msgid "Transparent – no background, right on the wallpaper"
+msgstr "Transparent – ohne Hintergrund, direkt auf dem Hintergrundbild"
+
+msgid "UTC"
+msgstr "UTC"
+
+msgid "Unknown time zone – own time shown"
+msgstr "Zeitzone unbekannt – eigene Zeit angezeigt"
+
+msgid "Vancouver"
+msgstr "Vancouver"
+
+msgid "Vienna"
+msgstr "Wien"
+
+msgid "Warsaw"
+msgstr "Warschau"
+
+#, no-c-format
+msgid "Week %d"
+msgstr "KW %d"
+
+msgid "Yellow"
+msgstr "Gelb"
+
+msgid "Zurich"
+msgstr "Zürich"

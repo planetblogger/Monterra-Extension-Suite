@@ -12,7 +12,7 @@ S_NO_SUDO="Bitte ohne sudo starten – die Widgets werden nur für deinen Benutz
 S_WRONG_DIR="Ordner „desklets“ nicht gefunden – bitte im entpackten Ordner der Monterra Extension Suite starten."
 S_NO_CINNAMON="Cinnamon läuft gerade nicht.\nDie Widgets werden installiert und erscheinen nach der nächsten Anmeldung unter\nRechtsklick auf den Schreibtisch → Desklets hinzufügen."
 
-S_Q_MODE="Willkommen zur Monterra Extension Suite!\n\nDrei Widgets für den Cinnamon-Desktop im Monterra-Stil.\nWas möchtest du tun?"
+S_Q_MODE="Willkommen zur Monterra Extension Suite!\n\nFünf Widgets für den Cinnamon-Desktop im Monterra-Stil.\nWas möchtest du tun?"
 S_MODE_INSTALL="Widgets installieren oder aktualisieren"
 S_MODE_REMOVE="Widgets entfernen"
 
@@ -27,6 +27,10 @@ S_W_TODO="Monterra To-Do"
 S_D_TODO="Aufgabenliste zum Abhaken – mehrere Listen möglich"
 S_W_NOTES="Monterra Notizen"
 S_D_NOTES="Notizen getippt oder handschriftlich – mit Grafiktablett und Stiftdruck"
+S_W_CLOCK="Monterra Uhr"
+S_D_CLOCK="Uhrzeit und Datum – auch mit Monatskalender oder anderer Zeitzone"
+S_W_MEDIA="Monterra Media Reminder"
+S_D_MEDIA="Merkt sich Staffel, Disc und Folge deiner DVD- und Blu-ray-Serien"
 
 S_ST_NEW="nicht installiert"
 S_ST_SAME="installiert (%s)"
@@ -46,12 +50,51 @@ S_R_REMOVED="✓ %s entfernt"
 S_R_FAILED="✗ %s: fehlgeschlagen"
 
 S_DONE_INSTALL="Fertig!\n\n%s\nEinstellungen: Rechtsklick auf ein Widget → Konfigurieren …\nGröße sofort ändern: Strg + Mausrad über dem Widget.\nWeitere Widgets: Rechtsklick auf den Schreibtisch → Desklets hinzufügen."
-S_DONE_REMOVE="Fertig!\n\n%s\nDeine Listen und Notizen liegen weiterhin in\n~/.local/share/monterra-todo/ und ~/.local/share/monterra-notes/."
+S_DONE_REMOVE="Fertig!\n\n%s\nDeine Listen und Notizen liegen weiterhin in\n~/.local/share/monterra-todo/, ~/.local/share/monterra-notes/ und ~/.local/share/monterra-media/."
 S_HINT_RESTART="Falls ein Widget nicht sofort erscheint: Alt+F2, dann r und Eingabe."
 
 S_PROMPT_CHOICE="Auswahl (Enter = %s): "
 S_PROMPT_LIST="Nummern mit Leerzeichen (z. B. 1 3), a = alle, Enter = %s: "
 S_ALL="alle"
+
+# ---- Einrichtungs-Assistent (tools/wizard.py)
+S_W_BACK="Zurück"
+S_W_INSTALL="Installieren"
+S_W_REMOVE_BTN="Entfernen"
+S_W_LANGUAGE="Sprache"
+S_W_WELCOME_T="Willkommen zur Monterra Extension Suite"
+S_W_WELCOME_D="Fünf leichtgewichtige Widgets für den Cinnamon-Desktop im Monterra-Stil – Wetter, To-Do, Notizen, Uhr und Media Reminder. Sie laufen direkt in Cinnamon, ohne Zusatzprogramm und ohne Autostart."
+S_W_MODE_INSTALL_T="Installieren oder aktualisieren"
+S_W_MODE_INSTALL_D="Widgets auswählen und auf den Schreibtisch legen. Einstellungen, Listen und Notizen bleiben erhalten."
+S_W_MODE_REMOVE_T="Widgets entfernen"
+S_W_MODE_REMOVE_D="Ausgewählte Widgets vom Schreibtisch nehmen und deinstallieren. Listen und Notizen bleiben als Sicherung."
+S_W_STEP_WELCOME="Willkommen"
+S_W_STEP_WIDGETS="Widgets"
+S_W_STEP_SUMMARY="Zusammenfassung"
+S_W_STEP_INSTALL="Installation"
+S_W_STEP_REMOVE="Entfernen"
+S_W_WIDGETS_T="Welche Widgets möchtest du?"
+S_W_WIDGETS_D="Bereits installierte Widgets werden aktualisiert."
+S_W_REMOVE_T="Welche Widgets sollen entfernt werden?"
+S_W_REMOVE_D="Deine Listen und Notizen bleiben als Sicherung erhalten."
+S_W_PLACE_T="Neue Widgets gleich auf den Schreibtisch legen"
+S_W_PLACE_D="Sonst später: Rechtsklick auf den Schreibtisch → Desklets hinzufügen."
+S_W_SUMMARY_T="Alles bereit"
+S_W_SUMMARY_D="Diese Widgets werden jetzt installiert. Ein Passwort ist nicht nötig – die Widgets werden nur für deinen Benutzer eingerichtet."
+S_W_SUMMARY_REMOVE_D="Diese Widgets werden jetzt entfernt:"
+S_W_RUN_INSTALL="Widgets werden installiert …"
+S_W_RUN_REMOVE="Widgets werden entfernt …"
+S_W_RUN_D="Das dauert nur einen Moment. Falls nötig, lädt Cinnamon den Schreibtisch kurz neu – deine Fenster bleiben offen."
+S_W_DONE_T="Fertig!"
+S_W_REMOVED_T="Entfernt"
+S_W_DONE_D="Einstellungen: Rechtsklick auf ein Widget → Konfigurieren …\n\nGröße sofort ändern: Strg + Mausrad über dem Widget.\n\nWeitere Widgets: Rechtsklick auf den Schreibtisch → Desklets hinzufügen."
+S_W_REMOVED_D="Deine Listen und Notizen liegen weiterhin in ~/.local/share/monterra-todo/, ~/.local/share/monterra-notes/ und ~/.local/share/monterra-media/."
+S_W_FAILED_T="Nicht alles hat geklappt"
+S_W_FAILED_D="Einzelheiten stehen unten. Du kannst den Assistenten einfach noch einmal starten."
+S_W_DETAILS="Einzelheiten"
+S_W_QUIT_Q="Die Installation läuft noch. Trotzdem beenden?"
+S_W_PICK_ONE="Bitte mindestens ein Widget auswählen."
+S_W_BADGE_NEW="Neu"
 
 S_HELP="Monterra Extension Suite – Installer
 
@@ -60,6 +103,7 @@ S_HELP="Monterra Extension Suite – Installer
   bash install.sh --remove=LISTE       ohne Fragen entfernen
   bash install.sh --files-only         neue Widgets nicht auf den Schreibtisch legen
   bash install.sh --text               Fragen im Terminal statt in Fenstern
+  bash install.sh --classic            einfache Dialoge statt Einrichtungs-Assistent
   bash install.sh --lang=de|en|es      Sprache wählen
 
-LISTE: all oder z. B. weather,todo,notes"
+LISTE: all oder z. B. weather,todo,notes,clock,media"

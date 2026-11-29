@@ -8,6 +8,7 @@
 #     bash install.sh --remove=todo       -> remove (lists and notes are kept)
 #     bash install.sh --files-only        -> do not put new widgets on the desktop
 #     bash install.sh --text              -> ask in the terminal instead of windows
+#     bash install.sh --classic           -> simple dialogs instead of the setup assistant
 #     bash install.sh --lang=de|en|es     -> choose the language
 #
 #  Texts: languages/de.sh, en.sh, es.sh
@@ -15,12 +16,12 @@
 # =====================================================================
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DESKLET_DIR="$HOME/.local/share/cinnamon/desklets"
-KEYS="weather todo notes"
+KEYS="weather todo notes clock media"
 
 # Umlauts and accents in dialogs need a UTF-8 environment
 case "${LC_ALL:-${LC_CTYPE:-$LANG}}" in *UTF-8*|*utf8*) ;; *) export LC_CTYPE=C.UTF-8 ;; esac
 
-UI="zenity"; LANG_SEL=""; MODE=""; LIST=""; FILES_ONLY=0
+UI="zenity"; LANG_SEL=""; MODE=""; LIST=""; FILES_ONLY=0; CLASSIC=0
 for a in "$@"; do
   case "$a" in
     --lang=*)         LANG_SEL="${a#--lang=}" ;;
@@ -30,12 +31,21 @@ for a in "$@"; do
     --remove|--uninstall)     MODE=remove; LIST=all ;;
     --files-only)     FILES_ONLY=1 ;;
     --text)           UI="text" ;;
+    --classic)        CLASSIC=1 ;;
     -h|--help)        MODE=help ;;
   esac
 done
 [ -n "$DISPLAY$WAYLAND_DISPLAY" ] || UI="text"
 command -v zenity >/dev/null 2>&1 || UI="text"
 [ -n "$LIST" ] && UI="text"                       # with a list nothing is asked at all
+
+# With a graphical desktop: the setup assistant (like the one of the Monterra theme); it calls this
+# script again with --install=… / --remove=… to do the work. Without GTK: the simple dialogs.
+if [ "$UI" = "zenity" ] && [ "$CLASSIC" = 0 ] && [ -z "$MODE" ] && [ "$(id -u)" -ne 0 ] && \
+   [ -f "$HERE/tools/wizard.py" ] && \
+   python3 -c 'import gi; gi.require_version("Gtk", "3.0"); from gi.repository import Gtk' 2>/dev/null; then
+  exec python3 "$HERE/tools/wizard.py" ${LANG_SEL:+--lang="$LANG_SEL"}
+fi
 
 # ------------------------------------------------------------------ Sprache / language / idioma
 if [ ! -f "$HERE/languages/en.sh" ]; then
@@ -87,8 +97,8 @@ ask() {   # yes / no, default yes
 
 # ------------------------------------------------------------------ widget facts
 uuid_of()  { echo "monterra-$1@monterra"; }
-name_of()  { case "$1" in weather) echo "$S_W_WEATHER" ;; todo) echo "$S_W_TODO" ;; notes) echo "$S_W_NOTES" ;; esac; }
-desc_of()  { case "$1" in weather) echo "$S_D_WEATHER" ;; todo) echo "$S_D_TODO" ;; notes) echo "$S_D_NOTES" ;; esac; }
+name_of()  { case "$1" in weather) echo "$S_W_WEATHER" ;; todo) echo "$S_W_TODO" ;; notes) echo "$S_W_NOTES" ;; clock) echo "$S_W_CLOCK" ;; media) echo "$S_W_MEDIA" ;; esac; }
+desc_of()  { case "$1" in weather) echo "$S_D_WEATHER" ;; todo) echo "$S_D_TODO" ;; notes) echo "$S_D_NOTES" ;; clock) echo "$S_D_CLOCK" ;; media) echo "$S_D_MEDIA" ;; esac; }
 version_in() {   # $1 = desklet folder
   [ -f "$1/metadata.json" ] || return
   python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("version",""))' "$1/metadata.json" 2>/dev/null
@@ -148,6 +158,8 @@ pos = {
     "weather": (right - weather_w, top),
     "todo":    (right - todo_w, top + min(430, g.height // 2) * s),
     "notes":   (right - weather_w - 24 * s - notes_w, top),
+    "clock":   (right - weather_w - 24 * s - notes_w, top + min(380, g.height // 2) * s),
+    "media":   (right - weather_w - notes_w - 312 * s - 48 * s, top),
 }[sys.argv[1]]
 print(int(pos[0]), int(pos[1]))
 PY
@@ -160,6 +172,8 @@ PY
     weather) echo "$((w - 374)) 70" ;;
     todo)    echo "$((w - 352)) 500" ;;
     notes)   echo "$((w - 724)) 70" ;;
+    clock)   echo "$((w - 724)) 450" ;;
+    media)   echo "$((w - 1060)) 70" ;;
   esac
 }
 
@@ -167,6 +181,11 @@ cinnamon_running() {
   dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus \
     org.freedesktop.DBus.NameHasOwner string:org.Cinnamon 2>/dev/null | grep -q "boolean true"
 }
+restart_cinnamon() {   # like Alt+F2 → r: windows stay open, the desktop reloads in a moment
+  dbus-send --session --dest=org.Cinnamon --type=method_call /org/Cinnamon \
+    org.Cinnamon.RestartCinnamon boolean:true >/dev/null 2>&1
+}
+RESTART_FLAG="${TMPDIR:-/tmp}/monterra-suite-restart-$$"
 reload_xlet() {   # $1 = uuid
   dbus-send --session --dest=org.Cinnamon --type=method_call /org/Cinnamon \
     org.Cinnamon.ReloadXlet string:"$1" string:"DESKLET" >/dev/null 2>&1 || true
@@ -184,19 +203,36 @@ install_one() {   # $1 = key, $2 = 1 to put it on the desktop; prints result lin
   cp -r "$src" "$dest" || { printf "$S_R_FAILED\n" "$(name_of "$key")"; return 1; }
   rm -rf "$dest/po"                               # translation sources, not needed at runtime
 
-  # translations – Cinnamon looks for them in ~/.local/share/locale
+  # translations – Cinnamon looks for them in ~/.local/share/locale.
+  # A running Cinnamon keeps a translation file open once it has read it, so a file is never
+  # overwritten in place (menus then show garbled text): a new file is moved in instead. The
+  # widget itself reads "<uuid>.<version>.mo" – a new name with every version, so it always
+  # gets the matching texts right away; "<uuid>.mo" is for the settings dialog.
+  local lang target ver
+  ver=$(new_version "$key")
   for mo in "$dest"/locale/*/LC_MESSAGES/"$uuid".mo; do
     [ -f "$mo" ] || continue
     lang=$(basename "$(dirname "$(dirname "$mo")")")
-    mkdir -p "$HOME/.local/share/locale/$lang/LC_MESSAGES"
-    cp "$mo" "$HOME/.local/share/locale/$lang/LC_MESSAGES/"
+    target="$HOME/.local/share/locale/$lang/LC_MESSAGES"
+    mkdir -p "$target"
+    for name in "$uuid.mo" "$uuid.$ver.mo"; do
+      cmp -s "$mo" "$target/$name" && continue
+      cp "$mo" "$target/$name.new.$$" && mv -f "$target/$name.new.$$" "$target/$name"
+    done
+    for old in "$target/$uuid".*.mo; do                # translations of earlier versions
+      [ -e "$old" ] && [ "$old" != "$target/$uuid.$ver.mo" ] && rm -f "$old"
+    done
   done
 
   if [ -n "$was" ]; then printf "$S_R_UPDATED\n" "$(name_of "$key")"
   else printf "$S_R_INSTALLED\n" "$(name_of "$key")"; fi
 
   count=$(desklets "$uuid" count 2>/dev/null || echo 0)
-  if [ "${count:-0}" -gt 0 ]; then
+  if [ "${count:-0}" -gt 1 ]; then
+    # Several copies on the desktop (two clocks, two lists …): Cinnamon's reload loses all of
+    # them until the next restart – so restart Cinnamon once at the end instead
+    [ "$RUNNING" = 1 ] && : > "$RESTART_FLAG"
+  elif [ "${count:-0}" -gt 0 ]; then
     # reload twice: older versions unregistered the settings of the reloaded copy when they
     # were removed (the settings dialog then lost the widget until Cinnamon was restarted)
     if [ "$RUNNING" = 1 ]; then reload_xlet "$uuid"; sleep 1.5; reload_xlet "$uuid"; fi
@@ -214,7 +250,7 @@ remove_one() {   # $1 = key
   uuid=$(uuid_of "$key")
   desklets "$uuid" remove >/dev/null 2>&1 || true
   rm -rf "${DESKLET_DIR:?}/$uuid"
-  rm -f "$HOME"/.local/share/locale/*/LC_MESSAGES/"$uuid".mo
+  rm -f "$HOME"/.local/share/locale/*/LC_MESSAGES/"$uuid".mo "$HOME"/.local/share/locale/*/LC_MESSAGES/"$uuid".*.mo
   rm -rf "$HOME/.config/cinnamon/spices/$uuid"    # settings only – lists and notes stay
   [ "$key" = weather ] && rm -rf "$HOME/.cache/monterra-weather"   # only a cache
   printf "$S_R_REMOVED\n" "$(name_of "$key")"
@@ -232,6 +268,8 @@ normalize() {   # "all" / "weather,notes" / "1 3" -> keys in fixed order
   case "${in,,}" in *" wetter "*|*" tiempo "*) out="$out weather" ;; esac
   case "${in,,}" in *" to-do "*|*" tareas "*|*" aufgaben "*) out="$out todo" ;; esac
   case "${in,,}" in *" notizen "*|*" notas "*) out="$out notes" ;; esac
+  case "${in,,}" in *" uhr "*|*" reloj "*) out="$out clock" ;; esac
+  case "${in,,}" in *" serien "*|*" series "*|*" medien "*) out="$out media" ;; esac
   echo "$out" | tr ' ' '\n' | awk 'NF && !seen[$0]++' | tr '\n' ' '
 }
 
@@ -247,7 +285,7 @@ choose() {   # $1 = install | remove -> prints keys
       rows+=("$([ "$1" = install ] && echo TRUE || echo FALSE)" "$k" "$(name_of "$k")" "$(desc_of "$k")" "$(status_of "$k")")
     done
     sel=$(zenity --list --checklist --title="$S_TITLE" --text="$(echo -e "$question")" \
-      --width=980 --height=380 --ok-label="$S_NEXT" --cancel-label="$S_CANCEL" --separator=" " \
+      --width=1000 --height=460 --ok-label="$S_NEXT" --cancel-label="$S_CANCEL" --separator=" " \
       --column="$S_COL_CHOICE" --column="key" --column="$S_COL_WIDGET" --column="$S_COL_DESC" \
       --column="$S_COL_STATUS" --hide-column=2 --print-column=2 "${rows[@]}" 2>/dev/null) || return 1
     normalize "$sel"
@@ -331,6 +369,11 @@ else
   for k in $SEL; do r=$(install_one "$k" "$PLACE"); echo "$r"; out="$out$r\n"; done
 fi
 
+if [ -e "$RESTART_FLAG" ]; then                 # several copies of a widget: reload the desktop once
+  rm -f "$RESTART_FLAG"
+  restart_cinnamon
+  sleep 3
+fi
 [ "$UI" = "zenity" ] || out=""                   # the terminal already shows the results
 msg="$(printf "$S_DONE_INSTALL" "$out")"
 msg="${msg/$'\n\n\n'/$'\n\n'}"

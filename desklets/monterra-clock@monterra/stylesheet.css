@@ -1,0 +1,127 @@
+/* Monterra Clock – card in the Monterra style (same look as the other Monterra widgets).
+   Background and the "today" circle come from the desklet (accent colour, theme, opacity);
+   everything else lives here.
+   Variants: .mc-accent (white on the accent), .mc-accent-dark-text (yellow), .mc-light, .mc-dark,
+             .mc-clear (no background; .mc-clear-light / .mc-clear-dark text with a soft shadow)
+   Faces:    .mc-digital, .mc-analog (dial drawn by the desklet)
+   Sizes:    .mc-small, .mc-medium, .mc-large (with month calendar)
+
+   SCALING: the desklet sets the card's font-size (13 px × "Scale"). All sizes are in em,
+   so everything is drawn sharp at the new size. */
+
+.mc-card {
+  font-family: Inter, Ubuntu, sans-serif;            /* a quoted name after a comma breaks St's parser */
+  font-feature-settings: "tnum", "cv11";
+  border-radius: 1.5385em;                       /* 20 px */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  margin: 0.3077em 0.9231em 1.7692em 0.9231em;  /* 4 12 23 12 px free space for the shadow */
+  padding: 1em 1.2308em 1.0769em 1.2308em;       /* 13 16 14 16 px */
+}
+.mc-small  { min-width: 10.7692em; padding: 0.8462em 1.0769em 0.9231em 1.0769em; }   /* 140 px */
+.mc-medium { min-width: 15.3846em; }             /* 200 px */
+.mc-large  { min-width: 15.3846em; }
+
+/* ---------------------------------------------------------------- label (city / own text) */
+.mc-label {
+  font-size: 0.9231em;                           /* 12 px */
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.1667em;
+}
+
+/* ---------------------------------------------------------------- time */
+.mc-time-row { spacing: 0.3077em; }
+.mc-time {
+  font-family: "Inter Display", Inter, Ubuntu, sans-serif;
+  font-size: 4.6154em;                           /* 60 px */
+  font-weight: 600;
+  letter-spacing: -0.0333em;                     /* −2 px */
+}
+.mc-small .mc-time { font-size: 3.2308em; }      /* 42 px */
+.mc-large .mc-time { font-size: 5.2308em; }      /* 68 px */
+.mc-side { padding-bottom: 0.6923em; spacing: 0; }
+.mc-small .mc-side { padding-bottom: 0.4615em; }
+.mc-ampm, .mc-seconds {
+  font-size: 1.1538em;                           /* 15 px */
+  font-weight: 600;
+}
+.mc-small .mc-ampm, .mc-small .mc-seconds { font-size: 0.9231em; }
+
+/* ---------------------------------------------------------------- date */
+.mc-date {
+  font-size: 1.0769em;                           /* 14 px – above the time */
+  font-weight: 600;
+}
+.mc-small .mc-date { font-size: 0.9615em; }      /* below the time */
+.mc-week {
+  font-size: 0.9231em;                           /* 12 px */
+  font-weight: 500;
+  margin-top: 0.1667em;
+}
+
+/* ---------------------------------------------------------------- analog */
+.mc-analog-row { spacing: 1.0769em; }            /* 14 px between dial and date */
+.mc-info { spacing: 0.0769em; }
+.mc-info-below { margin-top: 0.7692em; }
+.mc-weekday {
+  font-size: 1em;                                /* 13 px */
+  font-weight: 600;
+}
+.mc-daymonth {
+  font-size: 1.3846em;                           /* 18 px */
+  font-weight: 700;
+  letter-spacing: -0.0111em;
+}
+.mc-label-below { margin: 0.5em 0 0 0; text-align: center; }
+.mc-analog.mc-small { min-width: 0; }
+.mc-analog.mc-medium { min-width: 0; }
+
+/* ---------------------------------------------------------------- month (large) */
+.mc-month { spacing: 0.1538em; margin-top: 0.9231em; }
+.mc-week-row { spacing: 0.1538em; }
+.mc-cell {
+  width: 2.0769em;                               /* 25 px */
+  height: 1.6186em;                              /* + padding-top = 25 px: a round "today" */
+  text-align: center;
+  font-size: 0.9231em;                           /* 12 px – sizes above are relative to this */
+  font-weight: 500;
+  border-radius: 99px;
+  padding-top: 0.4583em;
+}
+.mc-head {
+  font-weight: 700;
+  font-size: 0.7692em;                           /* 10 px */
+  height: 1.6em;
+  width: 2.4923em;                               /* same width as a day cell (25 px) */
+  padding-top: 0.25em;
+}
+.mc-today { font-weight: 700; }
+
+/* ---------------------------------------------------------------- variants */
+.mc-accent StLabel { color: #ffffff; }
+.mc-accent .mc-dim { color: rgba(255, 255, 255, 0.70); }
+.mc-accent .mc-weekend { color: rgba(255, 255, 255, 0.72); }
+
+.mc-accent-dark-text { border: 1px solid rgba(0, 0, 0, 0.08); }
+.mc-accent-dark-text StLabel { color: #1d1d1f; }
+.mc-accent-dark-text .mc-dim { color: rgba(29, 29, 31, 0.62); }
+.mc-accent-dark-text .mc-weekend { color: rgba(29, 29, 31, 0.62); }
+
+.mc-light { border: 1px solid rgba(0, 0, 0, 0.08); }
+.mc-light StLabel { color: #1d1d1f; }
+.mc-light .mc-dim { color: rgba(29, 29, 31, 0.50); }
+.mc-light .mc-weekend { color: rgba(29, 29, 31, 0.52); }
+
+.mc-dark { border: 1px solid rgba(255, 255, 255, 0.10); }
+.mc-dark StLabel { color: #f2f2f7; }
+.mc-dark .mc-dim { color: rgba(242, 242, 247, 0.52); }
+.mc-dark .mc-weekend { color: rgba(242, 242, 247, 0.55); }
+
+/* no background: right on the wallpaper */
+.mc-clear { border: none; }
+.mc-clear-light StLabel { color: #ffffff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); }
+.mc-clear-light .mc-dim { color: rgba(255, 255, 255, 0.82); }
+.mc-clear-light .mc-weekend { color: rgba(255, 255, 255, 0.78); }
+.mc-clear-dark StLabel { color: #1d1d1f; text-shadow: 0 1px 3px rgba(255, 255, 255, 0.55); }
+.mc-clear-dark .mc-dim { color: rgba(29, 29, 31, 0.72); }
+.mc-clear-dark .mc-weekend { color: rgba(29, 29, 31, 0.66); }

@@ -1,0 +1,169 @@
+# Monterra Media Reminder – de
+msgid ""
+msgstr ""
+"Project-Id-Version: monterra-media@monterra 1.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+msgid "Accent colour – card in the accent colour"
+msgstr "Akzentfarbe – Karte in der Akzentfarbe"
+
+msgid "Add the series you are watching – then just click season, disc and episode."
+msgstr "Füge die Serien hinzu, die du gerade schaust – dann einfach Staffel, Disc und Folge anklicken."
+
+msgid "Appearance"
+msgstr "Darstellung"
+
+msgid "Automatic (from the theme)"
+msgstr "Automatisch (vom Theme)"
+
+msgid "Automatic takes the accent colour of the Monterra theme (blue with other themes)."
+msgstr "„Automatisch“ übernimmt die Akzentfarbe des Monterra-Themes (bei anderen Themes Blau)."
+
+msgid "Background opacity"
+msgstr "Deckkraft des Hintergrunds"
+
+msgid "Blue"
+msgstr "Blau"
+
+msgid "Brown"
+msgstr "Braun"
+
+msgid "Click a series to show the numbers, then click season, disc and episode. Double-click the name to rename it. Several lists: add the widget more than once."
+msgstr "Serie anklicken, um die Zahlen zu zeigen, dann Staffel, Disc und Folge anklicken. Doppelklick auf den Namen benennt sie um. Mehrere Listen: das Widget mehrfach hinzufügen."
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Disc"
+msgstr "Disc"
+
+msgid "Episode"
+msgstr "Folge"
+
+msgid "Graphite"
+msgstr "Graphit"
+
+msgid "Green"
+msgstr "Grün"
+
+msgid "Grey"
+msgstr "Grau"
+
+#, no-c-format
+msgid "Height at 100 % scale. Scroll with the mouse wheel or the scroll bar on the right."
+msgstr "Höhe bei 100 % Skalierung. Blättern mit dem Mausrad oder der Bildlaufleiste rechts."
+
+msgid "Indigo"
+msgstr "Indigo"
+
+msgid "Larger"
+msgstr "Größer"
+
+msgid "Last changed series at the top"
+msgstr "Zuletzt geänderte Serie oben"
+
+msgid "Light"
+msgstr "Hell"
+
+#, no-c-format
+msgid "Makes the whole widget larger or smaller, e.g. 150–200 % on 4K screens without display scaling. Quicker: Ctrl + mouse wheel over the widget, or right-click → Larger / Smaller."
+msgstr "Macht das ganze Widget größer oder kleiner, z. B. 150–200 % auf 4K-Bildschirmen ohne Anzeigeskalierung. Schneller: Strg + Mausrad über dem Widget oder Rechtsklick → Größer / Kleiner."
+
+msgid "Monterra Media Reminder"
+msgstr "Monterra Media Reminder"
+
+msgid "Monterra – light or dark card, follows the theme"
+msgstr "Monterra – helle oder dunkle Karte, folgt dem Theme"
+
+msgid "Name of the series"
+msgstr "Name der Serie"
+
+msgid "New series"
+msgstr "Neue Serie"
+
+msgid "No series here yet – add one with \"New series\"."
+msgstr "Hier gibt es noch keine Serie – füge eine mit „Neue Serie“ hinzu."
+
+msgid "Orange"
+msgstr "Orange"
+
+#, no-c-format
+msgid "Original size (100 %)"
+msgstr "Originalgröße (100 %)"
+
+msgid "Pink"
+msgstr "Pink"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Red"
+msgstr "Rot"
+
+msgid "Remembers season, disc and episode for each series you watch on DVD or Blu-ray – one click on the numbers 1–10. In the Monterra style."
+msgstr "Merkt sich Staffel, Disc und Folge jeder Serie, die du auf DVD oder Blu-ray schaust – ein Klick auf die Zahlen 1–10. Im Monterra-Stil."
+
+msgid "Restore deleted series"
+msgstr "Gelöschte Serie wiederherstellen"
+
+#, no-c-format
+msgid "Scale (%)"
+msgstr "Skalierung (%)"
+
+msgid "Scroll when the list is higher than"
+msgstr "Blättern, wenn die Liste höher ist als"
+
+msgid "Season"
+msgstr "Staffel"
+
+#, no-c-format
+msgid "Season %s · Disc %s · Episode %s"
+msgstr "Staffel %s · Disc %s · Folge %s"
+
+#, no-c-format
+msgid "Season %s · Episode %s"
+msgstr "Staffel %s · Folge %s"
+
+msgid "Series"
+msgstr "Serien"
+
+msgid "Show all"
+msgstr "Alle zeigen"
+
+#, no-c-format
+msgid "Show only: %s"
+msgstr "Nur zeigen: %s"
+
+msgid "Smaller"
+msgstr "Kleiner"
+
+msgid "Streaming"
+msgstr "Streaming"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Teal"
+msgstr "Petrol"
+
+msgid "The accent colour card turns darker with a dark theme."
+msgstr "Die Akzentkarte wird bei dunklem Theme dunkler."
+
+msgid "The lists are saved in ~/.local/share/monterra-media/. Removing the widget keeps its list there as a backup."
+msgstr "Die Listen liegen in ~/.local/share/monterra-media/. Wird das Widget entfernt, bleibt seine Liste dort als Sicherung erhalten."
+
+msgid "Yellow"
+msgstr "Gelb"
+
+msgid "px"
+msgstr "px"

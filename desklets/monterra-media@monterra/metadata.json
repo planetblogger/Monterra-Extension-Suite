@@ -1,0 +1,17 @@
+{
+  "uuid": "monterra-media@monterra",
+  "name": "Monterra Media Reminder",
+  "description": "Remembers season, disc and episode for each series you watch on DVD or Blu-ray – one click on the numbers 1–10. In the Monterra style.",
+  "version": "1.1.3",
+  "cinnamon-version": [
+    "5.8",
+    "6.0",
+    "6.2",
+    "6.4",
+    "6.6",
+    "6.8"
+  ],
+  "max-instances": 4,
+  "prevent-decorations": true,
+  "author": "Monterra"
+}

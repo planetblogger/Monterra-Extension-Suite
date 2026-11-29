@@ -8,7 +8,7 @@
    or the inherited 13 px (boxes). */
 
 .mt-card {
-  font-family: "Inter", "Inter Variable", "Ubuntu", sans-serif;
+  font-family: Inter, Ubuntu, sans-serif;            /* a quoted name after a comma breaks St's parser */
   font-feature-settings: "tnum", "cv11";
   border-radius: 1.5385em;                       /* 20 px */
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -53,16 +53,14 @@
   font-weight: 500;
   padding: 0.4167em 0.3333em 0.5em 0.3333em;
 }
-.mt-scroll { }
-.mt-scroll StScrollBar { min-width: 0.3846em; padding: 0; margin-left: 0.2308em; }
-.mt-scroll StScrollBar StBin#trough { background-color: transparent; border: none; }
-.mt-scroll StScrollBar StButton#vhandle {
-  border-radius: 99px;
-  border: none;
-  background-color: rgba(255, 255, 255, 0.35);
-}
-.mt-light .mt-scroll StScrollBar StButton#vhandle,
-.mt-accent-dark-text .mt-scroll StScrollBar StButton#vhandle { background-color: rgba(0, 0, 0, 0.25); }
+/* scrolling list – the bar is drawn by the desklet's own actors (see makeScroller) */
+.mt-scroll-box { spacing: 0.2308em; }
+.mt-track { width: 0.3846em; border-radius: 99px; background-color: transparent; }
+.mt-thumb { border-radius: 99px; background-color: rgba(255, 255, 255, 0.35); }
+.mt-thumb:hover, .mt-thumb:active { background-color: rgba(255, 255, 255, 0.60); }
+.mt-light .mt-thumb, .mt-accent-dark-text .mt-thumb { background-color: rgba(0, 0, 0, 0.25); }
+.mt-light .mt-thumb:hover, .mt-light .mt-thumb:active,
+.mt-accent-dark-text .mt-thumb:hover, .mt-accent-dark-text .mt-thumb:active { background-color: rgba(0, 0, 0, 0.40); }
 
 /* new task */
 .mt-add-row { margin-top: 0.1538em; }

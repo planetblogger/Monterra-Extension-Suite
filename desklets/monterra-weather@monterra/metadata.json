@@ -2,7 +2,7 @@
   "uuid": "monterra-weather@monterra",
   "name": "Monterra Weather",
   "description": "Elegant weather widget in the Monterra style: current conditions, hourly and 5-day forecast. Data by Open-Meteo.com, no account or API key needed.",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "cinnamon-version": [
     "5.8",
     "6.0",

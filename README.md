@@ -2,17 +2,31 @@
 
 > **Deutsch:** [README.de.md](README.de.md) · **Español:** [README.es.md](README.es.md)
 
-Three desktop widgets (Cinnamon desklets) in the **Monterra** style: a card in the accent colour, Inter typography and two-tone symbols based on the Phosphor icons. A stand-alone add-on to the [Monterra theme](https://github.com/planetblogger/Monterra) – **not** part of its setup package, and it works with any other Cinnamon theme as well.
+Five desktop widgets (Cinnamon desklets) in the **Monterra** style: a card in the accent colour, Inter typography and two-tone symbols based on the Phosphor icons. A stand-alone add-on to the [Monterra theme](https://github.com/planetblogger/Monterra) – **not** part of its setup package, and it works with any other Cinnamon theme as well.
 
-![Monterra Extension Suite](previews/monterra-extension-suite.png)
+![Monterra Extension Suite](previews/monterra-extension-suite.jpg)
 
 | Widget | What it does |
 |---|---|
-| **Monterra Weather** 1.4.2 | Current weather, hourly forecast and 5-day forecast with temperature bars. Data from Open-Meteo – free, no account, no API key. |
-| **Monterra To-Do** 1.2.2 | A task list to tick off. Several lists side by side ("Shopping", "Project" …). |
-| **Monterra Notes** 1.0 | Notes typed or **handwritten** – with a graphics tablet, pen pressure and the pen's eraser end. |
+| **Monterra Weather** 1.4.3 | Current weather, hourly forecast and 5-day forecast with temperature bars. Data from Open-Meteo – free, no account, no API key. |
+| **Monterra To-Do** 1.2.4 | A task list to tick off. Several lists side by side ("Shopping", "Project" …). |
+| **Monterra Notes** 1.0.1 | Notes typed or **handwritten** – with a graphics tablet, pen pressure and the pen's eraser end. |
+| **Monterra Clock** 1.0.2 | Time and date – digital or analog, on a card or **transparent** right on the wallpaper, optionally with a month calendar or another time zone. |
+| **Monterra Media Reminder** 1.1.3 | Remembers season, disc and episode for each series you watch on DVD, Blu-ray or a streaming service – one click on the numbers 1–10. |
 
 Made for Linux Mint 22.x (Cinnamon 6.6) and Mint 23 (Cinnamon 6.8); runs on Cinnamon 5.8 and later. Sharp on 4K: every widget scales from 50 to 300 %.
+
+## Gallery
+
+| **Light and dark** | **Weather** |
+|---|---|
+| <img src="previews/light-and-dark.jpg" alt="Light and dark"> | <img src="previews/weather.jpg" alt="Weather"> |
+| **To-Do** | **Notes** |
+| <img src="previews/todo.jpg" alt="To-Do"> | <img src="previews/notes.jpg" alt="Notes"> |
+| **Clock** | **Media Reminder** |
+| <img src="previews/clock.jpg" alt="Clock"> | <img src="previews/media-reminder.jpg" alt="Media Reminder"> |
+| **13 accent colours** | **Setup assistant** |
+| <img src="previews/accent-colours.jpg" alt="13 accent colours"> | <img src="previews/setup-assistant.jpg" alt="Setup assistant"> |
 
 ## Installation
 
@@ -22,7 +36,7 @@ Download and unpack the suite, open a terminal in the folder and start the insta
 bash install.sh
 ```
 
-The installer asks for the language (Deutsch · English · Español), then shows the three widgets with their status (*not installed* / *installed* / *update*). Tick the ones you want – that's it. With Zenity (preinstalled on Linux Mint) the questions appear in windows, otherwise in the terminal.
+The installer asks for the language (Deutsch · English · Español), then shows the five widgets with their status (*not installed* / *installed* / *update*). Tick the ones you want – that's it. On the desktop a setup assistant in the Monterra style opens (like the one of the Monterra theme): language and install/remove on the first page, the widgets as cards with previews, a summary, then the progress. No password needed. Without GTK the simple Zenity dialogs or the terminal are used.
 
 Already installed widgets are updated; settings, lists and notes are kept.
 
@@ -30,14 +44,15 @@ Already installed widgets are updated; settings, lists and notes are kept.
 
 | Command | Effect |
 |---|---|
-| `bash install.sh --install=all` | install or update all three |
+| `bash install.sh --install=all` | install or update all five |
 | `bash install.sh --install=weather,notes` | only the named widgets |
 | `bash install.sh --remove=todo` | remove a widget – lists and notes are kept |
 | `bash install.sh --files-only` | do not put new widgets on the desktop |
 | `bash install.sh --text` | ask in the terminal instead of windows |
+| `bash install.sh --classic` | simple dialogs instead of the setup assistant |
 | `bash install.sh --lang=es` | choose the language (`de`, `en`, `es`) |
 
-Names: `weather`, `todo`, `notes` or `all`.
+Names: `weather`, `todo`, `notes`, `clock`, `media` or `all`.
 
 New widgets are placed at the top right of the desktop without overlapping – drag them wherever you like. More copies (a second city, another list, more notes): right-click the desktop → **Add Desklets**.
 
@@ -51,9 +66,13 @@ Right-click a widget → **Configure…** for its settings. **Ctrl + mouse wheel
 
 **Notes** – click and type, or write with the pen. A graphics tablet always draws (harder pressure, wider line) and its eraser end erases. With mouse or touchpad pick a tool in the bar: type, pen, eraser, ink colour, undo. Writing lines and line width in the settings.
 
+**Clock** – digital (date above large digits) or analog (round dial; dark at night if you like). Three sizes, the large one with a month calendar. Style *Transparent* puts only the time on the wallpaper, in light or dark lettering with a soft shadow. 24 or 12 hours like the panel clock or fixed, seconds, year and calendar week on request. For a second clock pick a city from the time zone list (or enter another one); its name appears as the label.
+
+**Media Reminder** – *New series* + name + Enter. Click a series (or its arrow) to unfold it: choose DVD, Blu-ray or Streaming and click the buttons 1–10 for season, disc and episode – done. A card stays open until you fold it again, several can be open at once. Long lists scroll (height adjustable in the settings). The three symbols in the header show only DVDs, Blu-rays or streaming series (click again for all); a new series gets the medium shown. The series changed last is at the top when the widget starts. Double-click the name to rename it, × deletes it (right-click → *Restore deleted series*).
+
 ## Lightweight
 
-The widgets run inside Cinnamon: no extra program, no autostart entry, no extra packages. Weather sends one small request per interval (about 2 KB) and keeps the last answer in `~/.cache/monterra-weather/`. To-Do and Notes do nothing until you click and save small files in `~/.local/share/monterra-todo/` and `~/.local/share/monterra-notes/`.
+The widgets run inside Cinnamon: no extra program, no autostart entry, no extra packages. Weather sends one small request per interval (about 2 KB) and keeps the last answer in `~/.cache/monterra-weather/`. To-Do and Notes do nothing until you click and save small files in `~/.local/share/monterra-todo/` and `~/.local/share/monterra-notes/` (Media Reminder: `~/.local/share/monterra-media/`). The clock is woken by Cinnamon's own wall clock once a minute (once a second with seconds shown) and only changes a few labels.
 
 ## Privacy
 
@@ -68,7 +87,8 @@ Widgets and installer: English, German, Spanish. Translations are in `desklets/*
 ```
 install.sh            installer (de / en / es)
 languages/            installer texts
-desklets/             the three widgets (Cinnamon desklets)
+tools/wizard.py       the setup assistant
+desklets/             the five widgets (Cinnamon desklets)
 previews/             screenshots
 ```
 

@@ -2,17 +2,31 @@
 
 > **English:** [README.md](README.md) · **Español:** [README.es.md](README.es.md)
 
-Drei Schreibtisch-Widgets (Cinnamon-Desklets) im **Monterra**-Stil: eine Karte in der Akzentfarbe, Inter-Typografie und zweifarbige Symbole auf Basis der Phosphor-Icons. Eine eigenständige Ergänzung zum [Monterra-Theme](https://github.com/planetblogger/Monterra) – **nicht** Teil des Setup-Pakets und auch mit jedem anderen Cinnamon-Theme nutzbar.
+Fünf Schreibtisch-Widgets (Cinnamon-Desklets) im **Monterra**-Stil: eine Karte in der Akzentfarbe, Inter-Typografie und zweifarbige Symbole auf Basis der Phosphor-Icons. Eine eigenständige Ergänzung zum [Monterra-Theme](https://github.com/planetblogger/Monterra) – **nicht** Teil des Setup-Pakets und auch mit jedem anderen Cinnamon-Theme nutzbar.
 
-![Monterra Extension Suite](previews/monterra-extension-suite.png)
+![Monterra Extension Suite](previews/monterra-extension-suite.jpg)
 
 | Widget | Was es kann |
 |---|---|
-| **Monterra Wetter** 1.4.2 | Aktuelles Wetter, stündliche Vorhersage und 5-Tage-Vorhersage mit Temperaturbalken. Daten von Open-Meteo – kostenlos, ohne Konto, ohne API-Schlüssel. |
-| **Monterra To-Do** 1.2.2 | Aufgabenliste zum Abhaken. Mehrere Listen nebeneinander („Einkauf“, „Projekt“ …). |
-| **Monterra Notizen** 1.0 | Notizen getippt oder **handschriftlich** – mit Grafiktablett, Stiftdruck und Radierer-Ende des Stifts. |
+| **Monterra Wetter** 1.4.3 | Aktuelles Wetter, stündliche Vorhersage und 5-Tage-Vorhersage mit Temperaturbalken. Daten von Open-Meteo – kostenlos, ohne Konto, ohne API-Schlüssel. |
+| **Monterra To-Do** 1.2.4 | Aufgabenliste zum Abhaken. Mehrere Listen nebeneinander („Einkauf“, „Projekt“ …). |
+| **Monterra Notizen** 1.0.1 | Notizen getippt oder **handschriftlich** – mit Grafiktablett, Stiftdruck und Radierer-Ende des Stifts. |
+| **Monterra Uhr** 1.0.2 | Uhrzeit und Datum – digital oder analog, auf einer Karte oder **transparent** direkt auf dem Hintergrundbild, wahlweise mit Monatskalender oder anderer Zeitzone. |
+| **Monterra Media Reminder** 1.1.3 | Merkt sich Staffel, Disc und Folge jeder Serie, die du auf DVD, Blu-ray oder bei einem Streaming-Dienst schaust – ein Klick auf die Zahlen 1–10. |
 
 Gemacht für Linux Mint 22.x (Cinnamon 6.6) und Mint 23 (Cinnamon 6.8); läuft ab Cinnamon 5.8. Scharf auf 4K: Jedes Widget lässt sich von 50 bis 300 % skalieren.
+
+## Ansichten
+
+| **Hell und dunkel** | **Wetter** |
+|---|---|
+| <img src="previews/light-and-dark.jpg" alt="Hell und dunkel"> | <img src="previews/weather.jpg" alt="Wetter"> |
+| **To-Do** | **Notizen** |
+| <img src="previews/todo.jpg" alt="To-Do"> | <img src="previews/notes.jpg" alt="Notizen"> |
+| **Uhr** | **Media Reminder** |
+| <img src="previews/clock.jpg" alt="Uhr"> | <img src="previews/media-reminder.jpg" alt="Media Reminder"> |
+| **13 Akzentfarben** | **Einrichtungs-Assistent** |
+| <img src="previews/accent-colours.jpg" alt="13 Akzentfarben"> | <img src="previews/setup-assistant.jpg" alt="Einrichtungs-Assistent"> |
 
 ## Installation
 
@@ -22,7 +36,7 @@ Suite herunterladen und entpacken, im Ordner ein Terminal öffnen und den Instal
 bash install.sh
 ```
 
-Der Installer fragt nach der Sprache (Deutsch · English · Español) und zeigt dann die drei Widgets mit ihrem Status (*nicht installiert* / *installiert* / *Update*). Gewünschte Widgets anhaken – fertig. Mit Zenity (bei Linux Mint vorinstalliert) erscheinen die Fragen in Fenstern, sonst im Terminal.
+Der Installer fragt nach der Sprache (Deutsch · English · Español) und zeigt dann die fünf Widgets mit ihrem Status (*nicht installiert* / *installiert* / *Update*). Gewünschte Widgets anhaken – fertig. Auf dem Desktop öffnet sich ein Einrichtungs-Assistent im Monterra-Stil (wie beim Monterra-Theme): Sprache und Installieren/Entfernen auf der ersten Seite, die Widgets als Karten mit Vorschau, eine Zusammenfassung, dann der Fortschritt. Kein Passwort nötig. Ohne GTK kommen die einfachen Zenity-Dialoge oder das Terminal zum Einsatz.
 
 Bereits installierte Widgets werden aktualisiert; Einstellungen, Listen und Notizen bleiben erhalten.
 
@@ -30,14 +44,15 @@ Bereits installierte Widgets werden aktualisiert; Einstellungen, Listen und Noti
 
 | Befehl | Wirkung |
 |---|---|
-| `bash install.sh --install=all` | alle drei installieren oder aktualisieren |
+| `bash install.sh --install=all` | alle fünf installieren oder aktualisieren |
 | `bash install.sh --install=weather,notes` | nur die genannten Widgets |
 | `bash install.sh --remove=todo` | Widget entfernen – Listen und Notizen bleiben |
 | `bash install.sh --files-only` | neue Widgets nicht auf den Schreibtisch legen |
 | `bash install.sh --text` | Fragen im Terminal statt in Fenstern |
+| `bash install.sh --classic` | einfache Dialoge statt Einrichtungs-Assistent |
 | `bash install.sh --lang=de` | Sprache wählen (`de`, `en`, `es`) |
 
-Namen: `weather`, `todo`, `notes` oder `all` (auch `wetter`, `aufgaben`, `notizen`).
+Namen: `weather`, `todo`, `notes`, `clock`, `media` oder `all` (auch `wetter`, `aufgaben`, `notizen`, `uhr`, `serien`).
 
 Neue Widgets landen oben rechts auf dem Schreibtisch, ohne sich zu überlappen – danach einfach verschieben. Weitere Exemplare (zweite Stadt, weitere Liste, mehr Notizen): Rechtsklick auf den Schreibtisch → **Desklets hinzufügen**.
 
@@ -51,9 +66,13 @@ Rechtsklick auf ein Widget → **Konfigurieren …** öffnet die Einstellungen. 
 
 **Notizen** – anklicken und tippen oder mit dem Stift schreiben. Ein Grafiktablett zeichnet immer (mehr Druck, breitere Linie), sein Radierer-Ende radiert. Mit Maus oder Touchpad ein Werkzeug in der Leiste wählen: Tippen, Stift, Radierer, Tintenfarbe, Rückgängig. Schreiblinien und Strichstärke in den Einstellungen.
 
+**Uhr** – digital (Datum über großen Ziffern) oder analog (rundes Zifferblatt, auf Wunsch nachts dunkel). Drei Größen, die große mit Monatskalender. Der Stil *Transparent* zeigt nur die Uhr auf dem Hintergrundbild, mit heller oder dunkler Schrift und weichem Schatten. 24 oder 12 Stunden wie die Uhr in der Leiste oder fest eingestellt, auf Wunsch Sekunden, Jahr und Kalenderwoche. Für eine zweite Uhr eine Stadt aus der Zeitzonen-Liste wählen (oder eine andere eingeben); ihr Name erscheint als Beschriftung.
+
+**Media Reminder** – *Neue Serie* + Name + Eingabe. Serie (oder ihren Pfeil) anklicken klappt sie auf: DVD, Blu-ray oder Streaming wählen und die Knöpfe 1–10 für Staffel, Disc und Folge anklicken – fertig. Eine Karte bleibt offen, bis du sie wieder zuklappst; mehrere können gleichzeitig offen sein. Lange Listen lassen sich blättern (Höhe in den Einstellungen). Die drei Symbole im Kopf zeigen nur DVDs, Blu-rays oder Streaming-Serien (erneuter Klick: alle); eine neue Serie bekommt das gerade gezeigte Medium. Die zuletzt geänderte Serie steht beim Start oben. Doppelklick auf den Namen benennt um, × löscht (Rechtsklick → *Gelöschte Serie wiederherstellen*).
+
 ## Leichtgewichtig
 
-Die Widgets laufen in Cinnamon selbst: kein Zusatzprogramm, kein Autostart-Eintrag, keine zusätzlichen Pakete. Das Wetter-Widget stellt pro Intervall eine kleine Anfrage (etwa 2 KB) und merkt sich die letzte Antwort in `~/.cache/monterra-weather/`. To-Do und Notizen tun nichts, solange du nicht klickst, und speichern kleine Dateien in `~/.local/share/monterra-todo/` und `~/.local/share/monterra-notes/`.
+Die Widgets laufen in Cinnamon selbst: kein Zusatzprogramm, kein Autostart-Eintrag, keine zusätzlichen Pakete. Das Wetter-Widget stellt pro Intervall eine kleine Anfrage (etwa 2 KB) und merkt sich die letzte Antwort in `~/.cache/monterra-weather/`. To-Do und Notizen tun nichts, solange du nicht klickst, und speichern kleine Dateien in `~/.local/share/monterra-todo/` und `~/.local/share/monterra-notes/` (Media Reminder: `~/.local/share/monterra-media/`). Die Uhr wird von Cinnamons eigener Uhr einmal pro Minute geweckt (mit Sekunden einmal pro Sekunde) und ändert dann nur ein paar Beschriftungen.
 
 ## Datenschutz
 
@@ -68,7 +87,8 @@ Widgets und Installer: Deutsch, Englisch, Spanisch. Die Übersetzungen liegen in
 ```
 install.sh            Installer (de / en / es)
 languages/            Texte des Installers
-desklets/             die drei Widgets (Cinnamon-Desklets)
+tools/wizard.py       der Einrichtungs-Assistent
+desklets/             die fünf Widgets (Cinnamon-Desklets)
 previews/             Bildschirmfotos
 ```
 

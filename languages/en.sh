@@ -12,7 +12,7 @@ S_NO_SUDO="Please run without sudo – the widgets are set up for your user only
 S_WRONG_DIR="Folder \"desklets\" not found – please run this inside the unpacked Monterra Extension Suite folder."
 S_NO_CINNAMON="Cinnamon is not running right now.\nThe widgets will be installed and appear after your next login under\nright-click on the desktop → Add Desklets."
 
-S_Q_MODE="Welcome to the Monterra Extension Suite!\n\nThree widgets for the Cinnamon desktop in the Monterra style.\nWhat would you like to do?"
+S_Q_MODE="Welcome to the Monterra Extension Suite!\n\nFive widgets for the Cinnamon desktop in the Monterra style.\nWhat would you like to do?"
 S_MODE_INSTALL="Install or update widgets"
 S_MODE_REMOVE="Remove widgets"
 
@@ -27,6 +27,10 @@ S_W_TODO="Monterra To-Do"
 S_D_TODO="Task list to tick off – several lists possible"
 S_W_NOTES="Monterra Notes"
 S_D_NOTES="Typed or handwritten notes – with graphics tablet and pen pressure"
+S_W_CLOCK="Monterra Clock"
+S_D_CLOCK="Time and date – also with a month calendar or another time zone"
+S_W_MEDIA="Monterra Media Reminder"
+S_D_MEDIA="Remembers season, disc and episode of your DVD and Blu-ray series"
 
 S_ST_NEW="not installed"
 S_ST_SAME="installed (%s)"
@@ -46,12 +50,51 @@ S_R_REMOVED="✓ %s removed"
 S_R_FAILED="✗ %s: failed"
 
 S_DONE_INSTALL="Done!\n\n%s\nSettings: right-click a widget → Configure…\nResize at once: Ctrl + mouse wheel over the widget.\nMore widgets: right-click on the desktop → Add Desklets."
-S_DONE_REMOVE="Done!\n\n%s\nYour lists and notes are still in\n~/.local/share/monterra-todo/ and ~/.local/share/monterra-notes/."
+S_DONE_REMOVE="Done!\n\n%s\nYour lists and notes are still in\n~/.local/share/monterra-todo/, ~/.local/share/monterra-notes/ and ~/.local/share/monterra-media/."
 S_HINT_RESTART="If a widget does not appear right away: Alt+F2, then r and Enter."
 
 S_PROMPT_CHOICE="Choice (Enter = %s): "
 S_PROMPT_LIST="Numbers separated by spaces (e.g. 1 3), a = all, Enter = %s: "
 S_ALL="all"
+
+# ---- setup assistant (tools/wizard.py)
+S_W_BACK="Back"
+S_W_INSTALL="Install"
+S_W_REMOVE_BTN="Remove"
+S_W_LANGUAGE="Language"
+S_W_WELCOME_T="Welcome to the Monterra Extension Suite"
+S_W_WELCOME_D="Five lightweight widgets for the Cinnamon desktop in the Monterra style – Weather, To-Do, Notes, Clock and Media Reminder. They run right inside Cinnamon, with no extra program and no autostart entry."
+S_W_MODE_INSTALL_T="Install or update"
+S_W_MODE_INSTALL_D="Choose widgets and put them on the desktop. Settings, lists and notes are kept."
+S_W_MODE_REMOVE_T="Remove widgets"
+S_W_MODE_REMOVE_D="Take chosen widgets off the desktop and uninstall them. Lists and notes are kept as a backup."
+S_W_STEP_WELCOME="Welcome"
+S_W_STEP_WIDGETS="Widgets"
+S_W_STEP_SUMMARY="Summary"
+S_W_STEP_INSTALL="Installation"
+S_W_STEP_REMOVE="Remove"
+S_W_WIDGETS_T="Which widgets would you like?"
+S_W_WIDGETS_D="Widgets that are already installed are updated."
+S_W_REMOVE_T="Which widgets should be removed?"
+S_W_REMOVE_D="Your lists and notes are kept as a backup."
+S_W_PLACE_T="Put new widgets on the desktop right away"
+S_W_PLACE_D="Otherwise later: right-click on the desktop → Add Desklets."
+S_W_SUMMARY_T="All set"
+S_W_SUMMARY_D="These widgets will be installed now. No password is needed – the widgets are set up for your user only."
+S_W_SUMMARY_REMOVE_D="These widgets will be removed now:"
+S_W_RUN_INSTALL="Installing widgets …"
+S_W_RUN_REMOVE="Removing widgets …"
+S_W_RUN_D="This only takes a moment. If needed, Cinnamon briefly reloads the desktop – your windows stay open."
+S_W_DONE_T="Done!"
+S_W_REMOVED_T="Removed"
+S_W_DONE_D="Settings: right-click a widget → Configure…\n\nResize at once: Ctrl + mouse wheel over the widget.\n\nMore widgets: right-click on the desktop → Add Desklets."
+S_W_REMOVED_D="Your lists and notes are still in ~/.local/share/monterra-todo/, ~/.local/share/monterra-notes/ and ~/.local/share/monterra-media/."
+S_W_FAILED_T="Not everything worked"
+S_W_FAILED_D="Details are below. You can simply run the assistant again."
+S_W_DETAILS="Details"
+S_W_QUIT_Q="The installation is still running. Quit anyway?"
+S_W_PICK_ONE="Please choose at least one widget."
+S_W_BADGE_NEW="New"
 
 S_HELP="Monterra Extension Suite – installer
 
@@ -60,6 +103,7 @@ S_HELP="Monterra Extension Suite – installer
   bash install.sh --remove=LIST        remove without questions
   bash install.sh --files-only         do not put new widgets on the desktop
   bash install.sh --text               ask in the terminal instead of windows
+  bash install.sh --classic            simple dialogs instead of the setup assistant
   bash install.sh --lang=de|en|es      choose the language
 
-LIST: all or e.g. weather,todo,notes"
+LIST: all or e.g. weather,todo,notes,clock,media"

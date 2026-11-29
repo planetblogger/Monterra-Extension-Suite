@@ -8,7 +8,7 @@
    inherited 13 px (boxes). No CSS box-shadow – the shadow is drawn once by the desklet. */
 
 .mn-card {
-  font-family: "Inter", "Inter Variable", "Ubuntu", sans-serif;
+  font-family: Inter, Ubuntu, sans-serif;            /* a quoted name after a comma breaks St's parser */
   font-feature-settings: "tnum", "cv11";
   border-radius: 1.5385em;                       /* 20 px */
   border: 1px solid rgba(255, 255, 255, 0.18);

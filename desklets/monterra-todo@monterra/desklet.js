@@ -16,13 +16,28 @@ const PopupMenu = imports.ui.popupMenu;
 const Gettext = imports.gettext;
 
 const UUID = "monterra-todo@monterra";
-Gettext.bindtextdomain(UUID, GLib.get_home_dir() + "/.local/share/locale");
+const LOCALE_DIR = GLib.get_home_dir() + "/.local/share/locale";
+Gettext.bindtextdomain(UUID, LOCALE_DIR);
+// The installer also puts the translation in as "<uuid>.<version>.mo". A running Cinnamon keeps a
+// translation file open once it has read it; a new name per version means an update can never
+// mix an old, still-open file with new texts (menus showed garbled text after an update).
+let DOMAIN = UUID;
+function useVersionedTexts(meta) {
+    const domain = `${UUID}.${meta && meta.version}`;
+    for (const lang of GLib.get_language_names()) {
+        if (GLib.file_test(`${LOCALE_DIR}/${lang}/LC_MESSAGES/${domain}.mo`, GLib.FileTest.EXISTS)) {
+            Gettext.bindtextdomain(domain, LOCALE_DIR);
+            DOMAIN = domain;
+            return;
+        }
+    }
+}
 function _(str) {
-    const t = Gettext.dgettext(UUID, str);
+    const t = Gettext.dgettext(DOMAIN, str);
     return t !== str ? t : Gettext.gettext(str);
 }
 function ngettext(one, many, n) {
-    const t = Gettext.dngettext(UUID, one, many, n);
+    const t = Gettext.dngettext(DOMAIN, one, many, n);
     return (t !== one && t !== many) ? t : (n === 1 ? one : many);
 }
 
@@ -65,10 +80,93 @@ function decode(bytes) {
     return imports.byteArray.toString(bytes);
 }
 
+// ---------------------------------------------------------------- scrolling without St's scroll bar
+// St's own scroll bar grabs the pointer while it is dragged. On a desklet that grab can stay
+// behind (the desklet's drag-and-drop sees the same click), and the next click on the bar then
+// trips an assertion in Cinnamon – the desktop falls back to "fallback mode". So the scroll view
+// only scrolls (mouse wheel, policy EXTERNAL) and the bar beside it is our own: two plain actors,
+// dragged the same safe way the Notes widget draws (keyboard/pointer taken with pushModal, moves
+// read from the stage). The click never reaches the desklet's drag-and-drop.
+function makeScroller(owner, content, maxHeightEm, prefix) {
+    const scroll = new St.ScrollView({ style_class: `${prefix}-scroll`, x_expand: true,
+                                       style: `max-height: ${maxHeightEm.toFixed(3)}em;` });
+    scroll.set_policy(St.PolicyType.NEVER, St.PolicyType.EXTERNAL);
+    scroll.add_actor(content);
+    const adj = scroll.vscroll.adjustment;
+
+    const track = new St.Widget({ style_class: `${prefix}-track`, reactive: true, y_expand: true });
+    const thumb = new St.Widget({ style_class: `${prefix}-thumb`, reactive: true });
+    track.add_child(thumb);
+
+    const box = new St.BoxLayout({ style_class: `${prefix}-scroll-box`, x_expand: true });
+    box.add_child(scroll);
+    box.add_child(track);
+
+    const update = () => {
+        const h = track.height, page = adj.page_size, upper = adj.upper;
+        const needed = upper > page + 1 && h > 0;
+        track.opacity = needed ? 255 : 0;
+        track.reactive = needed;
+        if (!needed) return;
+        const th = Math.max(h * page / upper, Math.min(h, 24 * owner._px()));
+        const y = (h - th) * (adj.value / Math.max(1, upper - page));
+        thumb.set_size(track.width, Math.round(th));
+        thumb.set_position(0, Math.round(y));
+    };
+    const ids = [adj.connect("notify::value", update), adj.connect("changed", update)];
+    track.connect("notify::height", update);
+    track.connect("notify::width", update);
+    box.connect("destroy", () => {
+        for (const id of ids) adj.disconnect(id);
+        owner._endScrollDrag && owner._endScrollDrag();
+    });
+
+    // drag the thumb, or click the track to jump there
+    track.connect("button-press-event", (actor, event) => {
+        if (event.get_button() !== 1) return Clutter.EVENT_PROPAGATE;
+        const [, sy] = event.get_coords();
+        const [, ty] = track.get_transformed_position();
+        const page = adj.page_size, upper = adj.upper, h = track.height;
+        const th = thumb.height;
+        const onThumb = sy >= ty + thumb.y && sy <= ty + thumb.y + th;
+        if (!onThumb) {                                  // jump: centre the thumb on the click
+            const frac = (sy - ty - th / 2) / Math.max(1, h - th);
+            adj.value = Math.max(0, Math.min(upper - page, frac * (upper - page)));
+        }
+        const startY = sy, startValue = adj.value;
+        if (!Main.pushModal(owner.actor)) return Clutter.EVENT_STOP;
+        thumb.add_style_pseudo_class("active");
+        const stageId = global.stage.connect("captured-event", (a, ev) => {
+            const type = ev.type();
+            if (type === Clutter.EventType.MOTION) {
+                const [, y] = ev.get_coords();
+                const range = Math.max(1, track.height - thumb.height);
+                const v = startValue + (y - startY) / range * (adj.upper - adj.page_size);
+                adj.value = Math.max(0, Math.min(adj.upper - adj.page_size, v));
+                return Clutter.EVENT_STOP;
+            }
+            if (type === Clutter.EventType.BUTTON_RELEASE || type === Clutter.EventType.KEY_PRESS) {
+                owner._endScrollDrag();
+                return Clutter.EVENT_STOP;
+            }
+            return type === Clutter.EventType.BUTTON_PRESS ? Clutter.EVENT_STOP : Clutter.EVENT_PROPAGATE;
+        });
+        owner._endScrollDrag = () => {
+            owner._endScrollDrag = null;
+            global.stage.disconnect(stageId);
+            try { thumb.remove_style_pseudo_class("active"); } catch (e) {}
+            try { Main.popModal(owner.actor); } catch (e) {}
+        };
+        return Clutter.EVENT_STOP;                       // never start dragging the whole widget
+    });
+    return { box, scroll, adj };
+}
+
 // ---------------------------------------------------------------- the desklet
 class MonterraTodo extends Desklet.Desklet {
     _init(metadata, deskletId) {
         super._init(metadata, deskletId);
+        useVersionedTexts(metadata);
         this.metadata = metadata;
         this.setHeader(_("To-Do"));
 
@@ -476,11 +574,7 @@ class MonterraTodo extends Desklet.Desklet {
 
         const maxRows = Math.max(3, Number(this.visibleTasks) || 12);
         if (shown.length > maxRows) {
-            const scroll = new St.ScrollView({ style_class: "mt-scroll", x_expand: true,
-                                               style: `max-height: ${(maxRows * ROW_EM).toFixed(2)}em;` });
-            scroll.set_policy(St.PolicyType.NEVER, St.PolicyType.AUTOMATIC);
-            scroll.add_actor(list);
-            this._root.add_child(scroll);
+            this._root.add_child(makeScroller(this, list, maxRows * ROW_EM, "mt").box);
         } else {
             this._root.add_child(list);
         }
@@ -559,6 +653,7 @@ class MonterraTodo extends Desklet.Desklet {
     }
 
     on_desklet_removed(deleteConfig) {
+        if (this._endScrollDrag) this._endScrollDrag();
         if (this._editing) this._commitEdit(false);
         this._release();
         if (this._renderLater) { Meta.later_remove(this._renderLater); this._renderLater = 0; }

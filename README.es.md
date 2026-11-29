@@ -2,17 +2,31 @@
 
 > **English:** [README.md](README.md) · **Deutsch:** [README.de.md](README.de.md)
 
-Tres widgets de escritorio (desklets de Cinnamon) con el estilo **Monterra**: una tarjeta en el color de acento, tipografía Inter y símbolos de dos tonos basados en los iconos Phosphor. Un complemento independiente del [tema Monterra](https://github.com/planetblogger/Monterra): **no** forma parte de su paquete de instalación y funciona también con cualquier otro tema de Cinnamon.
+Cinco widgets de escritorio (desklets de Cinnamon) con el estilo **Monterra**: una tarjeta en el color de acento, tipografía Inter y símbolos de dos tonos basados en los iconos Phosphor. Un complemento independiente del [tema Monterra](https://github.com/planetblogger/Monterra): **no** forma parte de su paquete de instalación y funciona también con cualquier otro tema de Cinnamon.
 
-![Monterra Extension Suite](previews/monterra-extension-suite.png)
+![Monterra Extension Suite](previews/monterra-extension-suite.jpg)
 
 | Widget | Qué hace |
 |---|---|
-| **Monterra Tiempo** 1.4.2 | Tiempo actual, previsión por horas y de 5 días con barras de temperatura. Datos de Open-Meteo: gratis, sin cuenta, sin clave API. |
-| **Monterra Tareas** 1.2.2 | Lista de tareas para marcar. Varias listas a la vez («Compra», «Proyecto»…). |
-| **Monterra Notas** 1.0 | Notas con el teclado o **a mano**: con tableta gráfica, presión del lápiz y el extremo borrador del lápiz. |
+| **Monterra Tiempo** 1.4.3 | Tiempo actual, previsión por horas y de 5 días con barras de temperatura. Datos de Open-Meteo: gratis, sin cuenta, sin clave API. |
+| **Monterra Tareas** 1.2.4 | Lista de tareas para marcar. Varias listas a la vez («Compra», «Proyecto»…). |
+| **Monterra Notas** 1.0.1 | Notas con el teclado o **a mano**: con tableta gráfica, presión del lápiz y el extremo borrador del lápiz. |
+| **Monterra Reloj** 1.0.2 | Hora y fecha – digital o analógico, en una tarjeta o **transparente** sobre el fondo de escritorio, opcionalmente con calendario del mes u otra zona horaria. |
+| **Monterra Media Reminder** 1.1.3 | Recuerda temporada, disco y episodio de cada serie que ves en DVD, Blu-ray o en un servicio de streaming – un clic en los números del 1 al 10. |
 
 Pensado para Linux Mint 22.x (Cinnamon 6.6) y Mint 23 (Cinnamon 6.8); funciona desde Cinnamon 5.8. Nítido en 4K: cada widget se escala del 50 al 300 %.
+
+## Galería
+
+| **Claro y oscuro** | **Tiempo** |
+|---|---|
+| <img src="previews/light-and-dark.jpg" alt="Claro y oscuro"> | <img src="previews/weather.jpg" alt="Tiempo"> |
+| **Tareas** | **Notas** |
+| <img src="previews/todo.jpg" alt="Tareas"> | <img src="previews/notes.jpg" alt="Notas"> |
+| **Reloj** | **Media Reminder** |
+| <img src="previews/clock.jpg" alt="Reloj"> | <img src="previews/media-reminder.jpg" alt="Media Reminder"> |
+| **13 colores de acento** | **Asistente de instalación** |
+| <img src="previews/accent-colours.jpg" alt="13 colores de acento"> | <img src="previews/setup-assistant.jpg" alt="Asistente de instalación"> |
 
 ## Instalación
 
@@ -22,7 +36,7 @@ Descarga y descomprime la suite, abre una terminal en la carpeta y ejecuta el in
 bash install.sh
 ```
 
-El instalador pregunta el idioma (Deutsch · English · Español) y muestra los tres widgets con su estado (*no instalado* / *instalado* / *actualizar*). Marca los que quieras y listo. Con Zenity (preinstalado en Linux Mint) las preguntas aparecen en ventanas; si no, en la terminal.
+El instalador pregunta el idioma (Deutsch · English · Español) y muestra los cinco widgets con su estado (*no instalado* / *instalado* / *actualizar*). Marca los que quieras y listo. En el escritorio se abre un asistente de instalación con el estilo Monterra (como el del tema Monterra): idioma e instalar/quitar en la primera página, los widgets como tarjetas con vista previa, un resumen y luego el progreso. No hace falta contraseña. Sin GTK se usan los diálogos sencillos de Zenity o la terminal.
 
 Los widgets ya instalados se actualizan; se conservan los ajustes, las listas y las notas.
 
@@ -30,14 +44,15 @@ Los widgets ya instalados se actualizan; se conservan los ajustes, las listas y 
 
 | Orden | Efecto |
 |---|---|
-| `bash install.sh --install=all` | instalar o actualizar los tres |
+| `bash install.sh --install=all` | instalar o actualizar los cinco |
 | `bash install.sh --install=weather,notes` | solo los widgets indicados |
 | `bash install.sh --remove=todo` | quitar un widget: se conservan listas y notas |
 | `bash install.sh --files-only` | no poner los widgets nuevos en el escritorio |
 | `bash install.sh --text` | preguntar en la terminal en lugar de ventanas |
+| `bash install.sh --classic` | diálogos sencillos en lugar del asistente |
 | `bash install.sh --lang=es` | elegir el idioma (`de`, `en`, `es`) |
 
-Nombres: `weather`, `todo`, `notes` o `all` (también `tiempo`, `tareas`, `notas`).
+Nombres: `weather`, `todo`, `notes`, `clock`, `media` o `all` (también `tiempo`, `tareas`, `notas`, `reloj`, `series`).
 
 Los widgets nuevos se colocan arriba a la derecha sin solaparse; luego puedes arrastrarlos donde quieras. Más copias (otra ciudad, otra lista, más notas): clic derecho en el escritorio → **Añadir desklets**.
 
@@ -51,9 +66,13 @@ Clic derecho en un widget → **Configurar…** abre sus ajustes. **Ctrl + rueda
 
 **Notas**: haz clic y escribe, o escribe con el lápiz. Una tableta gráfica siempre dibuja (más presión, línea más ancha) y su extremo borrador borra. Con ratón o panel táctil elige una herramienta en la barra: escribir, lápiz, borrador, color de tinta, deshacer. Líneas de escritura y grosor en los ajustes.
 
+**Reloj**: digital (fecha sobre cifras grandes) o analógico (esfera redonda, oscura de noche si quieres). Tres tamaños, el grande con calendario del mes. El estilo *Transparente* muestra solo el reloj sobre el fondo, con letras claras u oscuras y una sombra suave. 24 o 12 horas como el reloj del panel o fijo, y si quieres segundos, año y semana del año. Para un segundo reloj, elige una ciudad de la lista de zonas horarias (o escribe otra); su nombre aparece como etiqueta.
+
+**Media Reminder**: *Nueva serie* + nombre + Intro. Un clic en la serie (o en su flecha) la despliega: elige DVD, Blu-ray o Streaming y haz clic en los botones del 1 al 10 para temporada, disco y episodio. Una tarjeta queda abierta hasta que la pliegas; puede haber varias abiertas a la vez. Las listas largas se desplazan (altura ajustable en los ajustes). Los tres símbolos de la cabecera muestran solo DVD, Blu-ray o series de streaming (otro clic: todas); una serie nueva recibe el medio mostrado. La serie modificada por última vez aparece arriba al iniciar. Doble clic en el nombre para cambiarlo, × para borrarla (clic derecho → *Restaurar serie eliminada*).
+
 ## Ligero
 
-Los widgets funcionan dentro de Cinnamon: sin programa extra, sin entrada de inicio automático, sin paquetes adicionales. El tiempo hace una pequeña consulta por intervalo (unos 2 KB) y guarda la última respuesta en `~/.cache/monterra-weather/`. Tareas y Notas no hacen nada hasta que haces clic y guardan archivos pequeños en `~/.local/share/monterra-todo/` y `~/.local/share/monterra-notes/`.
+Los widgets funcionan dentro de Cinnamon: sin programa extra, sin entrada de inicio automático, sin paquetes adicionales. El tiempo hace una pequeña consulta por intervalo (unos 2 KB) y guarda la última respuesta en `~/.cache/monterra-weather/`. Tareas y Notas no hacen nada hasta que haces clic y guardan archivos pequeños en `~/.local/share/monterra-todo/` y `~/.local/share/monterra-notes/` (Media Reminder: `~/.local/share/monterra-media/`). El reloj lo despierta el propio reloj de Cinnamon una vez por minuto (una vez por segundo si muestra segundos) y solo cambia unas pocas etiquetas.
 
 ## Privacidad
 
@@ -68,7 +87,8 @@ Widgets e instalador: español, inglés y alemán. Las traducciones están en `d
 ```
 install.sh            instalador (de / en / es)
 languages/            textos del instalador
-desklets/             los tres widgets (desklets de Cinnamon)
+tools/wizard.py       el asistente de instalación
+desklets/             los cinco widgets (desklets de Cinnamon)
 previews/             capturas de pantalla
 ```
 

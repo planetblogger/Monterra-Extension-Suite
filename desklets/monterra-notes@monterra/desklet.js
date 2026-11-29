@@ -16,9 +16,24 @@ const PopupMenu = imports.ui.popupMenu;
 const Gettext = imports.gettext;
 
 const UUID = "monterra-notes@monterra";
-Gettext.bindtextdomain(UUID, GLib.get_home_dir() + "/.local/share/locale");
+const LOCALE_DIR = GLib.get_home_dir() + "/.local/share/locale";
+Gettext.bindtextdomain(UUID, LOCALE_DIR);
+// The installer also puts the translation in as "<uuid>.<version>.mo". A running Cinnamon keeps a
+// translation file open once it has read it; a new name per version means an update can never
+// mix an old, still-open file with new texts (menus showed garbled text after an update).
+let DOMAIN = UUID;
+function useVersionedTexts(meta) {
+    const domain = `${UUID}.${meta && meta.version}`;
+    for (const lang of GLib.get_language_names()) {
+        if (GLib.file_test(`${LOCALE_DIR}/${lang}/LC_MESSAGES/${domain}.mo`, GLib.FileTest.EXISTS)) {
+            Gettext.bindtextdomain(domain, LOCALE_DIR);
+            DOMAIN = domain;
+            return;
+        }
+    }
+}
 function _(str) {
-    const t = Gettext.dgettext(UUID, str);
+    const t = Gettext.dgettext(DOMAIN, str);
     return t !== str ? t : Gettext.gettext(str);
 }
 
@@ -103,6 +118,7 @@ function pressure(event) {
 class MonterraNotes extends Desklet.Desklet {
     _init(metadata, deskletId) {
         super._init(metadata, deskletId);
+        useVersionedTexts(metadata);
         this.metadata = metadata;
         this.setHeader(_("Note"));
 

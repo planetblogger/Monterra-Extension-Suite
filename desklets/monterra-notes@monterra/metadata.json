@@ -2,7 +2,7 @@
   "uuid": "monterra-notes@monterra",
   "name": "Monterra Notes",
   "description": "Notes in the Monterra style: type or write by hand – a graphics tablet pen draws with pressure, its eraser end erases. Several notes possible.",
-  "version": "1.0",
+  "version": "1.0.1",
   "cinnamon-version": [
     "5.8",
     "6.0",

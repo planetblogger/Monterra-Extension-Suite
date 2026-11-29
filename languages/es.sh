@@ -12,7 +12,7 @@ S_NO_SUDO="Ejecútalo sin sudo: los widgets se instalan solo para tu usuario."
 S_WRONG_DIR="No se encuentra la carpeta «desklets». Ejecútalo dentro de la carpeta descomprimida de Monterra Extension Suite."
 S_NO_CINNAMON="Cinnamon no se está ejecutando ahora.\nLos widgets se instalarán y aparecerán tras el próximo inicio de sesión en\nclic derecho en el escritorio → Añadir desklets."
 
-S_Q_MODE="¡Bienvenido a Monterra Extension Suite!\n\nTres widgets para el escritorio Cinnamon con estilo Monterra.\n¿Qué quieres hacer?"
+S_Q_MODE="¡Bienvenido a Monterra Extension Suite!\n\nCinco widgets para el escritorio Cinnamon con estilo Monterra.\n¿Qué quieres hacer?"
 S_MODE_INSTALL="Instalar o actualizar widgets"
 S_MODE_REMOVE="Quitar widgets"
 
@@ -27,6 +27,10 @@ S_W_TODO="Monterra Tareas"
 S_D_TODO="Lista de tareas para marcar – admite varias listas"
 S_W_NOTES="Monterra Notas"
 S_D_NOTES="Notas escritas con el teclado o a mano – con tableta gráfica y presión del lápiz"
+S_W_CLOCK="Monterra Reloj"
+S_D_CLOCK="Hora y fecha – también con calendario del mes u otra zona horaria"
+S_W_MEDIA="Monterra Media Reminder"
+S_D_MEDIA="Recuerda temporada, disco y episodio de tus series en DVD y Blu-ray"
 
 S_ST_NEW="no instalado"
 S_ST_SAME="instalado (%s)"
@@ -46,12 +50,51 @@ S_R_REMOVED="✓ %s quitado"
 S_R_FAILED="✗ %s: ha fallado"
 
 S_DONE_INSTALL="¡Listo!\n\n%s\nAjustes: clic derecho en un widget → Configurar…\nCambiar el tamaño al momento: Ctrl + rueda del ratón sobre el widget.\nMás widgets: clic derecho en el escritorio → Añadir desklets."
-S_DONE_REMOVE="¡Listo!\n\n%s\nTus listas y notas siguen en\n~/.local/share/monterra-todo/ y ~/.local/share/monterra-notes/."
+S_DONE_REMOVE="¡Listo!\n\n%s\nTus listas y notas siguen en\n~/.local/share/monterra-todo/, ~/.local/share/monterra-notes/ y ~/.local/share/monterra-media/."
 S_HINT_RESTART="Si un widget no aparece enseguida: Alt+F2, luego r e Intro."
 
 S_PROMPT_CHOICE="Elección (Intro = %s): "
 S_PROMPT_LIST="Números separados por espacios (p. ej. 1 3), a = todos, Intro = %s: "
 S_ALL="todos"
+
+# ---- asistente de instalación (tools/wizard.py)
+S_W_BACK="Atrás"
+S_W_INSTALL="Instalar"
+S_W_REMOVE_BTN="Quitar"
+S_W_LANGUAGE="Idioma"
+S_W_WELCOME_T="Bienvenido a Monterra Extension Suite"
+S_W_WELCOME_D="Cinco widgets ligeros para el escritorio Cinnamon con estilo Monterra: Tiempo, Tareas, Notas, Reloj y Media Reminder. Funcionan dentro de Cinnamon, sin programa adicional ni inicio automático."
+S_W_MODE_INSTALL_T="Instalar o actualizar"
+S_W_MODE_INSTALL_D="Elige widgets y ponlos en el escritorio. Se conservan los ajustes, las listas y las notas."
+S_W_MODE_REMOVE_T="Quitar widgets"
+S_W_MODE_REMOVE_D="Quita del escritorio y desinstala los widgets elegidos. Las listas y notas se conservan como copia."
+S_W_STEP_WELCOME="Bienvenida"
+S_W_STEP_WIDGETS="Widgets"
+S_W_STEP_SUMMARY="Resumen"
+S_W_STEP_INSTALL="Instalación"
+S_W_STEP_REMOVE="Quitar"
+S_W_WIDGETS_T="¿Qué widgets quieres?"
+S_W_WIDGETS_D="Los widgets ya instalados se actualizan."
+S_W_REMOVE_T="¿Qué widgets quieres quitar?"
+S_W_REMOVE_D="Tus listas y notas se conservan como copia de seguridad."
+S_W_PLACE_T="Poner ya en el escritorio los widgets nuevos"
+S_W_PLACE_D="Si no, más tarde: clic derecho en el escritorio → Añadir desklets."
+S_W_SUMMARY_T="Todo listo"
+S_W_SUMMARY_D="Ahora se instalarán estos widgets. No hace falta contraseña: los widgets se instalan solo para tu usuario."
+S_W_SUMMARY_REMOVE_D="Ahora se quitarán estos widgets:"
+S_W_RUN_INSTALL="Instalando widgets…"
+S_W_RUN_REMOVE="Quitando widgets…"
+S_W_RUN_D="Solo tarda un momento. Si hace falta, Cinnamon recarga el escritorio un instante; tus ventanas siguen abiertas."
+S_W_DONE_T="¡Listo!"
+S_W_REMOVED_T="Quitados"
+S_W_DONE_D="Ajustes: clic derecho en un widget → Configurar…\n\nCambiar el tamaño al momento: Ctrl + rueda del ratón sobre el widget.\n\nMás widgets: clic derecho en el escritorio → Añadir desklets."
+S_W_REMOVED_D="Tus listas y notas siguen en ~/.local/share/monterra-todo/, ~/.local/share/monterra-notes/ y ~/.local/share/monterra-media/."
+S_W_FAILED_T="No todo ha funcionado"
+S_W_FAILED_D="Los detalles están abajo. Puedes volver a iniciar el asistente."
+S_W_DETAILS="Detalles"
+S_W_QUIT_Q="La instalación sigue en marcha. ¿Salir de todos modos?"
+S_W_PICK_ONE="Elige al menos un widget."
+S_W_BADGE_NEW="Nuevo"
 
 S_HELP="Monterra Extension Suite – instalador
 
@@ -60,6 +103,7 @@ S_HELP="Monterra Extension Suite – instalador
   bash install.sh --remove=LISTA       quitar sin preguntas
   bash install.sh --files-only         no poner los widgets nuevos en el escritorio
   bash install.sh --text               preguntar en la terminal en lugar de ventanas
+  bash install.sh --classic            diálogos sencillos en lugar del asistente
   bash install.sh --lang=de|en|es      elegir el idioma
 
-LISTA: all o p. ej. weather,todo,notes"
+LISTA: all o p. ej. weather,todo,notes,clock,media"
