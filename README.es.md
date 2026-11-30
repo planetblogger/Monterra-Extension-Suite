@@ -92,6 +92,10 @@ desklets/             los cinco widgets (desklets de Cinnamon)
 previews/             capturas de pantalla
 ```
 
+## Cómo se hizo
+
+Los widgets se desarrollaron con la ayuda de un asistente de IA (Claude, de Anthropic). Yo decidí qué debían hacer y cómo debían verse, los probé en mis propios equipos con Linux Mint 22.3 / Cinnamon 6.6 y corregí los errores que aparecieron. Todo el código es abierto bajo la GPL-3.0: puedes leer, modificar y compartir cada línea. Los informes de errores y las pull requests son bienvenidos.
+
 ## Licencia
 
 GPL-3.0 (como Monterra), ver [LICENSE](LICENSE). Datos meteorológicos: Open-Meteo.com, CC BY 4.0. Símbolos basados en los [iconos Phosphor](https://phosphoricons.com) (MIT, `desklets/*/icons/LICENSE-phosphor.txt`).

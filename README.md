@@ -92,6 +92,10 @@ desklets/             the five widgets (Cinnamon desklets)
 previews/             screenshots
 ```
 
+## How the suite was made
+
+The widgets were developed with the help of an AI assistant (Claude by Anthropic). I decided what they should do and look like, tested every part on my own machines with Linux Mint 22.3 / Cinnamon 6.6 and fixed the bugs that came up. All code is open source under the GPL-3.0 – you can read, change and share every line. Bug reports and pull requests are welcome.
+
 ## License
 
 GPL-3.0 (like Monterra) – see [LICENSE](LICENSE). Weather data: Open-Meteo.com, CC BY 4.0. Symbols based on the [Phosphor icons](https://phosphoricons.com) (MIT, `desklets/*/icons/LICENSE-phosphor.txt`).
