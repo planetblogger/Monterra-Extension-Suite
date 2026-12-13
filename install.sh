@@ -186,6 +186,7 @@ restart_cinnamon() {   # like Alt+F2 → r: windows stay open, the desktop reloa
     org.Cinnamon.RestartCinnamon boolean:true >/dev/null 2>&1
 }
 RESTART_FLAG="${TMPDIR:-/tmp}/monterra-suite-restart-$$"
+RELOGIN_FLAG="${TMPDIR:-/tmp}/monterra-suite-relogin-$$"
 reload_xlet() {   # $1 = uuid
   dbus-send --session --dest=org.Cinnamon --type=method_call /org/Cinnamon \
     org.Cinnamon.ReloadXlet string:"$1" string:"DESKLET" >/dev/null 2>&1 || true
@@ -230,8 +231,10 @@ install_one() {   # $1 = key, $2 = 1 to put it on the desktop; prints result lin
   count=$(desklets "$uuid" count 2>/dev/null || echo 0)
   if [ "${count:-0}" -gt 1 ]; then
     # Several copies on the desktop (two clocks, two lists …): Cinnamon's reload loses all of
-    # them until the next restart – so restart Cinnamon once at the end instead
-    [ "$RUNNING" = 1 ] && : > "$RESTART_FLAG"
+    # them until the next restart – so restart Cinnamon once at the end instead.
+    # Under Wayland Cinnamon cannot restart: the new version starts with the next login.
+    if [ "$RUNNING" = 1 ] && [ "$WAYLAND" = 1 ]; then : > "$RELOGIN_FLAG"
+    elif [ "$RUNNING" = 1 ]; then : > "$RESTART_FLAG"; fi
   elif [ "${count:-0}" -gt 0 ]; then
     # reload twice: older versions unregistered the settings of the reloaded copy when they
     # were removed (the settings dialog then lost the widget until Cinnamon was restarted)
@@ -240,8 +243,9 @@ install_one() {   # $1 = key, $2 = 1 to put it on the desktop; prints result lin
     read -r X Y <<< "$(place "$key")"
     desklets "$uuid" add "${X%.*}" "${Y%.*}" && echo "$S_R_PLACED"
     # let Cinnamon load the new files fresh – otherwise an old copy removed in this
-    # session can block the new widget until the next login
-    if [ "$RUNNING" = 1 ]; then sleep 1.5; reload_xlet "$uuid"; fi
+    # session can block the new widget until the next login. Twice: if this widget was on the
+    # desktop more than once earlier in the session, the first reload can lose it (Cinnamon 6.0–6.6)
+    if [ "$RUNNING" = 1 ]; then sleep 1.5; reload_xlet "$uuid"; sleep 1.5; reload_xlet "$uuid"; fi
   fi
 }
 
@@ -313,6 +317,8 @@ choose() {   # $1 = install | remove -> prints keys
 
 # ------------------------------------------------------------------ run
 RUNNING=0; cinnamon_running && RUNNING=1
+# Wayland session: Cinnamon cannot restart itself there (Alt+F2 → r does nothing either)
+WAYLAND=0; [ "${XDG_SESSION_TYPE:-}" = "wayland" ] && WAYLAND=1
 
 if [ -z "$MODE" ]; then
   if [ "$UI" = "zenity" ]; then
@@ -377,6 +383,11 @@ fi
 [ "$UI" = "zenity" ] || out=""                   # the terminal already shows the results
 msg="$(printf "$S_DONE_INSTALL" "$out")"
 msg="${msg/$'\n\n\n'/$'\n\n'}"
-if [ "$RUNNING" = 1 ]; then msg="$msg\n\n$S_HINT_RESTART"; else msg="$msg\n\n$S_NO_CINNAMON"; fi
+if [ -e "$RELOGIN_FLAG" ]; then                 # Wayland, several copies of a widget updated
+  rm -f "$RELOGIN_FLAG"
+  msg="$msg\n\n$S_RELOGIN"
+  [ "$UI" = "zenity" ] || echo "ℹ $(echo -e "$S_RELOGIN" | tr '\n' ' ')"   # for the setup assistant
+elif [ "$RUNNING" = 1 ] && [ "$WAYLAND" = 1 ]; then msg="$msg\n\n$S_HINT_RELOGIN"
+elif [ "$RUNNING" = 1 ]; then msg="$msg\n\n$S_HINT_RESTART"; else msg="$msg\n\n$S_NO_CINNAMON"; fi
 say "$msg"
 exit 0

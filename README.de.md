@@ -14,7 +14,7 @@ Fünf Schreibtisch-Widgets (Cinnamon-Desklets) im **Monterra**-Stil: eine Karte 
 | **Monterra Uhr** 1.0.2 | Uhrzeit und Datum – digital oder analog, auf einer Karte oder **transparent** direkt auf dem Hintergrundbild, wahlweise mit Monatskalender oder anderer Zeitzone. |
 | **Monterra Media Reminder** 1.1.3 | Merkt sich Staffel, Disc und Folge jeder Serie, die du auf DVD, Blu-ray oder bei einem Streaming-Dienst schaust – ein Klick auf die Zahlen 1–10. |
 
-Gemacht für Linux Mint 22.x (Cinnamon 6.6) und Mint 23 (Cinnamon 6.8); läuft ab Cinnamon 5.8. Scharf auf 4K: Jedes Widget lässt sich von 50 bis 300 % skalieren.
+Gemacht für Linux Mint 22.x (Cinnamon 6.6) und Linux Mint 27 (Cinnamon 6.8) – in der X11- und in der Wayland-Sitzung; läuft ab Cinnamon 5.8. Scharf auf 4K: Jedes Widget lässt sich von 50 bis 300 % skalieren.
 
 ## Ansichten
 

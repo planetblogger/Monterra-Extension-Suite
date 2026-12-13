@@ -52,6 +52,8 @@ S_R_FAILED="✗ %s: ha fallado"
 S_DONE_INSTALL="¡Listo!\n\n%s\nAjustes: clic derecho en un widget → Configurar…\nCambiar el tamaño al momento: Ctrl + rueda del ratón sobre el widget.\nMás widgets: clic derecho en el escritorio → Añadir desklets."
 S_DONE_REMOVE="¡Listo!\n\n%s\nTus listas y notas siguen en\n~/.local/share/monterra-todo/, ~/.local/share/monterra-notes/ y ~/.local/share/monterra-media/."
 S_HINT_RESTART="Si un widget no aparece enseguida: Alt+F2, luego r e Intro."
+S_RELOGIN="Algunos widgets están más de una vez en el escritorio. En una sesión Wayland, Cinnamon no puede recargarlos ahora: la nueva versión se inicia después de cerrar sesión y volver a entrar."
+S_HINT_RELOGIN="Si un widget no aparece enseguida: cierra la sesión y vuelve a entrar."
 
 S_PROMPT_CHOICE="Elección (Intro = %s): "
 S_PROMPT_LIST="Números separados por espacios (p. ej. 1 3), a = todos, Intro = %s: "

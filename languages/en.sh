@@ -52,6 +52,8 @@ S_R_FAILED="✗ %s: failed"
 S_DONE_INSTALL="Done!\n\n%s\nSettings: right-click a widget → Configure…\nResize at once: Ctrl + mouse wheel over the widget.\nMore widgets: right-click on the desktop → Add Desklets."
 S_DONE_REMOVE="Done!\n\n%s\nYour lists and notes are still in\n~/.local/share/monterra-todo/, ~/.local/share/monterra-notes/ and ~/.local/share/monterra-media/."
 S_HINT_RESTART="If a widget does not appear right away: Alt+F2, then r and Enter."
+S_RELOGIN="Some widgets are on your desktop more than once. In a Wayland session Cinnamon cannot reload them now – the new version starts after you log out and back in."
+S_HINT_RELOGIN="If a widget does not appear right away: log out and back in."
 
 S_PROMPT_CHOICE="Choice (Enter = %s): "
 S_PROMPT_LIST="Numbers separated by spaces (e.g. 1 3), a = all, Enter = %s: "

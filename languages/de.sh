@@ -52,6 +52,8 @@ S_R_FAILED="✗ %s: fehlgeschlagen"
 S_DONE_INSTALL="Fertig!\n\n%s\nEinstellungen: Rechtsklick auf ein Widget → Konfigurieren …\nGröße sofort ändern: Strg + Mausrad über dem Widget.\nWeitere Widgets: Rechtsklick auf den Schreibtisch → Desklets hinzufügen."
 S_DONE_REMOVE="Fertig!\n\n%s\nDeine Listen und Notizen liegen weiterhin in\n~/.local/share/monterra-todo/, ~/.local/share/monterra-notes/ und ~/.local/share/monterra-media/."
 S_HINT_RESTART="Falls ein Widget nicht sofort erscheint: Alt+F2, dann r und Eingabe."
+S_RELOGIN="Einige Widgets liegen mehrfach auf dem Schreibtisch. In einer Wayland-Sitzung kann Cinnamon sie jetzt nicht neu laden – die neue Version startet nach dem Ab- und wieder Anmelden."
+S_HINT_RELOGIN="Falls ein Widget nicht sofort erscheint: einmal ab- und wieder anmelden."
 
 S_PROMPT_CHOICE="Auswahl (Enter = %s): "
 S_PROMPT_LIST="Nummern mit Leerzeichen (z. B. 1 3), a = alle, Enter = %s: "

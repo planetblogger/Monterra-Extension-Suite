@@ -14,7 +14,7 @@ Five desktop widgets (Cinnamon desklets) in the **Monterra** style: a card in th
 | **Monterra Clock** 1.0.2 | Time and date – digital or analog, on a card or **transparent** right on the wallpaper, optionally with a month calendar or another time zone. |
 | **Monterra Media Reminder** 1.1.3 | Remembers season, disc and episode for each series you watch on DVD, Blu-ray or a streaming service – one click on the numbers 1–10. |
 
-Made for Linux Mint 22.x (Cinnamon 6.6) and Mint 23 (Cinnamon 6.8); runs on Cinnamon 5.8 and later. Sharp on 4K: every widget scales from 50 to 300 %.
+Made for Linux Mint 22.x (Cinnamon 6.6) and Linux Mint 27 (Cinnamon 6.8) – in the X11 and in the Wayland session; runs on Cinnamon 5.8 and later. Sharp on 4K: every widget scales from 50 to 300 %.
 
 ## Gallery
 

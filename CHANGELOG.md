@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Wayland session (Linux Mint 27 / Cinnamon 6.8):** all five widgets checked in a Cinnamon Wayland session – display, typing, ticking off, scroll bar, number buttons, drawing, Ctrl + mouse wheel, context menus and the settings dialog work as on X11. The installer and the setup assistant run as Wayland programs.
+- Installer: Cinnamon cannot restart itself in a Wayland session. When a widget that is on the desktop more than once gets updated there, the installer now says that the new version starts after logging out and back in (instead of a restart that does nothing), and the final hint says "log out and back in" instead of Alt+F2 → r.
+- Installer: a newly placed widget is reloaded twice, like an update – Cinnamon 6.0–6.6 could lose it on the first reload when it had been on the desktop more than once earlier in the same session.
+- READMEs: Linux Mint 27 instead of "Mint 23".
+
 ## Monterra Extension Suite 1.1 – 2026-11-29
 
 - **New: Monterra Clock 1.0.2** – time and date in the Monterra style. Digital (date above large digits) or analog (round dial with numerals, second hand in the accent colour, optionally dark at night). Three sizes, the large one with a month calendar. New style *Transparent*: no card, just the clock on the wallpaper with light or dark lettering. 24/12 hours like the panel clock or fixed, optional seconds, year and calendar week, and another time zone with its city as the label – several clocks side by side. Ticks with Cinnamon's own wall clock, so it costs almost nothing.

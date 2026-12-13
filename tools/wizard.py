@@ -538,6 +538,7 @@ class Wizard(Gtk.Window):
         self.total = len(keys)
         self.done = 0
         self.failed = []
+        self.notes = []
         self.run_bar.set_fraction(0.04)
         args = ["bash", os.path.join(ROOT, "install.sh"), f"--lang={self.lang}",
                 ("--remove=" if remove else "--install=") + ",".join(keys)]
@@ -557,6 +558,8 @@ class Wizard(Gtk.Window):
         buf = self.run_log.get_buffer()
         buf.insert(buf.get_end_iter(), line + "\n")
         s = line.strip()
+        if s.startswith("ℹ"):                                # a note for the end (e.g. log out under Wayland)
+            self.notes = getattr(self, "notes", []) + [s[1:].strip()]
         if s.startswith("✓") or s.startswith("✗"):          # one result line per widget
             self.done += 1
             self.run_step.set_text(s)
@@ -581,7 +584,10 @@ class Wizard(Gtk.Window):
         else:
             self.run_icon.set_path(os.path.join(WZ, "done.svg"))
             self.run_title.set_text(self.t("S_W_REMOVED_T" if remove else "S_W_DONE_T"))
-            self.run_desc.set_text(para(self.t("S_W_REMOVED_D" if remove else "S_W_DONE_D")))
+            text = para(self.t("S_W_REMOVED_D" if remove else "S_W_DONE_D"))
+            if getattr(self, "notes", None):
+                text = "\n\n".join(self.notes) + "\n\n" + text
+            self.run_desc.set_text(text)
             self.finished_ok = True
             self.run_bar.hide()
         self.run_step.set_text("")

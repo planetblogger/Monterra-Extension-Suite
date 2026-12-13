@@ -14,7 +14,7 @@ Cinco widgets de escritorio (desklets de Cinnamon) con el estilo **Monterra**: u
 | **Monterra Reloj** 1.0.2 | Hora y fecha – digital o analógico, en una tarjeta o **transparente** sobre el fondo de escritorio, opcionalmente con calendario del mes u otra zona horaria. |
 | **Monterra Media Reminder** 1.1.3 | Recuerda temporada, disco y episodio de cada serie que ves en DVD, Blu-ray o en un servicio de streaming – un clic en los números del 1 al 10. |
 
-Pensado para Linux Mint 22.x (Cinnamon 6.6) y Mint 23 (Cinnamon 6.8); funciona desde Cinnamon 5.8. Nítido en 4K: cada widget se escala del 50 al 300 %.
+Pensado para Linux Mint 22.x (Cinnamon 6.6) y Linux Mint 27 (Cinnamon 6.8), en la sesión X11 y en la sesión Wayland; funciona desde Cinnamon 5.8. Nítido en 4K: cada widget se escala del 50 al 300 %.
 
 ## Galería
 
