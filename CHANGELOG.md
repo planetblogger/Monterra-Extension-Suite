@@ -6,6 +6,7 @@
 - Installer: Cinnamon cannot restart itself in a Wayland session. When a widget that is on the desktop more than once gets updated there, the installer now says that the new version starts after logging out and back in (instead of a restart that does nothing), and the final hint says "log out and back in" instead of Alt+F2 → r.
 - Installer: a newly placed widget is reloaded twice, like an update – Cinnamon 6.0–6.6 could lose it on the first reload when it had been on the desktop more than once earlier in the same session.
 - READMEs: Linux Mint 27 instead of "Mint 23".
+- New preview pictures: title, clock, to-do, notes and Media Reminder – each in light and dark with its settings.
 
 ## Monterra Extension Suite 1.1 – 2026-11-29
 
