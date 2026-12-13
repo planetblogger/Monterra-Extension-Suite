@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Monterra Extension Suite 1.1.1 – 2026-12-13
 
 - **Wayland session (Linux Mint 27 / Cinnamon 6.8):** all five widgets checked in a Cinnamon Wayland session – display, typing, ticking off, scroll bar, number buttons, drawing, Ctrl + mouse wheel, context menus and the settings dialog work as on X11. The installer and the setup assistant run as Wayland programs.
 - Installer: Cinnamon cannot restart itself in a Wayland session. When a widget that is on the desktop more than once gets updated there, the installer now says that the new version starts after logging out and back in (instead of a restart that does nothing), and the final hint says "log out and back in" instead of Alt+F2 → r.
