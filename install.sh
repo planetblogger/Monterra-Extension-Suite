@@ -113,7 +113,7 @@ status_of() {
 }
 
 # list of enabled desklets: add / remove / count (via Python, so the gsettings list is never damaged)
-desklets() {   # $1 = uuid, $2 = add X Y | remove | count
+desklets() {   # $1 = uuid, $2 = add X Y | remove | count | rescue RX RY RW RH X Y [OX OY]
   python3 - "$@" <<'PY'
 import ast, subprocess, sys
 uuid, op = sys.argv[1], sys.argv[2]
@@ -127,6 +127,27 @@ if op == "count":
 elif op == "remove":
     subprocess.run(["gsettings", "set", "org.cinnamon", "enabled-desklets",
                     str([i for i in items if i not in mine])], check=True)
+elif op == "rescue":
+    # copies that lie outside the screen (e.g. placed by an older version at 125 % in a Wayland
+    # session, or after the scaling was changed) go to the given place, one below the other
+    rx, ry, rw, rh, x, y = (int(float(v)) for v in sys.argv[3:9])
+    old = tuple(int(float(v)) for v in sys.argv[9:11]) if len(sys.argv) >= 11 else None
+    moved, out = 0, []
+    for i in items:
+        p = i.split(":")
+        if i in mine and len(p) >= 4:
+            px, py = int(float(p[2])), int(float(p[3]))
+            outside = px > rx + rw - 80 or py > ry + rh - 80 or px < rx - 200 or py < ry - 200
+            # still exactly where version 1.1.1 put it with the wrong scale (Wayland, 125 % / 200 %)
+            untouched = old is not None and old != (x, y) and (px, py) == old
+            if outside or untouched:
+                p[2], p[3] = str(x), str(y + moved * 60)
+                moved += 1
+                i = ":".join(p)
+        out.append(i)
+    if moved:
+        subprocess.run(["gsettings", "set", "org.cinnamon", "enabled-desklets", str(out)], check=True)
+    print(moved)
 elif op == "add":
     x, y = sys.argv[3], sys.argv[4]
     used = set()
@@ -141,27 +162,82 @@ elif op == "add":
 PY
 }
 
-# position on the primary monitor (physical pixels, like Cinnamon stores them):
+# position on the primary monitor, in the coordinates Cinnamon stores desklets in:
 # Weather top right, To-Do below it, Notes to the left of Weather – so nothing overlaps
-place() {   # $1 = key -> "X Y"
-  python3 - "$1" <<'PY' 2>/dev/null && return
-import sys, gi
-gi.require_version("Gdk", "3.0")
-from gi.repository import Gdk
-d = Gdk.Display.get_default()
-m = d.get_primary_monitor() or d.get_monitor(0)
-g, s = m.get_geometry(), m.get_scale_factor()
-right = (g.x + g.width) * s - 40 * s
-top = g.y * s + 70 * s
-weather_w, todo_w, notes_w = 334 * s, 312 * s, 326 * s
-pos = {
-    "weather": (right - weather_w, top),
-    "todo":    (right - todo_w, top + min(430, g.height // 2) * s),
-    "notes":   (right - weather_w - 24 * s - notes_w, top),
-    "clock":   (right - weather_w - 24 * s - notes_w, top + min(380, g.height // 2) * s),
-    "media":   (right - weather_w - notes_w - 312 * s - 48 * s, top),
-}[sys.argv[1]]
-print(int(pos[0]), int(pos[1]))
+place() {   # $1 = key -> "X Y" in Cinnamon's stage coordinates (the ones desklets are saved in)
+  python3 - "$1" "$WAYLAND" <<'PY' 2>/dev/null && return
+import sys, json, gi
+from gi.repository import Gio, GLib
+key, wayland = sys.argv[1], sys.argv[2] == "1"
+
+def from_cinnamon():
+    """Primary screen and UI scale, straight from Cinnamon. Exact in every mode: X11 (also with
+    fractional scaling, where the stage is larger than the screen) and Wayland (logical pixels,
+    UI scale 1 – also at 125 % or 200 %). (Not GetMonitorWorkRect: it can take Cinnamon down.)"""
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+    code = ("(() => { let m = Main.layoutManager.primaryMonitor;"
+            " return [m.x, m.y, m.width, m.height, global.ui_scale]; })()")
+    ok, out = bus.call_sync("org.Cinnamon", "/org/Cinnamon", "org.Cinnamon", "Eval",
+                            GLib.Variant("(s)", (code,)), GLib.VariantType("(bs)"),
+                            Gio.DBusCallFlags.NONE, 3000, None).unpack()
+    if not ok:
+        raise RuntimeError(out)
+    x, y, w, h, scale = json.loads(out)
+    return x, y, w, h, int(scale) or 1
+
+def from_gdk():
+    gi.require_version("Gdk", "3.0")
+    from gi.repository import Gdk
+    d = Gdk.Display.get_default()
+    m = d.get_primary_monitor() or d.get_monitor(0)
+    g = m.get_geometry()
+    s = 1 if wayland else m.get_scale_factor()      # Wayland: Cinnamon works in logical pixels
+    return g.x * s, g.y * s, g.width * s, g.height * s, s
+
+try:
+    x, y, w, h, s = from_cinnamon()
+except Exception:
+    x, y, w, h, s = from_gdk()
+old = key.startswith("old-")
+if old:                                              # where version 1.1.1 placed it (Gdk scale)
+    key = key[4:]
+    try:
+        gi.require_version("Gdk", "3.0")
+        from gi.repository import Gdk
+        d = Gdk.Display.get_default()
+        m = d.get_primary_monitor() or d.get_monitor(0)
+        g, s = m.get_geometry(), m.get_scale_factor()
+        x, y, w, h = g.x * s, g.y * s, g.width * s, g.height * s
+    except Exception:
+        sys.exit(1)
+if key == "rect":                                    # the screen itself
+    print(int(x), int(y), int(w), int(h))
+    sys.exit(0)
+right = x + w - 40 * s
+top = y + 70 * s                                      # below a panel or menu bar at the top
+half = h // 2
+if old:                                              # the formula of version 1.1.1
+    weather_w, todo_w, notes_w = 334 * s, 312 * s, 326 * s
+    pos = {
+        "weather": (right - weather_w, top),
+        "todo":    (right - todo_w, top + min(430 * s, half)),
+        "notes":   (right - weather_w - 24 * s - notes_w, top),
+        "clock":   (right - weather_w - 24 * s - notes_w, top + min(380 * s, half)),
+        "media":   (right - weather_w - notes_w - 312 * s - 48 * s, top),
+    }[key]
+else:
+    # every widget starts 360 px wide (CARD_W in the widgets) + 2 × 12 px room for the shadow
+    weather_w = todo_w = notes_w = media_w = 384 * s
+    gap = 12 * s
+    notes_x = right - weather_w - gap - notes_w
+    pos = {
+        "weather": (right - weather_w, top),
+        "todo":    (right - todo_w, top + min(430 * s, half)),
+        "notes":   (notes_x, top),
+        "clock":   (notes_x, top + min(380 * s, half)),
+        "media":   (notes_x - gap - media_w, top),
+    }[key]
+print(int(max(x, pos[0])), int(max(y, pos[1])))
 PY
   # fallback: screen width from xrandr
   local w
@@ -229,6 +305,11 @@ install_one() {   # $1 = key, $2 = 1 to put it on the desktop; prints result lin
   else printf "$S_R_INSTALLED\n" "$(name_of "$key")"; fi
 
   count=$(desklets "$uuid" count 2>/dev/null || echo 0)
+  if [ "${count:-0}" -gt 0 ] && [ "$RUNNING" = 1 ]; then  # bring copies outside the screen back
+    local rect
+    rect=$(place rect)
+    [ -n "$rect" ] && desklets "$uuid" rescue $rect $(place "$key") $(place "old-$key") >/dev/null 2>&1
+  fi
   if [ "${count:-0}" -gt 1 ]; then
     # Several copies on the desktop (two clocks, two lists …): Cinnamon's reload loses all of
     # them until the next restart – so restart Cinnamon once at the end instead.

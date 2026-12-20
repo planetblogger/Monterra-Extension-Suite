@@ -172,3 +172,9 @@ msgstr "Mit einem Grafiktablett wird der Strich breiter, je fester du drückst."
 
 msgid "Yellow"
 msgstr "Gelb"
+
+msgid "Reset width and height"
+msgstr "Breite und Höhe zurücksetzen"
+
+msgid "Width and height: drag an edge or a corner of the widget with the mouse."
+msgstr "Breite und Höhe: einen Rand oder eine Ecke des Widgets mit der Maus ziehen."

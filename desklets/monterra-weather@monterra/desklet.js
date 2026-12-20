@@ -11,6 +11,7 @@ const { Clutter, GLib, Gio, Meta, St, Soup } = imports.gi;
 const PopupMenu = imports.ui.popupMenu;
 const Desklet = imports.ui.desklet;
 const Main = imports.ui.main;
+const Cinnamon = imports.gi.Cinnamon;
 const Settings = imports.ui.settings;
 const Tooltips = imports.ui.tooltips;
 const Gettext = imports.gettext;
@@ -134,9 +135,371 @@ function timeZoneCity() {
 }
 
 // ---------------------------------------------------------------- the desklet
+
+
+
+
+
+
+
+
+
+
+
+// ---------------------------------------------------------------- size (same in every Monterra widget)
+// Every widget starts with the same width. Its edges and corners can be dragged with the mouse;
+// width and height are stored in px at 100 % (Ctrl + mouse wheel still scales the whole card).
+const CARD_W = 360;                 // px at 100 %: the width of every Monterra widget at first
+const EDGE_IN = 7, EDGE_OUT = 10;   // px at 100 % display scale: grab zone inside / outside the card
+const EDGE_CORNER = 18;             // px: near a corner both directions change
+const CURSORS = {
+    n: "RESIZE_TOP", s: "RESIZE_BOTTOM", e: "RESIZE_RIGHT", w: "RESIZE_LEFT",
+    ne: "RESIZE_TOP_RIGHT", nw: "RESIZE_TOP_LEFT", se: "RESIZE_BOTTOM_RIGHT", sw: "RESIZE_BOTTOM_LEFT",
+};
+
+// store a new place of the desklet the way Cinnamon does after a drag and drop: update its own
+// list first, so the change is not taken for a new desklet (which would reload it)
+function saveDeskletPosition(d, nx, ny) {
+    const DM = imports.ui.deskletManager;
+    const id = String(d.instance_id);
+    const def = (DM.definitions || []).find(df => df.uuid === d._uuid && String(df.desklet_id) === id);
+    if (def) { def.x = String(nx); def.y = String(ny); }
+    const list = global.settings.get_strv("enabled-desklets").map(line => {
+        const p = line.split(":");
+        if (p[0] === d._uuid && p[1] === id) { p[2] = String(nx); p[3] = String(ny); }
+        return p.join(":");
+    });
+    global.settings.set_strv("enabled-desklets", list);
+}
+
+// methods every widget class gets (Object.assign onto its prototype)
+const SizingMixin = {
+    // stage px per px at 100 %: display scaling × Ctrl + wheel zoom (without any fitting)
+    _basePx() {
+        return (St.ThemeContext.get_for_stage(global.stage).scale_factor || 1) * (this._zoomPercent() / 100);
+    },
+
+    // [width, height] in px at 100 % – height 0: as high as the content needs
+    _cardSize() {
+        if (this._liveSize) return this._liveSize;
+        const w = Math.round(Number(this.cardWidth)) || 0, h = Math.round(Number(this.cardHeight)) || 0;
+        return [w > 0 ? w : CARD_W, h > 0 ? h : 0];
+    },
+
+    // the card at the chosen size (widgets whose content grows with the card: To-Do, Notes, Media)
+    _applyCardSize() {
+        const [w, h] = this._cardSize(), px = this._basePx();
+        this._root.width = Math.round(w * px);
+        this._root.height = h ? Math.round(h * px) : -1;
+        this._relayoutSoon();
+    },
+
+    // a new style (margin, padding) is not always laid out until the next pointer movement
+    _relayoutSoon() {
+        if (this._relayoutId) return;
+        this._relayoutId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this._relayoutId = 0;
+            if (this.actor && this.actor.get_stage()) { this.actor.queue_relayout(); this.actor.queue_redraw(); }
+            return GLib.SOURCE_REMOVE;
+        });
+    },
+
+    _previewSize(w, h) {
+        this._liveSize = [w, h];
+        this._queueRender();
+    },
+
+    _commitSize(w, h) {
+        this._liveSize = null;
+        if (this.settings) {
+            this.settings.setValue("card-width", Math.round(w));
+            this.settings.setValue("card-height", Math.round(h));
+        }
+        this._queueRender();
+    },
+
+    // Weather and Clock: the content is scaled to fit the card (like a picture) and centred in it.
+    // Without a height of its own the card is as high as the content at its normal size.
+    _fitToCard() {
+        const r = this._root, px = this._basePx();
+        const [cw, ch] = this._cardSize();
+        const W = Math.round(cw * px), H = ch ? Math.round(ch * px) : 0;
+        // size of the content at its natural size – measured on the fresh inner box (the card
+        // itself may still answer with its previous size) plus the card's own CSS sizes
+        // (new labels get their font only when styled: style the whole tree first)
+        const ensureStyle = (a) => {
+            if (a instanceof St.Widget) a.ensure_style();
+            for (const c of a.get_children()) ensureStyle(c);
+        };
+        const natural = () => {
+            this._inner.set_size(-1, -1);
+            ensureStyle(r);
+            const node = r.get_theme_node();
+            const [, iw] = this._inner.get_preferred_width(-1);
+            // a card with a CSS width keeps it (its content is laid out for it)
+            const w = node.get_width() > 0 ? node.get_width() : Math.max(iw, node.get_min_width());
+            const [, ih] = this._inner.get_preferred_height(w);
+            const h = Math.max(ih, node.get_height(), node.get_min_height());
+            const bw = node.get_border_width(St.Side.LEFT) + node.get_border_width(St.Side.RIGHT);
+            const bh = node.get_border_width(St.Side.TOP) + node.get_border_width(St.Side.BOTTOM);
+            return { w, h, outW: w + node.get_horizontal_padding() + bw, outH: h + node.get_vertical_padding() + bh };
+        };
+        let n = natural();
+        // right after loading, the widget's stylesheet may not be applied yet (no padding, no
+        // CSS width): measure again a moment later
+        if (r.get_theme_node().get_horizontal_padding() === 0 && (this._fitRetries || 0) < 20) {
+            this._fitRetries = (this._fitRetries || 0) + 1;
+            if (!this._fitRetryId)
+                this._fitRetryId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 150, () => {
+                    this._fitRetryId = 0;
+                    if (this._root) this._queueRender();
+                    return GLib.SOURCE_REMOVE;
+                });
+        }
+        if (n.outW > 0 && n.outH > 0) {
+            let k = Math.min(W / n.outW, H ? H / n.outH : 1);
+            k = Math.max(0.4, Math.min(4, k));
+            if (Math.abs(k - 1) > 0.02) {
+                // not everything grows in proportion (icons, lines): correct the scale twice at most
+                for (let i = 0; i < 3; i++) {
+                    this._fitK = k;
+                    this._renderContent();
+                    n = natural();
+                    const f = Math.min(W / n.outW, H ? H / n.outH : Infinity);
+                    if (f >= 0.995 && (f <= 1.03 || i > 0)) break;
+                    k = Math.max(0.4, Math.min(4, k * f));
+                }
+            }
+        }
+        // the content keeps the size it was designed for; the card around it may be larger
+        this._inner.set_size(Math.round(n.w), Math.round(n.h));
+        r.width = Math.max(W, Math.round(n.outW));
+        r.height = Math.max(H, Math.round(n.outH));
+        this._relayoutSoon();
+    },
+
+    _resetCardSize() {
+        this._commitSize(0, 0);
+    },
+
+    on_reset_size() {                     // button in the settings dialog
+        this._resetCardSize();
+    },
+};
+
+// Drag the edges or corners of the card to change its width and height. Watches the pointer on
+// the desklet (before its own drag and drop sees it); while dragging, keyboard and pointer are
+// taken with pushModal and the moves read from the stage – the same safe way as the scroll bar.
+// the card's size on screen (r.width may answer with the preferred size plus the margin)
+function shownSize(r) {
+    const box = r.get_allocation_box();
+    const w = box.x2 - box.x1, h = box.y2 - box.y1;
+    if (w > 0 && h > 0) return [w, h];
+    return [r.width - r.margin_left - r.margin_right, r.height - r.margin_top - r.margin_bottom];
+}
+
+class Resizer {
+    constructor(desklet) {
+        this._d = desklet;
+        this._zone = null;
+        this._cursorSet = false;
+        this._drag = null;
+        this._ids = [
+            desklet.actor.connect("captured-event", (a, ev) => this._onEvent(ev)),
+            desklet.actor.connect("leave-event", () => { if (!this._drag) this._setCursor(null); }),
+        ];
+    }
+
+    _limits() {
+        const l = this._d._sizeLimits ? this._d._sizeLimits() : {};
+        return { minW: l.minW || 160, minH: l.minH || 90, maxW: l.maxW || 2400, maxH: l.maxH || 2000 };
+    }
+
+    _zoneAt(ev) {
+        const r = this._d._root;
+        if (!r || !r.get_stage() || !r.visible) return null;
+        const [sx, sy] = ev.get_coords();
+        const [ok, x, y] = r.transform_stage_point(sx, sy);
+        if (!ok) return null;
+        const s = St.ThemeContext.get_for_stage(global.stage).scale_factor || 1;
+        const [w, h] = shownSize(r), inside = EDGE_IN * s, out = EDGE_OUT * s, corner = EDGE_CORNER * s;
+        if (x < -out || y < -out || x > w + out || y > h + out) return null;
+        let hz = x < inside ? "w" : x > w - inside ? "e" : "";
+        let vz = y < inside ? "n" : y > h - inside ? "s" : "";
+        if (!hz && !vz) return null;
+        if (hz && !vz) vz = y < corner ? "n" : y > h - corner ? "s" : "";
+        if (vz && !hz) hz = x < corner ? "w" : x > w - corner ? "e" : "";
+        return vz + hz;
+    }
+
+    _setCursor(zone) {
+        if (zone === this._zone && (zone !== null) === this._cursorSet) return;
+        this._zone = zone;
+        try {
+            if (zone) { global.set_cursor(Cinnamon.Cursor[CURSORS[zone]]); this._cursorSet = true; }
+            else if (this._cursorSet) { global.unset_cursor(); this._cursorSet = false; }
+        } catch (e) { }
+    }
+
+    _onEvent(ev) {
+        if (this._drag) return Clutter.EVENT_PROPAGATE;
+        const type = ev.type();
+        if (type === Clutter.EventType.MOTION) {
+            if (!imports.ui.deskletManager.deskletsDragging) this._setCursor(this._zoneAt(ev));
+            return Clutter.EVENT_PROPAGATE;
+        }
+        if (type === Clutter.EventType.BUTTON_PRESS && ev.get_button() === 1) {
+            const zone = this._zoneAt(ev);
+            if (!zone) return Clutter.EVENT_PROPAGATE;
+            this._start(zone, ev);
+            return Clutter.EVENT_STOP;          // no drag and drop of the whole desklet
+        }
+        return Clutter.EVENT_PROPAGATE;
+    }
+
+    _start(zone, ev) {
+        const d = this._d, r = d._root, a = d.actor;
+        if (!Main.pushModal(a)) return;
+        const [sx, sy] = ev.get_coords();
+        const [cw, ch] = d._cardSize();
+        const [w0, h0] = shownSize(r);
+        this._drag = { zone, sx, sy, w0, h0, x0: a.x, y0: a.y, cw, ch, px: d._basePx() };
+        this._setCursor(zone);
+        this._stageId = global.stage.connect("captured-event", (st, e) => this._onDragEvent(e));
+    }
+
+    _onDragEvent(ev) {
+        const type = ev.type(), g = this._drag;
+        if (!g) return Clutter.EVENT_PROPAGATE;
+        if (type === Clutter.EventType.MOTION) {
+            this._update(ev);
+            return Clutter.EVENT_STOP;
+        }
+        if (type === Clutter.EventType.BUTTON_RELEASE) {
+            this._update(ev);
+            this._finish(true);
+            return Clutter.EVENT_STOP;
+        }
+        if (type === Clutter.EventType.KEY_PRESS) {
+            this._finish(ev.get_key_symbol() !== Clutter.KEY_Escape);
+            return Clutter.EVENT_STOP;
+        }
+        return type === Clutter.EventType.BUTTON_PRESS ? Clutter.EVENT_STOP : Clutter.EVENT_PROPAGATE;
+    }
+
+    _update(ev) {
+        const g = this._drag, d = this._d, a = d.actor, lim = this._limits();
+        const [x, y] = ev.get_coords();
+        const dx = x - g.sx, dy = y - g.sy, px = g.px;
+        let w = g.cw, h = g.ch;
+        if (g.zone.includes("e") || g.zone.includes("w")) {
+            const pw = g.w0 + (g.zone.includes("e") ? dx : -dx);
+            w = Math.max(lim.minW, Math.min(lim.maxW, pw / px));
+            if (g.zone.includes("w")) a.x = Math.round(g.x0 + g.w0 - w * px);
+        }
+        if (g.zone.includes("s") || g.zone.includes("n")) {
+            const ph = g.h0 + (g.zone.includes("s") ? dy : -dy);
+            h = Math.max(lim.minH, Math.min(lim.maxH, ph / px));
+            if (g.zone.includes("n")) a.y = Math.round(g.y0 + g.h0 - h * px);
+        }
+        g.w = w; g.h = h;
+        d._previewSize(w, h);
+    }
+
+    _finish(keep) {
+        const g = this._drag, d = this._d, a = d.actor;
+        this._drag = null;
+        if (this._stageId) { global.stage.disconnect(this._stageId); this._stageId = 0; }
+        try { Main.popModal(a); } catch (e) { }
+        this._setCursor(null);
+        if (!g) return;
+        if (keep && g.w !== undefined) {
+            d._commitSize(g.w, g.h);
+            if (a.x !== g.x0 || a.y !== g.y0) saveDeskletPosition(d, Math.round(a.x), Math.round(a.y));
+        } else {
+            a.set_position(g.x0, g.y0);
+            d._liveSize = null;
+            d._queueRender();
+        }
+    }
+
+    destroy() {
+        if (this._drag) this._finish(false);
+        for (const id of this._ids) { try { this._d.actor.disconnect(id); } catch (e) { } }
+        this._ids = [];
+        this._setCursor(null);
+    }
+}
+
+// Keeps the widget on a screen: after a change of display scaling (e.g. 125 % in a Wayland
+// session, where Cinnamon works in logical pixels) or after removing a monitor, a widget can end
+// up outside every screen – Cinnamon does not move it back. When less than half of it is visible,
+// it is moved into the nearest screen and the new place is saved like a drag and drop.
+class ScreenGuard {
+    constructor(desklet) {
+        this._desklet = desklet;
+        this._timer = 0;
+        this._ids = [];
+        const queue = () => this.queue();
+        this._ids.push([Main.layoutManager, Main.layoutManager.connect("monitors-changed", queue)]);
+        this._ids.push([desklet.actor, desklet.actor.connect("notify::width", queue)]);
+        this._ids.push([desklet.actor, desklet.actor.connect("notify::height", queue)]);
+        this.queue(2000);
+    }
+
+    queue(delay = 1000) {
+        if (this._timer) GLib.source_remove(this._timer);
+        this._timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
+            this._timer = 0;
+            try { this._check(); } catch (e) { global.logError(e); }
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _check() {
+        const DM = imports.ui.deskletManager;
+        const d = this._desklet, a = d.actor;
+        if (!a || !a.get_stage() || DM.deskletsDragging || !a.visible) return;
+        const x = a.x, y = a.y, w = a.width, h = a.height;
+        const mons = Main.layoutManager.monitors;
+        if (w < 8 || h < 8 || !mons || !mons.length) return;
+        let best = null, area = 0;
+        for (const m of mons) {
+            const ix = Math.min(x + w, m.x + m.width) - Math.max(x, m.x);
+            const iy = Math.min(y + h, m.y + m.height) - Math.max(y, m.y);
+            if (ix > 0 && iy > 0 && ix * iy > area) { area = ix * iy; best = m; }
+        }
+        if (area >= 0.5 * w * h) return;                 // mostly visible: the user's choice
+        if (!best) {                                      // nowhere: the nearest screen
+            let dist = Infinity;
+            for (const m of mons) {
+                const dx = Math.max(m.x - (x + w), 0, x - (m.x + m.width));
+                const dy = Math.max(m.y - (y + h), 0, y - (m.y + m.height));
+                if (dx * dx + dy * dy < dist) { dist = dx * dx + dy * dy; best = m; }
+            }
+        }
+        const pad = Math.round(24 * (global.ui_scale || 1));
+        const nx = Math.round(Math.max(best.x + pad, Math.min(x, best.x + best.width - w - pad)));
+        const ny = Math.round(Math.max(best.y + pad, Math.min(y, best.y + best.height - h - pad)));
+        if (nx === Math.round(x) && ny === Math.round(y)) return;
+        a.set_position(nx, ny);
+        saveDeskletPosition(d, nx, ny);
+    }
+
+    destroy() {
+        if (this._timer) GLib.source_remove(this._timer);
+        this._timer = 0;
+        for (const [obj, id] of this._ids) { try { obj.disconnect(id); } catch (e) { } }
+        this._ids = [];
+    }
+}
+
 class MonterraWeather extends Desklet.Desklet {
     _init(metadata, deskletId) {
         super._init(metadata, deskletId);
+        this._screenGuard = new ScreenGuard(this);
+        this._resizer = new Resizer(this);
+        this._liveSize = null;
         useVersionedTexts(metadata);
         this.metadata = metadata;
         this.setHeader(_("Weather"));
@@ -166,6 +529,8 @@ class MonterraWeather extends Desklet.Desklet {
         bind("accent", "accentChoice", q);
         bind("opacity", "opacity", q);
         bind("scale", "zoom", () => { this._zoomLive = null; q(); });
+        bind("card-width", "cardWidth", q);
+        bind("card-height", "cardHeight", q);
         bind("show-details", "showDetails", q);
         bind("units", "units", this._scheduleRefresh);
         bind("interval", "interval", this._startTimer);
@@ -198,6 +563,7 @@ class MonterraWeather extends Desklet.Desklet {
         this._menu.addAction(_("Larger"), () => this._zoomBy(+ZOOM_STEP));
         this._menu.addAction(_("Smaller"), () => this._zoomBy(-ZOOM_STEP));
         this._zoomResetItem = this._menu.addAction(_("Original size (100 %)"), () => this._zoomBy(0));
+        this._menu.addAction(_("Reset width and height"), () => this._resetCardSize());
         this._menu.connect("open-state-changed", (m, open) => {
             if (open) this._zoomResetItem.setSensitive(this._zoomPercent() !== 100);
         });
@@ -450,8 +816,13 @@ class MonterraWeather extends Desklet.Desklet {
         return z >= 50 && z <= 300 ? z : 100;
     }
 
+    // Ctrl + wheel zoom × the fitting into a card of its own size (see _fitToCard)
     _zoom() {
-        return this._zoomPercent() / 100;
+        return this._zoomPercent() / 100 * (this._fitK || 1);
+    }
+
+    _sizeLimits() {                                  // px at 100 %
+        return { minW: 120, minH: 80, maxW: 2400, maxH: 2000 };
     }
 
     // step > 0 larger, < 0 smaller, 0 back to 100 %; drawn at once, stored a moment later
@@ -529,6 +900,12 @@ class MonterraWeather extends Desklet.Desklet {
 
     _render() {
         if (!this._root) return;
+        this._fitK = 1;
+        this._renderContent();
+        this._fitToCard();
+    }
+
+    _renderContent() {
         this._root.destroy_all_children();
         const v = this._v = this._variant();
         const size = ["small", "medium", "large"].includes(this.size) ? this.size : "medium";
@@ -536,8 +913,19 @@ class MonterraWeather extends Desklet.Desklet {
 
         this._root.style_class = `mw-card mw-${size} ${v.cls}`;
         // the whole card is sized in em (stylesheet.css): one font-size scales everything
-        this._root.style = `font-size: ${(BASE_FONT * this._zoom()).toFixed(2)}px; ` + this._background(v);
+        // the margin (room for the shadow) stays the same when the content is scaled to the card
+        const mz = BASE_FONT * this._zoom() / (this._fitK || 1) / 13;
+        this._root.style = `font-size: ${(BASE_FONT * this._zoom()).toFixed(2)}px; ` +
+            `margin: ${(4 * mz).toFixed(2)}px ${(12 * mz).toFixed(2)}px ${(23 * mz).toFixed(2)}px ${(12 * mz).toFixed(2)}px; ` +
+            this._background(v);
+        // set it directly as well: St applies a new margin only at the next pointer movement
+        const mp = this._basePx();
+        Object.assign(this._root, { margin_top: 4 * mp, margin_right: 12 * mp, margin_bottom: 23 * mp, margin_left: 12 * mp });
         this._styleShadows();
+        // everything goes into an inner box that keeps its own size and sits in the middle of the card
+        this._inner = new St.BoxLayout({ vertical: true, x_expand: true, y_expand: true,
+                                         x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER });
+        this._root.add_child(this._inner);
 
         if (data) this._buildWeather(data, size, v);
         else this._buildMessage(size);
@@ -574,7 +962,7 @@ class MonterraWeather extends Desklet.Desklet {
             l.clutter_text.line_alignment = 1;         // Pango.Alignment.CENTER
             box.add_child(l);
         }
-        this._root.add_child(box);
+        this._inner.add_child(box);
     }
 
     _buildWeather(data, size, v) {
@@ -588,14 +976,14 @@ class MonterraWeather extends Desklet.Desklet {
         city.clutter_text.ellipsize = 3; // Pango.EllipsizeMode.END
 
         if (size === "small") {
-            this._root.add_child(city);
-            this._root.add_child(this._label(deg(cur.temperature_2m), "mw-temp"));
-            this._root.add_child(new St.Widget({ y_expand: true }));
+            this._inner.add_child(city);
+            this._inner.add_child(this._label(deg(cur.temperature_2m), "mw-temp"));
+            this._inner.add_child(new St.Widget({ y_expand: true }));
             const smallIcon = this._icon(icon, 36, "mw-small-icon");
             smallIcon.x_align = Clutter.ActorAlign.START;
-            this._root.add_child(smallIcon);
-            this._root.add_child(this._label(text, "mw-cond"));
-            if (hilo) this._root.add_child(this._label(hilo, "mw-hilo"));
+            this._inner.add_child(smallIcon);
+            this._inner.add_child(this._label(text, "mw-cond"));
+            if (hilo) this._inner.add_child(this._label(hilo, "mw-hilo"));
             return;
         }
 
@@ -612,7 +1000,7 @@ class MonterraWeather extends Desklet.Desklet {
         if (hilo) right.add_child(this._label(hilo, "mw-hilo", { x_align: Clutter.ActorAlign.END }));
         top.add_child(left);
         top.add_child(right);
-        this._root.add_child(top);
+        this._inner.add_child(top);
 
         if (this.showDetails) {
             const unit = this.units === "imperial" ? "mph" : "km/h";
@@ -621,15 +1009,15 @@ class MonterraWeather extends Desklet.Desklet {
                 _("Wind %s").replace("%s", `${Math.round(cur.wind_speed_10m)} ${unit}`),
                 _("Humidity %s").replace("%s", `${Math.round(cur.relative_humidity_2m)} %`),
             ].join("  ·  ");
-            this._root.add_child(this._label(details, "mw-dim mw-details"));
+            this._inner.add_child(this._label(details, "mw-dim mw-details"));
         }
 
-        this._root.add_child(new St.Widget({ style_class: "mw-line" }));
-        this._root.add_child(this._buildHours(data));
+        this._inner.add_child(new St.Widget({ style_class: "mw-line" }));
+        this._inner.add_child(this._buildHours(data));
 
         if (size === "large" && daily.time) {
-            this._root.add_child(new St.Widget({ style_class: "mw-line" }));
-            this._root.add_child(this._buildDays(data, v));
+            this._inner.add_child(new St.Widget({ style_class: "mw-line" }));
+            this._inner.add_child(this._buildDays(data, v));
         }
     }
 
@@ -757,6 +1145,9 @@ class MonterraWeather extends Desklet.Desklet {
     }
 
     on_desklet_removed(deleteConfig) {
+        if (this._screenGuard) { this._screenGuard.destroy(); this._screenGuard = null; }
+        if (this._resizer) { this._resizer.destroy(); this._resizer = null; }
+        for (const k of ["_fitRetryId", "_relayoutId"]) if (this[k]) { GLib.source_remove(this[k]); this[k] = 0; }
         this._cancellable.cancel();
         [this._timer, this._debounce, this._netTimer, this._zoomTimer].forEach(id => { if (id) GLib.source_remove(id); });
         this._timer = this._debounce = this._netTimer = this._zoomTimer = 0;
@@ -775,6 +1166,8 @@ class MonterraWeather extends Desklet.Desklet {
         this._shadow = null;
     }
 }
+
+Object.assign(MonterraWeather.prototype, SizingMixin);
 
 function main(metadata, deskletId) {
     return new MonterraWeather(metadata, deskletId);

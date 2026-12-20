@@ -1,5 +1,21 @@
 # Changelog
 
+## Monterra Extension Suite 1.2 – 2026-12-19
+
+- **New: width and height by mouse.** Every widget can be resized at its outer edges and corners – the pointer shows the direction at the edge. Dragging the left or top edge keeps the opposite edge in place; Esc cancels. The size is stored per widget, so two lists or clocks can have different sizes. Right-click → *Reset width and height* (also in the settings) goes back to the normal size.
+  - To-Do, Notes and Media Reminder get more room: a taller list or series list shows more lines and scrolls only when it is full, a taller note gives more room to write.
+  - Weather and Clock scale their whole content to the card, like a picture, and keep it centred.
+- **The same width for all widgets:** every widget starts 360 px wide (at 100 %), so newly placed widgets line up in neat columns. Ctrl + mouse wheel still changes the size of everything at once.
+- Settings: the separate width options of To-Do and Notes, the note height, the number of visible tasks and the list height of the Media Reminder are replaced by the mouse resizing.
+- Weather 1.5.0, To-Do 1.3.0, Notes 1.1.0, Clock 1.1.0, Media Reminder 1.2.0.
+
+## Monterra Extension Suite 1.1.2 – 2026-12-19
+
+- **Fix: widgets did not appear with display scaling in a Wayland session** (e.g. 125 % or 200 % on Linux Mint 27). Cinnamon works in logical pixels there, but the installer still multiplied the positions by the scale – the widgets landed outside the screen. The installer now asks Cinnamon itself for the screen and its scale, so the positions are right on X11 and Wayland, with and without fractional scaling.
+- Updating brings widgets back that lie outside the screen or still sit exactly where version 1.1.1 put them with the wrong scale. Widgets you moved yourself stay where they are.
+- **All widgets keep themselves on the screen:** when less than half of a widget is visible – after changing the scaling, after removing a monitor – it moves into the nearest screen and remembers the new place. Weather 1.4.4, To-Do 1.2.5, Notes 1.0.2, Clock 1.0.3, Media Reminder 1.1.4.
+- New widgets are placed with their real width, so the Media Reminder no longer overlaps the note.
+
 ## Monterra Extension Suite 1.1.1 – 2026-12-13
 
 - **Wayland session (Linux Mint 27 / Cinnamon 6.8):** all five widgets checked in a Cinnamon Wayland session – display, typing, ticking off, scroll bar, number buttons, drawing, Ctrl + mouse wheel, context menus and the settings dialog work as on X11. The installer and the setup assistant run as Wayland programs.

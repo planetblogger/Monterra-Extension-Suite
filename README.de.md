@@ -54,11 +54,13 @@ Bereits installierte Widgets werden aktualisiert; Einstellungen, Listen und Noti
 
 Namen: `weather`, `todo`, `notes`, `clock`, `media` oder `all` (auch `wetter`, `aufgaben`, `notizen`, `uhr`, `serien`).
 
-Neue Widgets landen oben rechts auf dem Schreibtisch, ohne sich zu überlappen – danach einfach verschieben. Weitere Exemplare (zweite Stadt, weitere Liste, mehr Notizen): Rechtsklick auf den Schreibtisch → **Desklets hinzufügen**.
+Neue Widgets landen oben rechts auf dem Schreibtisch, ohne sich zu überlappen, alle gleich breit – danach einfach verschieben. Weitere Exemplare (zweite Stadt, weitere Liste, mehr Notizen): Rechtsklick auf den Schreibtisch → **Desklets hinzufügen**.
 
 ## Bedienung
 
 Rechtsklick auf ein Widget → **Konfigurieren …** öffnet die Einstellungen. **Strg + Mausrad** über einem Widget ändert sofort die Größe (bei 4K ohne Anzeigeskalierung 175–200 % probieren).
+
+**Breite und Höhe:** jede Außenkante und Ecke eines Widgets lässt sich mit der Maus ziehen – an der Kante ändert sich der Mauszeiger. To-Do, Notizen und Media Reminder bekommen mehr Platz (eine höhere Liste zeigt mehr Zeilen); Wetter und Uhr skalieren ihren Inhalt passend zur Karte. Esc während des Ziehens bricht ab; Rechtsklick → *Breite und Höhe zurücksetzen* stellt die normale Größe wieder her.
 
 **Wetter** – Ort als Stadt oder Koordinaten; leer lassen = Stadt der Zeitzone. Drei Größen, Stile *Akzentfarbe* · *Monterra* · *hell* · *dunkel*, 13 Akzentfarben oder automatisch aus dem Monterra-Theme, °C/°F, Aktualisierungsintervall.
 
@@ -68,7 +70,7 @@ Rechtsklick auf ein Widget → **Konfigurieren …** öffnet die Einstellungen. 
 
 **Uhr** – digital (Datum über großen Ziffern) oder analog (rundes Zifferblatt, auf Wunsch nachts dunkel). Drei Größen, die große mit Monatskalender. Der Stil *Transparent* zeigt nur die Uhr auf dem Hintergrundbild, mit heller oder dunkler Schrift und weichem Schatten. 24 oder 12 Stunden wie die Uhr in der Leiste oder fest eingestellt, auf Wunsch Sekunden, Jahr und Kalenderwoche. Für eine zweite Uhr eine Stadt aus der Zeitzonen-Liste wählen (oder eine andere eingeben); ihr Name erscheint als Beschriftung.
 
-**Media Reminder** – *Neue Serie* + Name + Eingabe. Serie (oder ihren Pfeil) anklicken klappt sie auf: DVD, Blu-ray oder Streaming wählen und die Knöpfe 1–10 für Staffel, Disc und Folge anklicken – fertig. Eine Karte bleibt offen, bis du sie wieder zuklappst; mehrere können gleichzeitig offen sein. Lange Listen lassen sich blättern (Höhe in den Einstellungen). Die drei Symbole im Kopf zeigen nur DVDs, Blu-rays oder Streaming-Serien (erneuter Klick: alle); eine neue Serie bekommt das gerade gezeigte Medium. Die zuletzt geänderte Serie steht beim Start oben. Doppelklick auf den Namen benennt um, × löscht (Rechtsklick → *Gelöschte Serie wiederherstellen*).
+**Media Reminder** – *Neue Serie* + Name + Eingabe. Serie (oder ihren Pfeil) anklicken klappt sie auf: DVD, Blu-ray oder Streaming wählen und die Knöpfe 1–10 für Staffel, Disc und Folge anklicken – fertig. Eine Karte bleibt offen, bis du sie wieder zuklappst; mehrere können gleichzeitig offen sein. Lange Listen lassen sich blättern (für mehr Platz die Unterkante ziehen). Die drei Symbole im Kopf zeigen nur DVDs, Blu-rays oder Streaming-Serien (erneuter Klick: alle); eine neue Serie bekommt das gerade gezeigte Medium. Die zuletzt geänderte Serie steht beim Start oben. Doppelklick auf den Namen benennt um, × löscht (Rechtsklick → *Gelöschte Serie wiederherstellen*).
 
 ## Leichtgewichtig
 

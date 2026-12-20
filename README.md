@@ -54,11 +54,13 @@ Already installed widgets are updated; settings, lists and notes are kept.
 
 Names: `weather`, `todo`, `notes`, `clock`, `media` or `all`.
 
-New widgets are placed at the top right of the desktop without overlapping – drag them wherever you like. More copies (a second city, another list, more notes): right-click the desktop → **Add Desklets**.
+New widgets are placed at the top right of the desktop without overlapping, all with the same width – drag them wherever you like. More copies (a second city, another list, more notes): right-click the desktop → **Add Desklets**.
 
 ## Using the widgets
 
 Right-click a widget → **Configure…** for its settings. **Ctrl + mouse wheel** over a widget changes its size at once (on 4K without display scaling try 175–200 %).
+
+**Width and height:** drag any outer edge or corner of a widget with the mouse – the pointer changes at the edge. To-Do, Notes and Media Reminder get more room (a taller list shows more lines); Weather and Clock scale their content to the card. Esc while dragging cancels; right-click → *Reset width and height* goes back to the normal size.
 
 **Weather** – location as a city or coordinates; leave it empty to use the city of your time zone. Three sizes, styles *accent colour* · *Monterra* · *light* · *dark*, 13 accent colours or automatic from the Monterra theme, °C/°F, update interval.
 
@@ -68,7 +70,7 @@ Right-click a widget → **Configure…** for its settings. **Ctrl + mouse wheel
 
 **Clock** – digital (date above large digits) or analog (round dial; dark at night if you like). Three sizes, the large one with a month calendar. Style *Transparent* puts only the time on the wallpaper, in light or dark lettering with a soft shadow. 24 or 12 hours like the panel clock or fixed, seconds, year and calendar week on request. For a second clock pick a city from the time zone list (or enter another one); its name appears as the label.
 
-**Media Reminder** – *New series* + name + Enter. Click a series (or its arrow) to unfold it: choose DVD, Blu-ray or Streaming and click the buttons 1–10 for season, disc and episode – done. A card stays open until you fold it again, several can be open at once. Long lists scroll (height adjustable in the settings). The three symbols in the header show only DVDs, Blu-rays or streaming series (click again for all); a new series gets the medium shown. The series changed last is at the top when the widget starts. Double-click the name to rename it, × deletes it (right-click → *Restore deleted series*).
+**Media Reminder** – *New series* + name + Enter. Click a series (or its arrow) to unfold it: choose DVD, Blu-ray or Streaming and click the buttons 1–10 for season, disc and episode – done. A card stays open until you fold it again, several can be open at once. Long lists scroll (drag the bottom edge for more room). The three symbols in the header show only DVDs, Blu-rays or streaming series (click again for all); a new series gets the medium shown. The series changed last is at the top when the widget starts. Double-click the name to rename it, × deletes it (right-click → *Restore deleted series*).
 
 ## Lightweight
 
