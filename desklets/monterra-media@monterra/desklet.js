@@ -37,17 +37,14 @@ function _(str) {
     const t = Gettext.dgettext(DOMAIN, str);
     return t !== str ? t : Gettext.gettext(str);
 }
-function ngettext(one, many, n) {
-    const t = Gettext.dngettext(DOMAIN, one, many, n);
-    return (t !== one && t !== many) ? t : (n === 1 ? one : many);
-}
 
 const ZOOM_STEP = 10;       // % per Ctrl+wheel notch or menu click
 const BASE_FONT = 13;       // font-size of the card at 100 % – every size in stylesheet.css is in em
+const MAX_LIST_PX = 560;    // list height without a height of its own (px at 100 %), then it scrolls
 // layered shadow under the card: [spread, offset down, opacity] in px at 100 %
 const SHADOW = [12, 10, 8, 6, 4, 2].map(spread => [spread, Math.round(spread * 0.8), 0.022]);
 
-// Monterra accent colours (light theme, dark theme) – same values as tools/accent.py
+// Monterra accent colours (light theme, dark theme) – the same values as in the Monterra theme
 const ACCENTS = {
     Blue: ["#007AFF", "#0A84FF"], Indigo: ["#5856D6", "#5E5CE6"], Purple: ["#AF52DE", "#BF5AF2"],
     Pink: ["#FF2D55", "#FF375F"], Red: ["#FF3B30", "#FF453A"], Orange: ["#FF9500", "#FF9F0A"],
@@ -79,7 +76,6 @@ function decode(bytes) {
     if (typeof TextDecoder !== "undefined") return new TextDecoder("utf-8").decode(bytes);
     return imports.byteArray.toString(bytes);
 }
-
 
 const MAX_NUMBER = 10;      // number buttons 1–10 for season, disc and episode
 const Tooltips = imports.ui.tooltips;
@@ -128,7 +124,7 @@ function makeScroller(owner, content, maxHeightEm, prefix) {
     track.connect("notify::width", update);
     box.connect("destroy", () => {
         for (const id of ids) adj.disconnect(id);
-        owner._endScrollDrag && owner._endScrollDrag();
+        if (owner._endScrollDrag) owner._endScrollDrag();
     });
 
     // drag the thumb, or click the track to jump there
@@ -172,18 +168,6 @@ function makeScroller(owner, content, maxHeightEm, prefix) {
     return { box, scroll, adj };
 }
 
-// ---------------------------------------------------------------- the desklet
-
-
-
-
-
-
-
-
-
-
-
 // ---------------------------------------------------------------- size (same in every Monterra widget)
 // Every widget starts with the same width. Its edges and corners can be dragged with the mouse;
 // width and height are stored in px at 100 % (Ctrl + mouse wheel still scales the whole card).
@@ -217,11 +201,17 @@ const SizingMixin = {
         return (St.ThemeContext.get_for_stage(global.stage).scale_factor || 1) * (this._zoomPercent() / 100);
     },
 
-    // [width, height] in px at 100 % – height 0: as high as the content needs
-    _cardSize() {
+    // [width, height] in px at 100 % as chosen with the mouse; 0 = not chosen (automatic)
+    _storedSize() {
         if (this._liveSize) return this._liveSize;
         const w = Math.round(Number(this.cardWidth)) || 0, h = Math.round(Number(this.cardHeight)) || 0;
-        return [w > 0 ? w : CARD_W, h > 0 ? h : 0];
+        return [Math.max(0, w), Math.max(0, h)];
+    },
+
+    // [width, height] in px at 100 % – width 0 becomes CARD_W, height 0: as high as the content needs
+    _cardSize() {
+        const [w, h] = this._storedSize();
+        return [w || CARD_W, h];
     },
 
     // the card at the chosen size (widgets whose content grows with the card: To-Do, Notes, Media)
@@ -257,11 +247,17 @@ const SizingMixin = {
     },
 
     // Weather and Clock: the content is scaled to fit the card (like a picture) and centred in it.
-    // Without a height of its own the card is as high as the content at its normal size.
+    // Without a width of its own the card is CARD_W wide ("small": as wide as its content) and the
+    // content keeps its normal size; with only a width or only a height the other side follows.
     _fitToCard() {
         const r = this._root, px = this._basePx();
-        const [cw, ch] = this._cardSize();
-        const W = Math.round(cw * px), H = ch ? Math.round(ch * px) : 0;
+        if (!r.get_stage()) {                 // not on the desktop (yet, or any more): nothing to measure
+            this._retryFit();
+            return;
+        }
+        const [cw, ch] = this._storedSize();
+        const W = cw ? Math.round(cw * px) : 0, H = ch ? Math.round(ch * px) : 0;
+        const autoW = this.size === "small" ? 0 : Math.round(CARD_W * px);   // card width without a choice
         // size of the content at its natural size – measured on the fresh inner box (the card
         // itself may still answer with its previous size) plus the card's own CSS sizes
         // (new labels get their font only when styled: style the whole tree first)
@@ -285,25 +281,20 @@ const SizingMixin = {
         let n = natural();
         // right after loading, the widget's stylesheet may not be applied yet (no padding, no
         // CSS width): measure again a moment later
-        if (r.get_theme_node().get_horizontal_padding() === 0 && (this._fitRetries || 0) < 20) {
-            this._fitRetries = (this._fitRetries || 0) + 1;
-            if (!this._fitRetryId)
-                this._fitRetryId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 150, () => {
-                    this._fitRetryId = 0;
-                    if (this._root) this._queueRender();
-                    return GLib.SOURCE_REMOVE;
-                });
-        }
-        if (n.outW > 0 && n.outH > 0) {
-            let k = Math.min(W / n.outW, H ? H / n.outH : 1);
-            k = Math.max(0.4, Math.min(4, k));
+        if (r.get_theme_node().get_horizontal_padding() === 0) this._retryFit();
+        else this._fitRetries = 0;
+        // content narrower than the normal card grows in the same proportion as the card
+        const T = W ? W * Math.min(1, autoW ? n.outW / autoW : 1) : 0;    // wanted content width
+        const scaleFor = (m) => Math.min(T ? T / m.outW : Infinity, H ? H / m.outH : Infinity);
+        if (n.outW > 0 && n.outH > 0 && (W || H)) {
+            let k = Math.max(0.4, Math.min(4, scaleFor(n)));
             if (Math.abs(k - 1) > 0.02) {
                 // not everything grows in proportion (icons, lines): correct the scale twice at most
                 for (let i = 0; i < 3; i++) {
                     this._fitK = k;
                     this._renderContent();
                     n = natural();
-                    const f = Math.min(W / n.outW, H ? H / n.outH : Infinity);
+                    const f = scaleFor(n);
                     if (f >= 0.995 && (f <= 1.03 || i > 0)) break;
                     k = Math.max(0.4, Math.min(4, k * f));
                 }
@@ -311,9 +302,57 @@ const SizingMixin = {
         }
         // the content keeps the size it was designed for; the card around it may be larger
         this._inner.set_size(Math.round(n.w), Math.round(n.h));
-        r.width = Math.max(W, Math.round(n.outW));
+        r.width = Math.max(W || autoW, Math.round(n.outW));
         r.height = Math.max(H, Math.round(n.outH));
         this._relayoutSoon();
+    },
+
+    // measure again a moment later (at most 20 times in a row)
+    _retryFit() {
+        if (this._fitRetryId || (this._fitRetries || 0) >= 20) return;
+        this._fitRetries = (this._fitRetries || 0) + 1;
+        this._fitRetryId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 150, () => {
+            this._fitRetryId = 0;
+            if (this._root) this._queueRender();
+            return GLib.SOURCE_REMOVE;
+        });
+    },
+
+    // A list without a height of its own never runs past the bottom of the screen (work area –
+    // above a bottom panel): after drawing, what sticks out is taken off the list's height (at
+    // least minPx at 100 % stay) and the list scrolls. Moving the widget measures again.
+    _limitToScreen(listActor, minPx) {
+        if (this._limitId) GLib.source_remove(this._limitId);
+        this._limitId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 80, () => {
+            this._limitId = 0;
+            if (!this._root || !listActor.get_stage()) return GLib.SOURCE_REMOVE;
+            try {
+                const mon = Main.layoutManager.findMonitorForActor(this._root);
+                const ws = (global.workspace_manager || global.screen).get_active_workspace();
+                const wa = ws.get_work_area_for_monitor(mon.index);
+                const px = this._basePx();
+                const [, y] = this._root.get_transformed_position();
+                const [, rh] = shownSize(this._root);
+                const over = y + rh - (wa.y + wa.height) + 8 * px;      // a little room below the card
+                const cur = Math.round(listActor.height / px);
+                let want = this._screenMaxPx || null;
+                if (over > px) want = Math.max(minPx, cur - Math.ceil(over / px));
+                if (want !== (this._screenMaxPx || null)) { this._screenMaxPx = want; this._queueRender(); }
+            } catch (e) { }
+            return GLib.SOURCE_REMOVE;
+        });
+        if (!this._limitMoveId) {
+            // moved by drag and drop: forget the limit and measure again at the new place
+            const moved = () => {
+                if (this._limitMoveTimer) GLib.source_remove(this._limitMoveTimer);
+                this._limitMoveTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 400, () => {
+                    this._limitMoveTimer = 0;
+                    if (this._root) { this._screenMaxPx = null; this._queueRender(); }
+                    return GLib.SOURCE_REMOVE;
+                });
+            };
+            this._limitMoveId = [this.actor.connect("notify::y", moved), this.actor.connect("notify::x", moved)];
+        }
     },
 
     _resetCardSize() {
@@ -325,9 +364,6 @@ const SizingMixin = {
     },
 };
 
-// Drag the edges or corners of the card to change its width and height. Watches the pointer on
-// the desklet (before its own drag and drop sees it); while dragging, keyboard and pointer are
-// taken with pushModal and the moves read from the stage – the same safe way as the scroll bar.
 // the card's size on screen (r.width may answer with the preferred size plus the margin)
 function shownSize(r) {
     const box = r.get_allocation_box();
@@ -336,6 +372,9 @@ function shownSize(r) {
     return [r.width - r.margin_left - r.margin_right, r.height - r.margin_top - r.margin_bottom];
 }
 
+// Drag the edges or corners of the card to change its width and height. Watches the pointer on
+// the desklet (before its own drag and drop sees it); while dragging, keyboard and pointer are
+// taken with pushModal and the moves read from the stage – the same safe way as the scroll bar.
 class Resizer {
     constructor(desklet) {
         this._d = desklet;
@@ -399,9 +438,12 @@ class Resizer {
         const d = this._d, r = d._root, a = d.actor;
         if (!Main.pushModal(a)) return;
         const [sx, sy] = ev.get_coords();
-        const [cw, ch] = d._cardSize();
         const [w0, h0] = shownSize(r);
-        this._drag = { zone, sx, sy, w0, h0, x0: a.x, y0: a.y, cw, ch, px: d._basePx() };
+        const px = d._basePx();
+        // a side that is not dragged keeps its size: the chosen one, or the width on screen
+        let [cw, ch] = d._storedSize();
+        if (!cw) cw = Math.round(w0 / px);
+        this._drag = { zone, sx, sy, w0, h0, x0: a.x, y0: a.y, cw, ch, px };
         this._setCursor(zone);
         this._stageId = global.stage.connect("captured-event", (st, e) => this._onDragEvent(e));
     }
@@ -532,6 +574,7 @@ class ScreenGuard {
     }
 }
 
+// ---------------------------------------------------------------- the desklet
 class MonterraMedia extends Desklet.Desklet {
     _init(metadata, deskletId) {
         super._init(metadata, deskletId);
@@ -590,7 +633,9 @@ class MonterraMedia extends Desklet.Desklet {
             this._zoomResetItem.setSensitive(this._zoomPercent() !== 100);
         });
 
-        this.actor.connect("scroll-event", (actor, event) => {
+        // (caught before the content sees it, so it also works over a scrolling list)
+        this.actor.connect("captured-event", (actor, event) => {
+            if (event.type() !== Clutter.EventType.SCROLL) return Clutter.EVENT_PROPAGATE;
             if (!(event.get_state() & Clutter.ModifierType.CONTROL_MASK)) return Clutter.EVENT_PROPAGATE;
             const dir = event.get_scroll_direction();
             if (dir === Clutter.ScrollDirection.UP) this._zoomBy(+ZOOM_STEP);
@@ -667,13 +712,6 @@ class MonterraMedia extends Desklet.Desklet {
     // header buttons: show only one medium; click the active one again to show all
     _setFilter(m) {
         this._filter = this._filter === m ? null : m;
-        this._save();
-        this._render();
-    }
-
-    _setMedium(item, m) {
-        if (item.medium === m) return;
-        item.medium = m;
         this._save();
         this._render();
     }
@@ -774,7 +812,9 @@ class MonterraMedia extends Desklet.Desklet {
                                      hint_text: ed.id === "new" ? _("Name of the series") : "", text: ed.text || "" });
         entry.style = `caret-color: ${this._v.ink}; selection-background-color: ${rgba(this._v.ink, 0.30)};`;
         const ct = entry.clutter_text;
-        ct.connect("text-changed", () => { if (this._editing) this._editing.text = ct.get_text(); });
+        // only typing in this very entry counts: when the list is drawn again, the old entry gets its
+        // hint back as text (Cinnamon 6.0) – that must not end up in the next task
+        ct.connect("text-changed", () => { if (this._editing === ed && ct.has_key_focus()) ed.text = ct.get_text(); });
         ct.connect("activate", () => this._commitEdit());
         ct.connect("key-press-event", (a, event) => {
             if (event.get_key_symbol() === Clutter.KEY_Escape) { this._stopEdit(); return Clutter.EVENT_STOP; }
@@ -910,9 +950,6 @@ class MonterraMedia extends Desklet.Desklet {
     }
 
     // without a height of its own the list grows up to this (px at 100 %), then it scrolls
-    _maxHeightPx() {
-        return 560;
-    }
 
     _sizeLimits() {                                  // px at 100 %
         return { minW: 330, minH: 150, maxW: 1600, maxH: 1800 };
@@ -978,8 +1015,7 @@ class MonterraMedia extends Desklet.Desklet {
             }
             list.add_child(this._buildItem(item));
         });
-        if (!items.length && !this._editing)
-        {
+        if (!items.length && !this._editing) {
             const hint = new St.Label({ text: this._items.length ? _("No series here yet – add one with \"New series\".")
                                                                  : _("Add the series you are watching – then just click season, disc and episode."),
                                         style_class: "mm-empty mm-dim" });
@@ -987,22 +1023,28 @@ class MonterraMedia extends Desklet.Desklet {
             hint.clutter_text.ellipsize = 0;
             list.add_child(hint);
         }
-        // longer than the chosen height: scroll (wheel or scroll bar), the header stays in place.
+        // A height of its own: the list fills the card; otherwise it grows up to MAX_LIST_PX.
+        // Longer lists scroll (wheel or scroll bar), the header stays in place.
         // An empty list (only the hint) is shown as it is, so the hint can wrap freely.
         if (!items.length) {
             list.y_expand = fixedHeight;
             this._root.add_child(list);
         } else {
-        const scroller = makeScroller(this, list, fixedHeight ? null : this._maxHeightPx() / BASE_FONT, "mm");
-        this._root.add_child(scroller.box);
-        this._scroll = scroller;
-        const pos = this._scrollPos || 0;
-        if (pos > 0) {
-            const adj = scroller.adj;
-            const id = adj.connect("changed", () => {        // once the new list has its size
-                if (adj.upper > adj.page_size) { adj.value = Math.min(pos, adj.upper - adj.page_size); adj.disconnect(id); }
-            });
-        }
+            // (and never past the bottom of the screen, see _limitToScreen)
+            const maxPx = Math.min(MAX_LIST_PX, this._screenMaxPx || Infinity);
+            const scroller = makeScroller(this, list, fixedHeight ? null : maxPx / BASE_FONT, "mm");
+            this._root.add_child(scroller.box);
+            if (!fixedHeight) this._limitToScreen(scroller.box, 120);
+            this._scroll = scroller;
+            const pos = this._scrollPos || 0;
+            if (pos > 0) {
+                const adj = scroller.adj;
+                const id = adj.connect("changed", () => {    // once the new list has its size
+                    if (adj.page_size <= 0) return;
+                    adj.disconnect(id);
+                    if (adj.upper > adj.page_size) adj.value = Math.min(pos, adj.upper - adj.page_size);
+                });
+            }
         }
 
         // new series: button, or the entry while typing
@@ -1048,6 +1090,9 @@ class MonterraMedia extends Desklet.Desklet {
             click.connect("clicked", () => this._toggleOpen(item));
             click.connect("button-press-event", (a, event) => {
                 if (event.get_button() === 1 && event.get_click_count() === 2) {
+                    // the first click of the double-click has folded or unfolded it: undo that
+                    if (this._open.has(item.id)) this._open.delete(item.id);
+                    else this._open.add(item.id);
                     this._startEdit(item.id);
                     return Clutter.EVENT_STOP;
                 }
@@ -1087,7 +1132,7 @@ class MonterraMedia extends Desklet.Desklet {
                     ic.style = `color: ${this._v.pick[1]};`;
                     lab.style = `color: ${this._v.pick[1]};`;
                 }
-                b.connect("clicked", () => this._setMedium(item, m));
+                b.connect("clicked", () => this._set(item, "medium", m));
                 mrow.add_child(b);
             }
             box.add_child(mrow);
@@ -1129,7 +1174,8 @@ class MonterraMedia extends Desklet.Desklet {
     on_desklet_removed(deleteConfig) {
         if (this._screenGuard) { this._screenGuard.destroy(); this._screenGuard = null; }
         if (this._resizer) { this._resizer.destroy(); this._resizer = null; }
-        for (const k of ["_fitRetryId", "_relayoutId"]) if (this[k]) { GLib.source_remove(this[k]); this[k] = 0; }
+        for (const k of ["_fitRetryId", "_relayoutId", "_limitId", "_limitMoveTimer"]) if (this[k]) { GLib.source_remove(this[k]); this[k] = 0; }
+        if (this._limitMoveId) { for (const id of this._limitMoveId) this.actor.disconnect(id); this._limitMoveId = null; }
         if (this._endScrollDrag) this._endScrollDrag();
         if (this._editing) this._commitEdit();
         this._release();

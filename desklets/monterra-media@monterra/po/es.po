@@ -59,10 +59,6 @@ msgstr "Verde"
 msgid "Grey"
 msgstr "Gris"
 
-#, no-c-format
-msgid "Height at 100 % scale. Scroll with the mouse wheel or the scroll bar on the right."
-msgstr "Altura con escala del 100 %. Desplázate con la rueda del ratón o la barra de la derecha."
-
 msgid "Indigo"
 msgstr "Índigo"
 
@@ -120,9 +116,6 @@ msgstr "Restaurar serie eliminada"
 msgid "Scale (%)"
 msgstr "Escala (%)"
 
-msgid "Scroll when the list is higher than"
-msgstr "Desplazar cuando la lista sea más alta que"
-
 msgid "Season"
 msgstr "Temporada"
 
@@ -164,9 +157,6 @@ msgstr "Las listas se guardan en ~/.local/share/monterra-media/. Al quitar el wi
 
 msgid "Yellow"
 msgstr "Amarillo"
-
-msgid "px"
-msgstr "px"
 
 msgid "Reset width and height"
 msgstr "Restablecer ancho y alto"

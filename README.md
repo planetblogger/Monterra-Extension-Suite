@@ -8,11 +8,11 @@ Five desktop widgets (Cinnamon desklets) in the **Monterra** style: a card in th
 
 | Widget | What it does |
 |---|---|
-| **Monterra Weather** 1.4.3 | Current weather, hourly forecast and 5-day forecast with temperature bars. Data from Open-Meteo – free, no account, no API key. |
-| **Monterra To-Do** 1.2.4 | A task list to tick off. Several lists side by side ("Shopping", "Project" …). |
-| **Monterra Notes** 1.0.1 | Notes typed or **handwritten** – with a graphics tablet, pen pressure and the pen's eraser end. |
-| **Monterra Clock** 1.0.2 | Time and date – digital or analog, on a card or **transparent** right on the wallpaper, optionally with a month calendar or another time zone. |
-| **Monterra Media Reminder** 1.1.3 | Remembers season, disc and episode for each series you watch on DVD, Blu-ray or a streaming service – one click on the numbers 1–10. |
+| **Monterra Weather** 1.5.1 | Current weather, hourly forecast and 5-day forecast with temperature bars. Data from Open-Meteo – free, no account, no API key. |
+| **Monterra To-Do** 1.3.1 | A task list to tick off. Several lists side by side ("Shopping", "Project" …). |
+| **Monterra Notes** 1.1.1 | Notes typed or **handwritten** – with a graphics tablet, pen pressure and the pen's eraser end. |
+| **Monterra Clock** 1.1.1 | Time and date – digital or analog, on a card or **transparent** right on the wallpaper, optionally with a month calendar or another time zone. |
+| **Monterra Media Reminder** 1.2.1 | Remembers season, disc and episode for each series you watch on DVD, Blu-ray or a streaming service – one click on the numbers 1–10. |
 
 Made for Linux Mint 22.x (Cinnamon 6.6) and Linux Mint 27 (Cinnamon 6.8) – in the X11 and in the Wayland session; runs on Cinnamon 5.8 and later. Sharp on 4K: every widget scales from 50 to 300 %.
 

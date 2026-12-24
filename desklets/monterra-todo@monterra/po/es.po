@@ -84,14 +84,8 @@ msgstr "Monterra – tarjeta clara u oscura, sigue el tema"
 msgid "Move completed tasks to the end"
 msgstr "Mover las tareas completadas al final"
 
-msgid "Narrow"
-msgstr "Estrecho"
-
 msgid "New task"
 msgstr "Nueva tarea"
-
-msgid "Normal"
-msgstr "Normal"
 
 msgid "Nothing to do – enjoy the day."
 msgstr "Nada pendiente: disfruta del día."
@@ -121,9 +115,6 @@ msgstr "Restaurar tarea eliminada"
 #, no-c-format
 msgid "Scale (%)"
 msgstr "Escala (%)"
-
-msgid "Scroll when the list is longer than"
-msgstr "Desplazar si la lista tiene más de"
 
 msgid "Show completed tasks"
 msgstr "Mostrar tareas completadas"
@@ -155,17 +146,8 @@ msgstr "Título"
 msgid "To-Do"
 msgstr "Tareas"
 
-msgid "Wide"
-msgstr "Ancho"
-
-msgid "Width"
-msgstr "Ancho"
-
 msgid "Yellow"
 msgstr "Amarillo"
-
-msgid "tasks"
-msgstr "tareas"
 
 #, c-format
 msgid "%d open"

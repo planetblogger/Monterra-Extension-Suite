@@ -362,8 +362,8 @@ msgstr "Transparent – ohne Hintergrund, direkt auf dem Hintergrundbild"
 msgid "UTC"
 msgstr "UTC"
 
-msgid "Unknown time zone – own time shown"
-msgstr "Zeitzone unbekannt – eigene Zeit angezeigt"
+msgid "Unknown time zone"
+msgstr "Unbekannte Zeitzone"
 
 msgid "Vancouver"
 msgstr "Vancouver"

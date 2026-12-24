@@ -15,9 +15,6 @@
   margin: 0.3077em 0.9231em 1.7692em 0.9231em;  /* 4 12 23 12 px free space for the shadow */
   padding: 1.0769em 1.0769em 0.7692em 1.0769em;  /* 14 14 10 14 px */
 }
-.mt-narrow { width: 16.9231em; }                 /* 220 px */
-.mt-normal { width: 21.5385em; }                 /* 280 px */
-.mt-wide   { width: 26.1538em; }                 /* 340 px */
 
 /* ---------------------------------------------------------------- header */
 .mt-header { spacing: 0.5385em; margin: 0 0.1538em 0.6154em 0.1538em; }

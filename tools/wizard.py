@@ -9,6 +9,7 @@ for the user only.
 
     python3 tools/wizard.py [--lang=de|en|es]
 """
+import json
 import os
 import re
 import shlex
@@ -40,7 +41,6 @@ def uuid_of(key):
 
 def version_in(folder):
     try:
-        import json
         return json.load(open(os.path.join(folder, "metadata.json"))).get("version", "")
     except (OSError, ValueError):
         return ""
@@ -185,6 +185,7 @@ class Wizard(Gtk.Window):
         self.running = False
         self.proc = None
         self.finished_ok = False
+        self.notes = []
         self.connect("delete-event", self._on_delete)
 
         self.c = {"mode": "install", "install": set(KEYS), "remove": set(), "place": True}
@@ -559,7 +560,7 @@ class Wizard(Gtk.Window):
         buf.insert(buf.get_end_iter(), line + "\n")
         s = line.strip()
         if s.startswith("ℹ"):                                # a note for the end (e.g. log out under Wayland)
-            self.notes = getattr(self, "notes", []) + [s[1:].strip()]
+            self.notes.append(s[1:].strip())
         if s.startswith("✓") or s.startswith("✗"):          # one result line per widget
             self.done += 1
             self.run_step.set_text(s)
@@ -585,7 +586,7 @@ class Wizard(Gtk.Window):
             self.run_icon.set_path(os.path.join(WZ, "done.svg"))
             self.run_title.set_text(self.t("S_W_REMOVED_T" if remove else "S_W_DONE_T"))
             text = para(self.t("S_W_REMOVED_D" if remove else "S_W_DONE_D"))
-            if getattr(self, "notes", None):
+            if self.notes:
                 text = "\n\n".join(self.notes) + "\n\n" + text
             self.run_desc.set_text(text)
             self.finished_ok = True

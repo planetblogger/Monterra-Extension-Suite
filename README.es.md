@@ -8,11 +8,11 @@ Cinco widgets de escritorio (desklets de Cinnamon) con el estilo **Monterra**: u
 
 | Widget | Qué hace |
 |---|---|
-| **Monterra Tiempo** 1.4.3 | Tiempo actual, previsión por horas y de 5 días con barras de temperatura. Datos de Open-Meteo: gratis, sin cuenta, sin clave API. |
-| **Monterra Tareas** 1.2.4 | Lista de tareas para marcar. Varias listas a la vez («Compra», «Proyecto»…). |
-| **Monterra Notas** 1.0.1 | Notas con el teclado o **a mano**: con tableta gráfica, presión del lápiz y el extremo borrador del lápiz. |
-| **Monterra Reloj** 1.0.2 | Hora y fecha – digital o analógico, en una tarjeta o **transparente** sobre el fondo de escritorio, opcionalmente con calendario del mes u otra zona horaria. |
-| **Monterra Media Reminder** 1.1.3 | Recuerda temporada, disco y episodio de cada serie que ves en DVD, Blu-ray o en un servicio de streaming – un clic en los números del 1 al 10. |
+| **Monterra Tiempo** 1.5.1 | Tiempo actual, previsión por horas y de 5 días con barras de temperatura. Datos de Open-Meteo: gratis, sin cuenta, sin clave API. |
+| **Monterra Tareas** 1.3.1 | Lista de tareas para marcar. Varias listas a la vez («Compra», «Proyecto»…). |
+| **Monterra Notas** 1.1.1 | Notas con el teclado o **a mano**: con tableta gráfica, presión del lápiz y el extremo borrador del lápiz. |
+| **Monterra Reloj** 1.1.1 | Hora y fecha – digital o analógico, en una tarjeta o **transparente** sobre el fondo de escritorio, opcionalmente con calendario del mes u otra zona horaria. |
+| **Monterra Media Reminder** 1.2.1 | Recuerda temporada, disco y episodio de cada serie que ves en DVD, Blu-ray o en un servicio de streaming – un clic en los números del 1 al 10. |
 
 Pensado para Linux Mint 22.x (Cinnamon 6.6) y Linux Mint 27 (Cinnamon 6.8), en la sesión X11 y en la sesión Wayland; funciona desde Cinnamon 5.8. Nítido en 4K: cada widget se escala del 50 al 300 %.
 
@@ -54,11 +54,13 @@ Los widgets ya instalados se actualizan; se conservan los ajustes, las listas y 
 
 Nombres: `weather`, `todo`, `notes`, `clock`, `media` o `all` (también `tiempo`, `tareas`, `notas`, `reloj`, `series`).
 
-Los widgets nuevos se colocan arriba a la derecha sin solaparse; luego puedes arrastrarlos donde quieras. Más copias (otra ciudad, otra lista, más notas): clic derecho en el escritorio → **Añadir desklets**.
+Los widgets nuevos se colocan arriba a la derecha sin solaparse y todos con el mismo ancho; luego puedes arrastrarlos donde quieras. Más copias (otra ciudad, otra lista, más notas): clic derecho en el escritorio → **Añadir desklets**.
 
 ## Uso
 
 Clic derecho en un widget → **Configurar…** abre sus ajustes. **Ctrl + rueda del ratón** sobre un widget cambia el tamaño al momento (en 4K sin escalado de pantalla prueba 175–200 %).
+
+**Ancho y alto:** arrastra con el ratón cualquier borde o esquina de un widget; el puntero cambia en el borde. Tareas, Notas y Media Reminder ganan espacio (una lista más alta muestra más líneas); Tiempo y Reloj ajustan su contenido a la tarjeta. Esc durante el arrastre lo cancela; clic derecho → *Restablecer ancho y alto* vuelve al tamaño normal.
 
 **Tiempo**: ubicación como ciudad o coordenadas; vacía = la ciudad de tu zona horaria. Tres tamaños, estilos *color de acento* · *Monterra* · *claro* · *oscuro*, 13 colores de acento o automático desde el tema Monterra, °C/°F, intervalo de actualización.
 
@@ -68,7 +70,7 @@ Clic derecho en un widget → **Configurar…** abre sus ajustes. **Ctrl + rueda
 
 **Reloj**: digital (fecha sobre cifras grandes) o analógico (esfera redonda, oscura de noche si quieres). Tres tamaños, el grande con calendario del mes. El estilo *Transparente* muestra solo el reloj sobre el fondo, con letras claras u oscuras y una sombra suave. 24 o 12 horas como el reloj del panel o fijo, y si quieres segundos, año y semana del año. Para un segundo reloj, elige una ciudad de la lista de zonas horarias (o escribe otra); su nombre aparece como etiqueta.
 
-**Media Reminder**: *Nueva serie* + nombre + Intro. Un clic en la serie (o en su flecha) la despliega: elige DVD, Blu-ray o Streaming y haz clic en los botones del 1 al 10 para temporada, disco y episodio. Una tarjeta queda abierta hasta que la pliegas; puede haber varias abiertas a la vez. Las listas largas se desplazan (altura ajustable en los ajustes). Los tres símbolos de la cabecera muestran solo DVD, Blu-ray o series de streaming (otro clic: todas); una serie nueva recibe el medio mostrado. La serie modificada por última vez aparece arriba al iniciar. Doble clic en el nombre para cambiarlo, × para borrarla (clic derecho → *Restaurar serie eliminada*).
+**Media Reminder**: *Nueva serie* + nombre + Intro. Un clic en la serie (o en su flecha) la despliega: elige DVD, Blu-ray o Streaming y haz clic en los botones del 1 al 10 para temporada, disco y episodio. Una tarjeta queda abierta hasta que la pliegas; puede haber varias abiertas a la vez. Las listas largas se desplazan (arrastra el borde inferior para tener más espacio). Los tres símbolos de la cabecera muestran solo DVD, Blu-ray o series de streaming (otro clic: todas); una serie nueva recibe el medio mostrado. La serie modificada por última vez aparece arriba al iniciar. Doble clic en el nombre para cambiarlo, × para borrarla (clic derecho → *Restaurar serie eliminada*).
 
 ## Ligero
 

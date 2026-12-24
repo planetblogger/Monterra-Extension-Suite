@@ -59,10 +59,6 @@ msgstr "Grün"
 msgid "Grey"
 msgstr "Grau"
 
-#, no-c-format
-msgid "Height at 100 % scale. Scroll with the mouse wheel or the scroll bar on the right."
-msgstr "Höhe bei 100 % Skalierung. Blättern mit dem Mausrad oder der Bildlaufleiste rechts."
-
 msgid "Indigo"
 msgstr "Indigo"
 
@@ -120,9 +116,6 @@ msgstr "Gelöschte Serie wiederherstellen"
 msgid "Scale (%)"
 msgstr "Skalierung (%)"
 
-msgid "Scroll when the list is higher than"
-msgstr "Blättern, wenn die Liste höher ist als"
-
 msgid "Season"
 msgstr "Staffel"
 
@@ -164,9 +157,6 @@ msgstr "Die Listen liegen in ~/.local/share/monterra-media/. Wird das Widget ent
 
 msgid "Yellow"
 msgstr "Gelb"
-
-msgid "px"
-msgstr "px"
 
 msgid "Reset width and height"
 msgstr "Breite und Höhe zurücksetzen"

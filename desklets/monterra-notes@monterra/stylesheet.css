@@ -15,12 +15,6 @@
   margin: 0.3077em 0.9231em 1.7692em 0.9231em;  /* 4 12 23 12 px free space for the shadow */
   padding: 0.9231em 1.0769em 1.0769em 1.0769em;  /* 12 14 14 14 px */
 }
-.mn-w-narrow { width: 18.4615em; }               /* 240 px */
-.mn-w-normal { width: 23.0769em; }               /* 300 px */
-.mn-w-wide   { width: 29.2308em; }               /* 380 px */
-.mn-h-small  .mn-page { height: 12.3077em; }     /* 160 px */
-.mn-h-medium .mn-page { height: 18.4615em; }     /* 240 px */
-.mn-h-large  .mn-page { height: 26.1538em; }     /* 340 px */
 
 /* ---------------------------------------------------------------- header */
 .mn-header { spacing: 0.5385em; margin: 0 0 0.6154em 0.1538em; }

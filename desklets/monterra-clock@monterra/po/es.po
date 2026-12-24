@@ -362,8 +362,8 @@ msgstr "Transparente – sin fondo, directamente sobre el fondo de escritorio"
 msgid "UTC"
 msgstr "UTC"
 
-msgid "Unknown time zone – own time shown"
-msgstr "Zona horaria desconocida – se muestra la hora local"
+msgid "Unknown time zone"
+msgstr "Zona horaria desconocida"
 
 msgid "Vancouver"
 msgstr "Vancouver"

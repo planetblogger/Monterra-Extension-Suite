@@ -21,7 +21,7 @@ KEYS="weather todo notes clock media"
 # Umlauts and accents in dialogs need a UTF-8 environment
 case "${LC_ALL:-${LC_CTYPE:-$LANG}}" in *UTF-8*|*utf8*) ;; *) export LC_CTYPE=C.UTF-8 ;; esac
 
-UI="zenity"; LANG_SEL=""; MODE=""; LIST=""; FILES_ONLY=0; CLASSIC=0
+UI="zenity"; LANG_SEL=""; MODE=""; LIST=""; FILES_ONLY=0; CLASSIC=0; BAD_ARG=""
 for a in "$@"; do
   case "$a" in
     --lang=*)         LANG_SEL="${a#--lang=}" ;;
@@ -33,6 +33,7 @@ for a in "$@"; do
     --text)           UI="text" ;;
     --classic)        CLASSIC=1 ;;
     -h|--help)        MODE=help ;;
+    *)                BAD_ARG="$a"; MODE=help ;;
   esac
 done
 [ -n "$DISPLAY$WAYLAND_DISPLAY" ] || UI="text"
@@ -72,7 +73,10 @@ case "$LANG_SEL" in de|en|es) ;; *) LANG_SEL=$LANG_DEF ;; esac
 # shellcheck source=/dev/null
 . "$HERE/languages/$LANG_SEL.sh"
 
-if [ "$MODE" = help ]; then echo "$S_HELP"; exit 0; fi
+if [ "$MODE" = help ]; then
+  if [ -n "$BAD_ARG" ]; then printf "$S_BAD_OPTION\n\n" "$BAD_ARG" >&2; echo "$S_HELP" >&2; exit 2; fi
+  echo "$S_HELP"; exit 0
+fi
 if [ "$(id -u)" -eq 0 ]; then echo -e "$S_NO_SUDO"; exit 1; fi
 [ -d "$HERE/desklets" ] || { echo -e "$S_WRONG_DIR"; exit 1; }
 
@@ -113,7 +117,7 @@ status_of() {
 }
 
 # list of enabled desklets: add / remove / count (via Python, so the gsettings list is never damaged)
-desklets() {   # $1 = uuid, $2 = add X Y | remove | count | rescue RX RY RW RH X Y [OX OY]
+desklets() {   # $1 = uuid, $2 = add X Y | remove | count | rescue "X,Y,W,H;…" X Y [OX OY]
   python3 - "$@" <<'PY'
 import ast, subprocess, sys
 uuid, op = sys.argv[1], sys.argv[2]
@@ -128,16 +132,19 @@ elif op == "remove":
     subprocess.run(["gsettings", "set", "org.cinnamon", "enabled-desklets",
                     str([i for i in items if i not in mine])], check=True)
 elif op == "rescue":
-    # copies that lie outside the screen (e.g. placed by an older version at 125 % in a Wayland
+    # copies that lie on no screen at all (e.g. placed by an older version at 125 % in a Wayland
     # session, or after the scaling was changed) go to the given place, one below the other
-    rx, ry, rw, rh, x, y = (int(float(v)) for v in sys.argv[3:9])
-    old = tuple(int(float(v)) for v in sys.argv[9:11]) if len(sys.argv) >= 11 else None
+    screens = [tuple(int(float(v)) for v in s.split(",")) for s in sys.argv[3].split(";") if s]
+    x, y = (int(float(v)) for v in sys.argv[4:6])
+    old = tuple(int(float(v)) for v in sys.argv[6:8]) if len(sys.argv) >= 8 else None
     moved, out = 0, []
     for i in items:
         p = i.split(":")
-        if i in mine and len(p) >= 4:
+        if i in mine and len(p) >= 4 and screens:
             px, py = int(float(p[2])), int(float(p[3]))
-            outside = px > rx + rw - 80 or py > ry + rh - 80 or px < rx - 200 or py < ry - 200
+            # at least the top left part of the widget (80 px) has to be on one of the screens
+            outside = not any(sx - 200 <= px <= sx + sw - 80 and sy - 200 <= py <= sy + sh - 80
+                              for sx, sy, sw, sh in screens)
             # still exactly where version 1.1.1 put it with the wrong scale (Wayland, 125 % / 200 %)
             untouched = old is not None and old != (x, y) and (px, py) == old
             if outside or untouched:
@@ -175,15 +182,16 @@ def from_cinnamon():
     fractional scaling, where the stage is larger than the screen) and Wayland (logical pixels,
     UI scale 1 – also at 125 % or 200 %). (Not GetMonitorWorkRect: it can take Cinnamon down.)"""
     bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
-    code = ("(() => { let m = Main.layoutManager.primaryMonitor;"
-            " return [m.x, m.y, m.width, m.height, global.ui_scale]; })()")
+    code = ("(() => { let l = Main.layoutManager, m = l.primaryMonitor;"
+            " return [m.x, m.y, m.width, m.height, global.ui_scale,"
+            " l.monitors.map(n => [n.x, n.y, n.width, n.height])]; })()")
     ok, out = bus.call_sync("org.Cinnamon", "/org/Cinnamon", "org.Cinnamon", "Eval",
                             GLib.Variant("(s)", (code,)), GLib.VariantType("(bs)"),
                             Gio.DBusCallFlags.NONE, 3000, None).unpack()
     if not ok:
         raise RuntimeError(out)
-    x, y, w, h, scale = json.loads(out)
-    return x, y, w, h, int(scale) or 1
+    x, y, w, h, scale, screens = json.loads(out)
+    return x, y, w, h, int(scale) or 1, screens
 
 def from_gdk():
     gi.require_version("Gdk", "3.0")
@@ -192,12 +200,12 @@ def from_gdk():
     m = d.get_primary_monitor() or d.get_monitor(0)
     g = m.get_geometry()
     s = 1 if wayland else m.get_scale_factor()      # Wayland: Cinnamon works in logical pixels
-    return g.x * s, g.y * s, g.width * s, g.height * s, s
+    return g.x * s, g.y * s, g.width * s, g.height * s, s, None
 
 try:
-    x, y, w, h, s = from_cinnamon()
+    x, y, w, h, s, screens = from_cinnamon()
 except Exception:
-    x, y, w, h, s = from_gdk()
+    x, y, w, h, s, screens = from_gdk()
 old = key.startswith("old-")
 if old:                                              # where version 1.1.1 placed it (Gdk scale)
     key = key[4:]
@@ -210,8 +218,10 @@ if old:                                              # where version 1.1.1 place
         x, y, w, h = g.x * s, g.y * s, g.width * s, g.height * s
     except Exception:
         sys.exit(1)
-if key == "rect":                                    # the screen itself
-    print(int(x), int(y), int(w), int(h))
+if key == "screens":                                 # all screens, only known from Cinnamon
+    if not screens:
+        sys.exit(1)
+    print(";".join(",".join(str(int(v)) for v in r) for r in screens))
     sys.exit(0)
 right = x + w - 40 * s
 top = y + 70 * s                                      # below a panel or menu bar at the top
@@ -305,10 +315,10 @@ install_one() {   # $1 = key, $2 = 1 to put it on the desktop; prints result lin
   else printf "$S_R_INSTALLED\n" "$(name_of "$key")"; fi
 
   count=$(desklets "$uuid" count 2>/dev/null || echo 0)
-  if [ "${count:-0}" -gt 0 ] && [ "$RUNNING" = 1 ]; then  # bring copies outside the screen back
-    local rect
-    rect=$(place rect)
-    [ -n "$rect" ] && desklets "$uuid" rescue $rect $(place "$key") $(place "old-$key") >/dev/null 2>&1
+  if [ "${count:-0}" -gt 0 ] && [ "$RUNNING" = 1 ]; then  # bring copies outside every screen back
+    local screens
+    screens=$(place screens)
+    [ -n "$screens" ] && desklets "$uuid" rescue "$screens" $(place "$key") $(place "old-$key") >/dev/null 2>&1
   fi
   if [ "${count:-0}" -gt 1 ]; then
     # Several copies on the desktop (two clocks, two lists …): Cinnamon's reload loses all of
@@ -344,7 +354,7 @@ remove_one() {   # $1 = key
 # ------------------------------------------------------------------ selection
 normalize() {   # "all" / "weather,notes" / "1 3" -> keys in fixed order
   local in=" ${1//,/ } " out="" i=1 k
-  case "${1,,}" in all|a|"$S_ALL") echo "$KEYS"; return ;; esac
+  case "${in,,}" in *" all "*|" a "|*" ${S_ALL,,} "*) echo "$KEYS"; return ;; esac
   for k in $KEYS; do
     case "${in,,}" in *" $k "*|*" $i "*) out="$out $k" ;; esac
     i=$((i + 1))
@@ -356,6 +366,14 @@ normalize() {   # "all" / "weather,notes" / "1 3" -> keys in fixed order
   case "${in,,}" in *" uhr "*|*" reloj "*) out="$out clock" ;; esac
   case "${in,,}" in *" serien "*|*" series "*|*" medien "*) out="$out media" ;; esac
   echo "$out" | tr ' ' '\n' | awk 'NF && !seen[$0]++' | tr '\n' ' '
+}
+
+unknown_names() {   # the words of a list that are no widget (for a message)
+  local w out="" n
+  for w in ${1//,/ }; do
+    n=$(normalize "$w"); [ -n "${n// /}" ] || out="$out $w"
+  done
+  echo $out
 }
 
 choose() {   # $1 = install | remove -> prints keys
@@ -419,7 +437,16 @@ if [ "$MODE" = remove ]; then
   [ -n "$any" ] || { say "$S_NONE_INSTALLED"; exit 0; }
 fi
 
-if [ -n "$LIST" ]; then SEL=$(normalize "$LIST"); else SEL=$(choose "$MODE") || exit 0; fi
+if [ -n "$LIST" ]; then
+  SEL=$(normalize "$LIST")
+  bad=$(unknown_names "$LIST")
+  if [ -n "$bad" ]; then
+    printf "$S_UNKNOWN_WIDGET\n" "$bad" >&2
+    [ -n "$(echo $SEL)" ] || exit 2
+  fi
+else
+  SEL=$(choose "$MODE") || exit 0
+fi
 SEL=$(echo $SEL)
 [ -n "$SEL" ] || { say "$S_NOTHING"; exit 0; }
 

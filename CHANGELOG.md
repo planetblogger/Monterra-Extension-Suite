@@ -1,5 +1,21 @@
 # Changelog
 
+## Monterra Extension Suite 1.2.1 – 2026-12-24
+
+Every function tested on X11 and Wayland – fixes and clean-up.
+
+- **To-Do and Media Reminder:** after Enter, the next new task or series could start with the grey hint text ("New task") as real text. Fixed.
+- **To-Do and Media Reminder:** a long list no longer runs below the bottom of the screen or behind the panel – the list stops above it and scrolls, so "New task" / "New series" stay reachable. Moving the widget measures again.
+- **To-Do:** "Restore deleted task" now also brings back the tasks of "Remove completed tasks".
+- **Ctrl + mouse wheel** now also changes the size over a long, scrolling list.
+- **Notes:** text longer than the page is no longer cut off – the note grows with the text. The writing lines now sit exactly under the lines of text. While typing, a click into the text places the cursor (and dragging selects).
+- **Weather and Clock:** the size "small" is no longer put on a wide card; dragging only the width now scales the content in proportion; dragging only the bottom edge keeps the width. The unknown-time-zone note of the clock is shorter, so the card keeps its width.
+- **Media Reminder:** renaming a series by double-click no longer folds it; switching between DVD, Blu-ray and Streaming counts as a change for "last changed first".
+- **Installer:** unknown options and widget names are reported (exit code 2) instead of being ignored; "all" also works inside a list. With several monitors, an update no longer moves widgets from a second screen to the main screen. The closing hints mention resizing at the edges.
+- No more warnings in the log when a widget is reloaded or removed.
+- Removed leftovers of earlier versions: style rules and translations of the old width and height settings, an unused installer text, unused helper functions and a second click handler.
+- Weather 1.5.1, To-Do 1.3.1, Notes 1.1.1, Clock 1.1.1, Media Reminder 1.2.1.
+
 ## Monterra Extension Suite 1.2 – 2026-12-19
 
 - **New: width and height by mouse.** Every widget can be resized at its outer edges and corners – the pointer shows the direction at the edge. Dragging the left or top edge keeps the opposite edge in place; Esc cancels. The size is stored per widget, so two lists or clocks can have different sizes. Right-click → *Reset width and height* (also in the settings) goes back to the normal size.

@@ -53,14 +53,8 @@ msgstr "Grün"
 msgid "Grey"
 msgstr "Grau"
 
-msgid "Height of the note"
-msgstr "Höhe der Notiz"
-
 msgid "Indigo"
 msgstr "Indigo"
-
-msgid "Large"
-msgstr "Groß"
 
 msgid "Larger"
 msgstr "Größer"
@@ -86,12 +80,6 @@ msgstr "Monterra Notizen"
 
 msgid "Monterra – light or dark card, follows the theme"
 msgstr "Monterra – helle oder dunkle Karte, folgt dem Theme"
-
-msgid "Narrow"
-msgstr "Schmal"
-
-msgid "Normal"
-msgstr "Normal"
 
 msgid "Note"
 msgstr "Notiz"
@@ -128,9 +116,6 @@ msgstr "Skalierung (%)"
 msgid "Show writing lines"
 msgstr "Schreiblinien anzeigen"
 
-msgid "Small"
-msgstr "Klein"
-
 msgid "Smaller"
 msgstr "Kleiner"
 
@@ -160,12 +145,6 @@ msgstr "Rückgängig"
 
 msgid "Use pen pressure"
 msgstr "Stiftdruck nutzen"
-
-msgid "Wide"
-msgstr "Breit"
-
-msgid "Width"
-msgstr "Breite"
 
 msgid "With a graphics tablet the line gets wider the harder you press."
 msgstr "Mit einem Grafiktablett wird der Strich breiter, je fester du drückst."

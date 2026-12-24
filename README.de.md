@@ -8,11 +8,11 @@ Fünf Schreibtisch-Widgets (Cinnamon-Desklets) im **Monterra**-Stil: eine Karte 
 
 | Widget | Was es kann |
 |---|---|
-| **Monterra Wetter** 1.4.3 | Aktuelles Wetter, stündliche Vorhersage und 5-Tage-Vorhersage mit Temperaturbalken. Daten von Open-Meteo – kostenlos, ohne Konto, ohne API-Schlüssel. |
-| **Monterra To-Do** 1.2.4 | Aufgabenliste zum Abhaken. Mehrere Listen nebeneinander („Einkauf“, „Projekt“ …). |
-| **Monterra Notizen** 1.0.1 | Notizen getippt oder **handschriftlich** – mit Grafiktablett, Stiftdruck und Radierer-Ende des Stifts. |
-| **Monterra Uhr** 1.0.2 | Uhrzeit und Datum – digital oder analog, auf einer Karte oder **transparent** direkt auf dem Hintergrundbild, wahlweise mit Monatskalender oder anderer Zeitzone. |
-| **Monterra Media Reminder** 1.1.3 | Merkt sich Staffel, Disc und Folge jeder Serie, die du auf DVD, Blu-ray oder bei einem Streaming-Dienst schaust – ein Klick auf die Zahlen 1–10. |
+| **Monterra Wetter** 1.5.1 | Aktuelles Wetter, stündliche Vorhersage und 5-Tage-Vorhersage mit Temperaturbalken. Daten von Open-Meteo – kostenlos, ohne Konto, ohne API-Schlüssel. |
+| **Monterra To-Do** 1.3.1 | Aufgabenliste zum Abhaken. Mehrere Listen nebeneinander („Einkauf“, „Projekt“ …). |
+| **Monterra Notizen** 1.1.1 | Notizen getippt oder **handschriftlich** – mit Grafiktablett, Stiftdruck und Radierer-Ende des Stifts. |
+| **Monterra Uhr** 1.1.1 | Uhrzeit und Datum – digital oder analog, auf einer Karte oder **transparent** direkt auf dem Hintergrundbild, wahlweise mit Monatskalender oder anderer Zeitzone. |
+| **Monterra Media Reminder** 1.2.1 | Merkt sich Staffel, Disc und Folge jeder Serie, die du auf DVD, Blu-ray oder bei einem Streaming-Dienst schaust – ein Klick auf die Zahlen 1–10. |
 
 Gemacht für Linux Mint 22.x (Cinnamon 6.6) und Linux Mint 27 (Cinnamon 6.8) – in der X11- und in der Wayland-Sitzung; läuft ab Cinnamon 5.8. Scharf auf 4K: Jedes Widget lässt sich von 50 bis 300 % skalieren.
 

@@ -49,7 +49,7 @@ const BASE_FONT = 13;       // font-size of the card at 100 % – every size in 
 // layered shadow under the card: [spread, offset down, opacity] in px at 100 %
 const SHADOW = [12, 10, 8, 6, 4, 2].map(spread => [spread, Math.round(spread * 0.8), 0.022]);
 
-// Monterra accent colours (light theme, dark theme) – same values as tools/accent.py
+// Monterra accent colours (light theme, dark theme) – the same values as in the Monterra theme
 const ACCENTS = {
     Blue: ["#007AFF", "#0A84FF"], Indigo: ["#5856D6", "#5E5CE6"], Purple: ["#AF52DE", "#BF5AF2"],
     Pink: ["#FF2D55", "#FF375F"], Red: ["#FF3B30", "#FF453A"], Orange: ["#FF9500", "#FF9F0A"],
@@ -134,18 +134,6 @@ function timeZoneCity() {
     return id.split("/").pop().replace(/_/g, " ");
 }
 
-// ---------------------------------------------------------------- the desklet
-
-
-
-
-
-
-
-
-
-
-
 // ---------------------------------------------------------------- size (same in every Monterra widget)
 // Every widget starts with the same width. Its edges and corners can be dragged with the mouse;
 // width and height are stored in px at 100 % (Ctrl + mouse wheel still scales the whole card).
@@ -179,11 +167,17 @@ const SizingMixin = {
         return (St.ThemeContext.get_for_stage(global.stage).scale_factor || 1) * (this._zoomPercent() / 100);
     },
 
-    // [width, height] in px at 100 % – height 0: as high as the content needs
-    _cardSize() {
+    // [width, height] in px at 100 % as chosen with the mouse; 0 = not chosen (automatic)
+    _storedSize() {
         if (this._liveSize) return this._liveSize;
         const w = Math.round(Number(this.cardWidth)) || 0, h = Math.round(Number(this.cardHeight)) || 0;
-        return [w > 0 ? w : CARD_W, h > 0 ? h : 0];
+        return [Math.max(0, w), Math.max(0, h)];
+    },
+
+    // [width, height] in px at 100 % – width 0 becomes CARD_W, height 0: as high as the content needs
+    _cardSize() {
+        const [w, h] = this._storedSize();
+        return [w || CARD_W, h];
     },
 
     // the card at the chosen size (widgets whose content grows with the card: To-Do, Notes, Media)
@@ -219,11 +213,17 @@ const SizingMixin = {
     },
 
     // Weather and Clock: the content is scaled to fit the card (like a picture) and centred in it.
-    // Without a height of its own the card is as high as the content at its normal size.
+    // Without a width of its own the card is CARD_W wide ("small": as wide as its content) and the
+    // content keeps its normal size; with only a width or only a height the other side follows.
     _fitToCard() {
         const r = this._root, px = this._basePx();
-        const [cw, ch] = this._cardSize();
-        const W = Math.round(cw * px), H = ch ? Math.round(ch * px) : 0;
+        if (!r.get_stage()) {                 // not on the desktop (yet, or any more): nothing to measure
+            this._retryFit();
+            return;
+        }
+        const [cw, ch] = this._storedSize();
+        const W = cw ? Math.round(cw * px) : 0, H = ch ? Math.round(ch * px) : 0;
+        const autoW = this.size === "small" ? 0 : Math.round(CARD_W * px);   // card width without a choice
         // size of the content at its natural size – measured on the fresh inner box (the card
         // itself may still answer with its previous size) plus the card's own CSS sizes
         // (new labels get their font only when styled: style the whole tree first)
@@ -247,25 +247,20 @@ const SizingMixin = {
         let n = natural();
         // right after loading, the widget's stylesheet may not be applied yet (no padding, no
         // CSS width): measure again a moment later
-        if (r.get_theme_node().get_horizontal_padding() === 0 && (this._fitRetries || 0) < 20) {
-            this._fitRetries = (this._fitRetries || 0) + 1;
-            if (!this._fitRetryId)
-                this._fitRetryId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 150, () => {
-                    this._fitRetryId = 0;
-                    if (this._root) this._queueRender();
-                    return GLib.SOURCE_REMOVE;
-                });
-        }
-        if (n.outW > 0 && n.outH > 0) {
-            let k = Math.min(W / n.outW, H ? H / n.outH : 1);
-            k = Math.max(0.4, Math.min(4, k));
+        if (r.get_theme_node().get_horizontal_padding() === 0) this._retryFit();
+        else this._fitRetries = 0;
+        // content narrower than the normal card grows in the same proportion as the card
+        const T = W ? W * Math.min(1, autoW ? n.outW / autoW : 1) : 0;    // wanted content width
+        const scaleFor = (m) => Math.min(T ? T / m.outW : Infinity, H ? H / m.outH : Infinity);
+        if (n.outW > 0 && n.outH > 0 && (W || H)) {
+            let k = Math.max(0.4, Math.min(4, scaleFor(n)));
             if (Math.abs(k - 1) > 0.02) {
                 // not everything grows in proportion (icons, lines): correct the scale twice at most
                 for (let i = 0; i < 3; i++) {
                     this._fitK = k;
                     this._renderContent();
                     n = natural();
-                    const f = Math.min(W / n.outW, H ? H / n.outH : Infinity);
+                    const f = scaleFor(n);
                     if (f >= 0.995 && (f <= 1.03 || i > 0)) break;
                     k = Math.max(0.4, Math.min(4, k * f));
                 }
@@ -273,9 +268,57 @@ const SizingMixin = {
         }
         // the content keeps the size it was designed for; the card around it may be larger
         this._inner.set_size(Math.round(n.w), Math.round(n.h));
-        r.width = Math.max(W, Math.round(n.outW));
+        r.width = Math.max(W || autoW, Math.round(n.outW));
         r.height = Math.max(H, Math.round(n.outH));
         this._relayoutSoon();
+    },
+
+    // measure again a moment later (at most 20 times in a row)
+    _retryFit() {
+        if (this._fitRetryId || (this._fitRetries || 0) >= 20) return;
+        this._fitRetries = (this._fitRetries || 0) + 1;
+        this._fitRetryId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 150, () => {
+            this._fitRetryId = 0;
+            if (this._root) this._queueRender();
+            return GLib.SOURCE_REMOVE;
+        });
+    },
+
+    // A list without a height of its own never runs past the bottom of the screen (work area –
+    // above a bottom panel): after drawing, what sticks out is taken off the list's height (at
+    // least minPx at 100 % stay) and the list scrolls. Moving the widget measures again.
+    _limitToScreen(listActor, minPx) {
+        if (this._limitId) GLib.source_remove(this._limitId);
+        this._limitId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 80, () => {
+            this._limitId = 0;
+            if (!this._root || !listActor.get_stage()) return GLib.SOURCE_REMOVE;
+            try {
+                const mon = Main.layoutManager.findMonitorForActor(this._root);
+                const ws = (global.workspace_manager || global.screen).get_active_workspace();
+                const wa = ws.get_work_area_for_monitor(mon.index);
+                const px = this._basePx();
+                const [, y] = this._root.get_transformed_position();
+                const [, rh] = shownSize(this._root);
+                const over = y + rh - (wa.y + wa.height) + 8 * px;      // a little room below the card
+                const cur = Math.round(listActor.height / px);
+                let want = this._screenMaxPx || null;
+                if (over > px) want = Math.max(minPx, cur - Math.ceil(over / px));
+                if (want !== (this._screenMaxPx || null)) { this._screenMaxPx = want; this._queueRender(); }
+            } catch (e) { }
+            return GLib.SOURCE_REMOVE;
+        });
+        if (!this._limitMoveId) {
+            // moved by drag and drop: forget the limit and measure again at the new place
+            const moved = () => {
+                if (this._limitMoveTimer) GLib.source_remove(this._limitMoveTimer);
+                this._limitMoveTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 400, () => {
+                    this._limitMoveTimer = 0;
+                    if (this._root) { this._screenMaxPx = null; this._queueRender(); }
+                    return GLib.SOURCE_REMOVE;
+                });
+            };
+            this._limitMoveId = [this.actor.connect("notify::y", moved), this.actor.connect("notify::x", moved)];
+        }
     },
 
     _resetCardSize() {
@@ -287,9 +330,6 @@ const SizingMixin = {
     },
 };
 
-// Drag the edges or corners of the card to change its width and height. Watches the pointer on
-// the desklet (before its own drag and drop sees it); while dragging, keyboard and pointer are
-// taken with pushModal and the moves read from the stage – the same safe way as the scroll bar.
 // the card's size on screen (r.width may answer with the preferred size plus the margin)
 function shownSize(r) {
     const box = r.get_allocation_box();
@@ -298,6 +338,9 @@ function shownSize(r) {
     return [r.width - r.margin_left - r.margin_right, r.height - r.margin_top - r.margin_bottom];
 }
 
+// Drag the edges or corners of the card to change its width and height. Watches the pointer on
+// the desklet (before its own drag and drop sees it); while dragging, keyboard and pointer are
+// taken with pushModal and the moves read from the stage – the same safe way as the scroll bar.
 class Resizer {
     constructor(desklet) {
         this._d = desklet;
@@ -361,9 +404,12 @@ class Resizer {
         const d = this._d, r = d._root, a = d.actor;
         if (!Main.pushModal(a)) return;
         const [sx, sy] = ev.get_coords();
-        const [cw, ch] = d._cardSize();
         const [w0, h0] = shownSize(r);
-        this._drag = { zone, sx, sy, w0, h0, x0: a.x, y0: a.y, cw, ch, px: d._basePx() };
+        const px = d._basePx();
+        // a side that is not dragged keeps its size: the chosen one, or the width on screen
+        let [cw, ch] = d._storedSize();
+        if (!cw) cw = Math.round(w0 / px);
+        this._drag = { zone, sx, sy, w0, h0, x0: a.x, y0: a.y, cw, ch, px };
         this._setCursor(zone);
         this._stageId = global.stage.connect("captured-event", (st, e) => this._onDragEvent(e));
     }
@@ -494,6 +540,7 @@ class ScreenGuard {
     }
 }
 
+// ---------------------------------------------------------------- the desklet
 class MonterraWeather extends Desklet.Desklet {
     _init(metadata, deskletId) {
         super._init(metadata, deskletId);
@@ -543,7 +590,7 @@ class MonterraWeather extends Desklet.Desklet {
         this._themeId = this._themeSettings.connect("changed::name", () => this._queueRender());
         try {
             this._ifaceSettings = new Gio.Settings({ schema_id: "org.cinnamon.desktop.interface" });
-            this._clockId = this._ifaceSettings.connect("changed::clock-use-24h", () => this._render());
+            this._clockId = this._ifaceSettings.connect("changed::clock-use-24h", () => this._queueRender());
         } catch (e) { this._ifaceSettings = null; }
 
         // The card sits in a frame; behind it a soft shadow is drawn once (and again only when
@@ -569,7 +616,9 @@ class MonterraWeather extends Desklet.Desklet {
         });
 
         // Ctrl + mouse wheel over the widget: larger / smaller, right away
-        this.actor.connect("scroll-event", (actor, event) => {
+        // (caught before the content sees it, so it also works over a scrolling list)
+        this.actor.connect("captured-event", (actor, event) => {
+            if (event.type() !== Clutter.EventType.SCROLL) return Clutter.EVENT_PROPAGATE;
             if (!(event.get_state() & Clutter.ModifierType.CONTROL_MASK)) return Clutter.EVENT_PROPAGATE;
             const dir = event.get_scroll_direction();
             if (dir === Clutter.ScrollDirection.UP) this._zoomBy(+ZOOM_STEP);
@@ -903,6 +952,7 @@ class MonterraWeather extends Desklet.Desklet {
         this._fitK = 1;
         this._renderContent();
         this._fitToCard();
+        this._updateTooltip();
     }
 
     _renderContent() {
@@ -929,7 +979,6 @@ class MonterraWeather extends Desklet.Desklet {
 
         if (data) this._buildWeather(data, size, v);
         else this._buildMessage(size);
-        this._updateTooltip();
     }
 
     _placeName() {
@@ -1064,9 +1113,7 @@ class MonterraWeather extends Desklet.Desklet {
         const lows = d.temperature_2m_min.slice(0, n), highs = d.temperature_2m_max.slice(0, n);
         const lo = Math.min(...lows), hi = Math.max(...highs);
         const span = Math.max(1, hi - lo);
-        const zoom = this._zoom();
-        // physical pixels per base unit: Cinnamon's display scaling × the widget's own scale
-        const scale = (St.ThemeContext.get_for_stage(global.stage).scale_factor || 1) * zoom;
+        const zoom = this._zoom(), scale = this._px();
 
         const box = new St.BoxLayout({ vertical: true, style_class: "mw-days" });
         for (let i = 0; i < n; i++) {
@@ -1090,8 +1137,7 @@ class MonterraWeather extends Desklet.Desklet {
                                           layout_manager: new Clutter.FixedLayout() });
             const x = (lows[i] - lo) / span * BAR_W;
             const w = Math.max(BAR_H, (highs[i] - lows[i]) / span * BAR_W);
-            let c1, c2;
-            [c1, c2] = v.bar;
+            const [c1, c2] = v.bar;
             const fill = new St.Widget({
                 style: `border-radius: ${(BAR_H * zoom).toFixed(2)}px; background-gradient-direction: horizontal; `
                      + `background-gradient-start: ${c1}; background-gradient-end: ${c2};`,
@@ -1147,7 +1193,8 @@ class MonterraWeather extends Desklet.Desklet {
     on_desklet_removed(deleteConfig) {
         if (this._screenGuard) { this._screenGuard.destroy(); this._screenGuard = null; }
         if (this._resizer) { this._resizer.destroy(); this._resizer = null; }
-        for (const k of ["_fitRetryId", "_relayoutId"]) if (this[k]) { GLib.source_remove(this[k]); this[k] = 0; }
+        for (const k of ["_fitRetryId", "_relayoutId", "_limitId", "_limitMoveTimer"]) if (this[k]) { GLib.source_remove(this[k]); this[k] = 0; }
+        if (this._limitMoveId) { for (const id of this._limitMoveId) this.actor.disconnect(id); this._limitMoveId = null; }
         this._cancellable.cancel();
         [this._timer, this._debounce, this._netTimer, this._zoomTimer].forEach(id => { if (id) GLib.source_remove(id); });
         this._timer = this._debounce = this._netTimer = this._zoomTimer = 0;
