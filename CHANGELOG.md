@@ -1,5 +1,14 @@
 # Changelog
 
+## Monterra Extension Suite 1.3 – 2026-12-26
+
+**Wayland only.** The suite is now made solely for the Wayland session of Cinnamon (Linux Mint 27, Cinnamon 6.8).
+
+- The installer checks the session (asking the running Cinnamon, then the login session). In an X11 session it stops with a clear message and installs nothing; removing widgets (`--remove=…`) still works there.
+- Removed the X11 parts: restarting Cinnamon after an update (not possible under Wayland – several copies of a widget now start with the next login, as before in Wayland), the screen size from xrandr, the "Alt+F2, r" hints, the separate eraser device of X11 tablets (Wayland reports the tablet tool with every event) and the code for Cinnamon 5.8 (needed no Wayland, now Cinnamon 6.0 or later).
+- Kept for Wayland: whole-number scaling (100 %, 200 %, where Cinnamon works in screen pixels with a UI scale of 2) and fractional scaling (125 %, 150 % … in logical pixels).
+- Weather 1.6.0, To-Do 1.4.0, Notes 1.2.0, Clock 1.2.0, Media Reminder 1.3.0.
+
 ## Monterra Extension Suite 1.2.1 – 2026-12-24
 
 Every function tested on X11 and Wayland – fixes and clean-up.

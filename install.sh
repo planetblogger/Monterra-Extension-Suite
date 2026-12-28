@@ -40,6 +40,34 @@ done
 command -v zenity >/dev/null 2>&1 || UI="text"
 [ -n "$LIST" ] && UI="text"                       # with a list nothing is asked at all
 
+# ------------------------------------------------------------------ Wayland only
+# The suite is made for the Wayland session of Cinnamon (Linux Mint 27). Asked first of the running
+# Cinnamon itself, then of the login session. Removing works in any session.
+session_type() {
+  local r
+  r=$(gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon --method org.Cinnamon.Eval \
+      "imports.gi.Meta.is_wayland_compositor()" 2>/dev/null)
+  case "$r" in *"'true'"*) echo wayland; return ;; *"'false'"*) echo x11; return ;; esac
+  case "${XDG_SESSION_TYPE:-}" in
+    wayland|x11) echo "$XDG_SESSION_TYPE" ;;
+    *) if [ -n "${WAYLAND_DISPLAY:-}" ]; then echo wayland; else echo unknown; fi ;;
+  esac
+}
+if [ "$MODE" != remove ] && [ "$MODE" != help ] && [ "$(session_type)" = x11 ]; then
+  case "${LANG_SEL:-${LANGUAGE:-${LC_ALL:-${LC_MESSAGES:-$LANG}}}}" in
+    de*) L=de ;; es*) L=es ;; *) L=en ;;
+  esac
+  # shellcheck source=/dev/null
+  [ -f "$HERE/languages/$L.sh" ] && . "$HERE/languages/$L.sh"
+  S_WAYLAND_ONLY=${S_WAYLAND_ONLY:-"The Monterra Extension Suite needs the Wayland session of Cinnamon."}
+  if [ "$UI" = "zenity" ]; then
+    zenity --error --title="Monterra Extension Suite" --width=460 --text="$(echo -e "$S_WAYLAND_ONLY")" 2>/dev/null
+  else
+    echo -e "$S_WAYLAND_ONLY" >&2
+  fi
+  exit 3
+fi
+
 # With a graphical desktop: the setup assistant (like the one of the Monterra theme); it calls this
 # script again with --install=… / --remove=… to do the work. Without GTK: the simple dialogs.
 if [ "$UI" = "zenity" ] && [ "$CLASSIC" = 0 ] && [ -z "$MODE" ] && [ "$(id -u)" -ne 0 ] && \
@@ -172,15 +200,16 @@ PY
 # position on the primary monitor, in the coordinates Cinnamon stores desklets in:
 # Weather top right, To-Do below it, Notes to the left of Weather – so nothing overlaps
 place() {   # $1 = key -> "X Y" in Cinnamon's stage coordinates (the ones desklets are saved in)
-  python3 - "$1" "$WAYLAND" <<'PY' 2>/dev/null && return
+  python3 - "$1" <<'PY' 2>/dev/null && return
 import sys, json, gi
 from gi.repository import Gio, GLib
-key, wayland = sys.argv[1], sys.argv[2] == "1"
+key = sys.argv[1]
 
 def from_cinnamon():
-    """Primary screen and UI scale, straight from Cinnamon. Exact in every mode: X11 (also with
-    fractional scaling, where the stage is larger than the screen) and Wayland (logical pixels,
-    UI scale 1 – also at 125 % or 200 %). (Not GetMonitorWorkRect: it can take Cinnamon down.)"""
+    """Primary screen, all screens and the UI scale, straight from Cinnamon, in the coordinates
+    desklets are stored in. Wayland session with whole-number scaling (100 %, 200 %): screen
+    pixels and UI scale 1 or 2; with fractional scaling (125 % …): logical pixels, UI scale 1.
+    (Not GetMonitorWorkRect: it can take Cinnamon down.)"""
     bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
     code = ("(() => { let l = Main.layoutManager, m = l.primaryMonitor;"
             " return [m.x, m.y, m.width, m.height, global.ui_scale,"
@@ -193,21 +222,19 @@ def from_cinnamon():
     x, y, w, h, scale, screens = json.loads(out)
     return x, y, w, h, int(scale) or 1, screens
 
-def from_gdk():
+def from_gdk():                                      # Cinnamon not running: size from GTK
     gi.require_version("Gdk", "3.0")
     from gi.repository import Gdk
     d = Gdk.Display.get_default()
-    m = d.get_primary_monitor() or d.get_monitor(0)
-    g = m.get_geometry()
-    s = 1 if wayland else m.get_scale_factor()      # Wayland: Cinnamon works in logical pixels
-    return g.x * s, g.y * s, g.width * s, g.height * s, s, None
+    g = (d.get_primary_monitor() or d.get_monitor(0)).get_geometry()
+    return g.x, g.y, g.width, g.height, 1, None
 
 try:
     x, y, w, h, s, screens = from_cinnamon()
 except Exception:
     x, y, w, h, s, screens = from_gdk()
 old = key.startswith("old-")
-if old:                                              # where version 1.1.1 placed it (Gdk scale)
+if old:                    # where version 1.1.1 placed it: logical size × GTK scale (the 125 % bug)
     key = key[4:]
     try:
         gi.require_version("Gdk", "3.0")
@@ -249,17 +276,13 @@ else:
     }[key]
 print(int(max(x, pos[0])), int(max(y, pos[1])))
 PY
-  # fallback: screen width from xrandr
-  local w
-  w=$(xrandr --current 2>/dev/null | awk '/ primary /{split($4,a,"x"); print a[1]; exit}')
-  [ -z "$w" ] && w=$(xrandr --current 2>/dev/null | awk '/\*/{split($1,a,"x"); print a[1]; exit}')
-  [ -n "$w" ] && [ "$w" -gt 1000 ] 2>/dev/null || w=1400
+  # without Python/GTK: a screen 1920 px wide (logical) is the most common
   case "$1" in
-    weather) echo "$((w - 374)) 70" ;;
-    todo)    echo "$((w - 352)) 500" ;;
-    notes)   echo "$((w - 724)) 70" ;;
-    clock)   echo "$((w - 724)) 450" ;;
-    media)   echo "$((w - 1060)) 70" ;;
+    weather) echo "1496 70" ;;
+    todo)    echo "1496 500" ;;
+    notes)   echo "1100 70" ;;
+    clock)   echo "1100 450" ;;
+    media)   echo "704 70" ;;
   esac
 }
 
@@ -267,11 +290,6 @@ cinnamon_running() {
   dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus \
     org.freedesktop.DBus.NameHasOwner string:org.Cinnamon 2>/dev/null | grep -q "boolean true"
 }
-restart_cinnamon() {   # like Alt+F2 → r: windows stay open, the desktop reloads in a moment
-  dbus-send --session --dest=org.Cinnamon --type=method_call /org/Cinnamon \
-    org.Cinnamon.RestartCinnamon boolean:true >/dev/null 2>&1
-}
-RESTART_FLAG="${TMPDIR:-/tmp}/monterra-suite-restart-$$"
 RELOGIN_FLAG="${TMPDIR:-/tmp}/monterra-suite-relogin-$$"
 reload_xlet() {   # $1 = uuid
   dbus-send --session --dest=org.Cinnamon --type=method_call /org/Cinnamon \
@@ -322,10 +340,9 @@ install_one() {   # $1 = key, $2 = 1 to put it on the desktop; prints result lin
   fi
   if [ "${count:-0}" -gt 1 ]; then
     # Several copies on the desktop (two clocks, two lists …): Cinnamon's reload loses all of
-    # them until the next restart – so restart Cinnamon once at the end instead.
-    # Under Wayland Cinnamon cannot restart: the new version starts with the next login.
-    if [ "$RUNNING" = 1 ] && [ "$WAYLAND" = 1 ]; then : > "$RELOGIN_FLAG"
-    elif [ "$RUNNING" = 1 ]; then : > "$RESTART_FLAG"; fi
+    # them, and in the Wayland session Cinnamon cannot restart – the new version starts with
+    # the next login.
+    if [ "$RUNNING" = 1 ]; then : > "$RELOGIN_FLAG"; fi
   elif [ "${count:-0}" -gt 0 ]; then
     # reload twice: older versions unregistered the settings of the reloaded copy when they
     # were removed (the settings dialog then lost the widget until Cinnamon was restarted)
@@ -416,8 +433,6 @@ choose() {   # $1 = install | remove -> prints keys
 
 # ------------------------------------------------------------------ run
 RUNNING=0; cinnamon_running && RUNNING=1
-# Wayland session: Cinnamon cannot restart itself there (Alt+F2 → r does nothing either)
-WAYLAND=0; [ "${XDG_SESSION_TYPE:-}" = "wayland" ] && WAYLAND=1
 
 if [ -z "$MODE" ]; then
   if [ "$UI" = "zenity" ]; then
@@ -483,19 +498,13 @@ else
   for k in $SEL; do r=$(install_one "$k" "$PLACE"); echo "$r"; out="$out$r\n"; done
 fi
 
-if [ -e "$RESTART_FLAG" ]; then                 # several copies of a widget: reload the desktop once
-  rm -f "$RESTART_FLAG"
-  restart_cinnamon
-  sleep 3
-fi
 [ "$UI" = "zenity" ] || out=""                   # the terminal already shows the results
 msg="$(printf "$S_DONE_INSTALL" "$out")"
 msg="${msg/$'\n\n\n'/$'\n\n'}"
-if [ -e "$RELOGIN_FLAG" ]; then                 # Wayland, several copies of a widget updated
+if [ -e "$RELOGIN_FLAG" ]; then                 # several copies of a widget updated
   rm -f "$RELOGIN_FLAG"
   msg="$msg\n\n$S_RELOGIN"
   [ "$UI" = "zenity" ] || echo "ℹ $(echo -e "$S_RELOGIN" | tr '\n' ' ')"   # for the setup assistant
-elif [ "$RUNNING" = 1 ] && [ "$WAYLAND" = 1 ]; then msg="$msg\n\n$S_HINT_RELOGIN"
-elif [ "$RUNNING" = 1 ]; then msg="$msg\n\n$S_HINT_RESTART"; else msg="$msg\n\n$S_NO_CINNAMON"; fi
+elif [ "$RUNNING" = 1 ]; then msg="$msg\n\n$S_HINT_RELOGIN"; else msg="$msg\n\n$S_NO_CINNAMON"; fi
 say "$msg"
 exit 0

@@ -75,26 +75,20 @@ function readable(hex, maxLum = 0.29) {
     return toHex(c);
 }
 function decode(bytes) {
-    if (typeof TextDecoder !== "undefined") return new TextDecoder("utf-8").decode(bytes);
-    return imports.byteArray.toString(bytes);
+    return new TextDecoder("utf-8").decode(bytes);
 }
 
 // ---------------------------------------------------------------- input helpers
-// what kind of device produced the event: "pen", "eraser" or "mouse"
+// what kind of device produced the event: "pen", "eraser" or "mouse" (Wayland reports the
+// tablet tool with every event: its pen tip or its eraser end)
 function deviceKind(event) {
     try {
-        const tool = event.get_device_tool ? event.get_device_tool() : null;
+        const tool = event.get_device_tool();
         if (tool) {
             const t = tool.get_tool_type();
             if (t === Clutter.InputDeviceToolType.ERASER) return "eraser";
             if (t !== Clutter.InputDeviceToolType.MOUSE && t !== Clutter.InputDeviceToolType.LENS) return "pen";
         }
-    } catch (e) {}
-    try {
-        const dev = event.get_source_device();
-        const type = dev ? dev.get_device_type() : -1;
-        if (type === Clutter.InputDeviceType.ERASER_DEVICE) return "eraser";
-        if (type === Clutter.InputDeviceType.PEN_DEVICE || type === Clutter.InputDeviceType.TABLET_DEVICE) return "pen";
     } catch (e) {}
     return "mouse";
 }
@@ -275,7 +269,7 @@ const SizingMixin = {
             if (!this._root || !listActor.get_stage()) return GLib.SOURCE_REMOVE;
             try {
                 const mon = Main.layoutManager.findMonitorForActor(this._root);
-                const ws = (global.workspace_manager || global.screen).get_active_workspace();
+                const ws = global.workspace_manager.get_active_workspace();
                 const wa = ws.get_work_area_for_monitor(mon.index);
                 const px = this._basePx();
                 const [, y] = this._root.get_transformed_position();
@@ -642,8 +636,7 @@ class MonterraNotes extends Desklet.Desklet {
         try {
             GLib.mkdir_with_parents(GLib.path_get_dirname(path), 0o700);
             if (now) { GLib.file_set_contents(path, text); return; }
-            const bytes = new GLib.Bytes(typeof TextEncoder !== "undefined" ? new TextEncoder().encode(text)
-                                                                             : imports.byteArray.fromString(text));
+            const bytes = new GLib.Bytes(new TextEncoder().encode(text));
             Gio.File.new_for_path(path).replace_contents_bytes_async(bytes, null, false,
                 Gio.FileCreateFlags.REPLACE_DESTINATION, null, (file, res) => {
                     try { file.replace_contents_finish(res); }

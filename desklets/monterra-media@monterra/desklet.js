@@ -73,8 +73,7 @@ function readable(hex, maxLum = 0.29) {
     return toHex(c);
 }
 function decode(bytes) {
-    if (typeof TextDecoder !== "undefined") return new TextDecoder("utf-8").decode(bytes);
-    return imports.byteArray.toString(bytes);
+    return new TextDecoder("utf-8").decode(bytes);
 }
 
 const MAX_NUMBER = 10;      // number buttons 1–10 for season, disc and episode
@@ -328,7 +327,7 @@ const SizingMixin = {
             if (!this._root || !listActor.get_stage()) return GLib.SOURCE_REMOVE;
             try {
                 const mon = Main.layoutManager.findMonitorForActor(this._root);
-                const ws = (global.workspace_manager || global.screen).get_active_workspace();
+                const ws = global.workspace_manager.get_active_workspace();
                 const wa = ws.get_work_area_for_monitor(mon.index);
                 const px = this._basePx();
                 const [, y] = this._root.get_transformed_position();
@@ -686,8 +685,7 @@ class MonterraMedia extends Desklet.Desklet {
         try {
             GLib.mkdir_with_parents(GLib.path_get_dirname(path), 0o700);
             if (now) { GLib.file_set_contents(path, text); return; }
-            const bytes = new GLib.Bytes(typeof TextEncoder !== "undefined" ? new TextEncoder().encode(text)
-                                                                             : imports.byteArray.fromString(text));
+            const bytes = new GLib.Bytes(new TextEncoder().encode(text));
             Gio.File.new_for_path(path).replace_contents_bytes_async(bytes, null, false,
                 Gio.FileCreateFlags.REPLACE_DESTINATION, null, (file, res) => {
                     try { file.replace_contents_finish(res); }
@@ -813,7 +811,7 @@ class MonterraMedia extends Desklet.Desklet {
         entry.style = `caret-color: ${this._v.ink}; selection-background-color: ${rgba(this._v.ink, 0.30)};`;
         const ct = entry.clutter_text;
         // only typing in this very entry counts: when the list is drawn again, the old entry gets its
-        // hint back as text (Cinnamon 6.0) – that must not end up in the next task
+        // hint back as text – that must not end up in the next task
         ct.connect("text-changed", () => { if (this._editing === ed && ct.has_key_focus()) ed.text = ct.get_text(); });
         ct.connect("activate", () => this._commitEdit());
         ct.connect("key-press-event", (a, event) => {

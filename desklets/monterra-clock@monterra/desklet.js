@@ -138,7 +138,7 @@ function zoneForCity(text) {
             try {
                 const [ok, bytes] = GLib.file_get_contents(file);
                 if (!ok) continue;
-                const text = typeof TextDecoder !== "undefined" ? new TextDecoder().decode(bytes) : imports.byteArray.toString(bytes);
+                const text = new TextDecoder().decode(bytes);
                 for (const line of text.split("\n")) {
                     if (!line || line[0] === "#") continue;
                     const id = line.split("\t")[2];
@@ -318,7 +318,7 @@ const SizingMixin = {
             if (!this._root || !listActor.get_stage()) return GLib.SOURCE_REMOVE;
             try {
                 const mon = Main.layoutManager.findMonitorForActor(this._root);
-                const ws = (global.workspace_manager || global.screen).get_active_workspace();
+                const ws = global.workspace_manager.get_active_workspace();
                 const wa = ws.get_work_area_for_monitor(mon.index);
                 const px = this._basePx();
                 const [, y] = this._root.get_transformed_position();

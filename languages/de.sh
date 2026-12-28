@@ -52,8 +52,11 @@ S_R_FAILED="✗ %s: fehlgeschlagen"
 
 S_DONE_INSTALL="Fertig!\n\n%s\nEinstellungen: Rechtsklick auf ein Widget → Konfigurieren …\nBreite und Höhe: eine Kante des Widgets mit der Maus ziehen. Alles größer: Strg + Mausrad.\nWeitere Widgets: Rechtsklick auf den Schreibtisch → Desklets hinzufügen."
 S_DONE_REMOVE="Fertig!\n\n%s\nDeine Listen und Notizen liegen weiterhin in\n~/.local/share/monterra-todo/, ~/.local/share/monterra-notes/ und ~/.local/share/monterra-media/."
-S_HINT_RESTART="Falls ein Widget nicht sofort erscheint: Alt+F2, dann r und Eingabe."
-S_RELOGIN="Einige Widgets liegen mehrfach auf dem Schreibtisch. In einer Wayland-Sitzung kann Cinnamon sie jetzt nicht neu laden – die neue Version startet nach dem Ab- und wieder Anmelden."
+S_WAYLAND_ONLY="Die Monterra Extension Suite ist für die Wayland-Sitzung von Cinnamon (Linux Mint 27) gemacht und unterstützt X11 nicht.
+
+Bitte abmelden, im Anmeldebildschirm „Cinnamon (Wayland)“ wählen und den Installer erneut starten.
+Installierte Widgets entfernen geht auch hier: bash install.sh --remove=all"
+S_RELOGIN="Einige Widgets liegen mehrfach auf dem Schreibtisch. Cinnamon kann sie jetzt nicht neu laden – die neue Version startet nach dem Ab- und wieder Anmelden."
 S_HINT_RELOGIN="Falls ein Widget nicht sofort erscheint: einmal ab- und wieder anmelden."
 
 S_PROMPT_CHOICE="Auswahl (Enter = %s): "
@@ -99,7 +102,7 @@ S_W_QUIT_Q="Die Installation läuft noch. Trotzdem beenden?"
 S_W_PICK_ONE="Bitte mindestens ein Widget auswählen."
 S_W_BADGE_NEW="Neu"
 
-S_HELP="Monterra Extension Suite – Installer
+S_HELP="Monterra Extension Suite – Installer (für die Wayland-Sitzung von Cinnamon)
 
   bash install.sh                      geführte Installation (Fenster oder Terminal)
   bash install.sh --install=LISTE      ohne Fragen installieren/aktualisieren

@@ -6,15 +6,17 @@ Five desktop widgets (Cinnamon desklets) in the **Monterra** style: a card in th
 
 ![Monterra Extension Suite](previews/monterra-extension-suite.jpg)
 
+> **Only for Linux Mint 27 Cinnamon (Wayland).** All apps of the Monterra series are developed and optimised exclusively for Linux Mint 27 Cinnamon (Wayland). There is no X11 support any more.
+
 | Widget | What it does |
 |---|---|
-| **Monterra Weather** 1.5.1 | Current weather, hourly forecast and 5-day forecast with temperature bars. Data from Open-Meteo – free, no account, no API key. |
-| **Monterra To-Do** 1.3.1 | A task list to tick off. Several lists side by side ("Shopping", "Project" …). |
-| **Monterra Notes** 1.1.1 | Notes typed or **handwritten** – with a graphics tablet, pen pressure and the pen's eraser end. |
-| **Monterra Clock** 1.1.1 | Time and date – digital or analog, on a card or **transparent** right on the wallpaper, optionally with a month calendar or another time zone. |
-| **Monterra Media Reminder** 1.2.1 | Remembers season, disc and episode for each series you watch on DVD, Blu-ray or a streaming service – one click on the numbers 1–10. |
+| **Monterra Weather** 1.6.0 | Current weather, hourly forecast and 5-day forecast with temperature bars. Data from Open-Meteo – free, no account, no API key. |
+| **Monterra To-Do** 1.4.0 | A task list to tick off. Several lists side by side ("Shopping", "Project" …). |
+| **Monterra Notes** 1.2.0 | Notes typed or **handwritten** – with a graphics tablet, pen pressure and the pen's eraser end. |
+| **Monterra Clock** 1.2.0 | Time and date – digital or analog, on a card or **transparent** right on the wallpaper, optionally with a month calendar or another time zone. |
+| **Monterra Media Reminder** 1.3.0 | Remembers season, disc and episode for each series you watch on DVD, Blu-ray or a streaming service – one click on the numbers 1–10. |
 
-Made for Linux Mint 22.x (Cinnamon 6.6) and Linux Mint 27 (Cinnamon 6.8) – in the X11 and in the Wayland session; runs on Cinnamon 5.8 and later. Sharp on 4K: every widget scales from 50 to 300 %.
+Made for the **Wayland session** of Linux Mint 27 (Cinnamon 6.8). X11 sessions are not supported – the installer stops there. Sharp on 4K: every widget scales from 50 to 300 %.
 
 ## Gallery
 
@@ -96,7 +98,22 @@ previews/             screenshots
 
 ## How the suite was made
 
-The widgets were developed with the help of an AI assistant (Claude by Anthropic). I decided what they should do and look like, tested every part on my own machines with Linux Mint 22.3 / Cinnamon 6.6 and fixed the bugs that came up. All code is open source under the GPL-3.0 – you can read, change and share every line. Bug reports and pull requests are welcome.
+The widgets were developed with the help of an AI assistant (Claude by Anthropic). I decided what they should do and look like, tested every part on my own machines and fixed the bugs that came up. All code is open source under the GPL-3.0 – you can read, change and share every line. Bug reports and pull requests are welcome.
+
+## The Monterra series
+
+One look for the whole desktop. The other apps of the series:
+
+| App | What it is |
+|---|---|
+| **[Monterra](https://github.com/planetblogger/Monterra)** | The theme itself: light and dark, dock, menu bar, 13 accent colours, icons and wallpapers |
+| **[Monterra Files](https://github.com/planetblogger/Monterra-Files)** | File manager with five views, quick preview, two panes and tags |
+| **[Monterra Disc Player](https://github.com/planetblogger/Monterra-Disc-Player)** | DVD and Blu-ray player with disc menus |
+| **[Monterra Analog Audio Recorder](https://github.com/planetblogger/Monterra-Analog-Audio-Recorder)** | Plays and records vinyl, cassettes and tapes, with VU meters |
+| **Monterra Wallpaper Pack (4-Seasons)** | Eight 4K wallpapers with gentle motion, also for lock and login screen |
+| **[Monterra Cleaner](https://github.com/planetblogger/Monterra-Cleaner)** | Safely removes what programs leave behind |
+
+![The Monterra series](previews/monterra-series.jpg)
 
 ## License
 

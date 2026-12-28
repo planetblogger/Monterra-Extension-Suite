@@ -116,9 +116,7 @@ function readable(hex, maxLum = 0.29) {
 }
 function deg(v) { const n = Math.round(v); return (n < 0 ? "\u2212" + -n : String(n)) + "°"; }
 function decode(bytes) {
-    const data = bytes.get_data ? bytes.get_data() : bytes;
-    if (typeof TextDecoder !== "undefined") return new TextDecoder("utf-8").decode(data);
-    return imports.byteArray.toString(data);
+    return new TextDecoder("utf-8").decode(bytes.get_data ? bytes.get_data() : bytes);
 }
 function timeZoneCity() {
     let id = "";
@@ -294,7 +292,7 @@ const SizingMixin = {
             if (!this._root || !listActor.get_stage()) return GLib.SOURCE_REMOVE;
             try {
                 const mon = Main.layoutManager.findMonitorForActor(this._root);
-                const ws = (global.workspace_manager || global.screen).get_active_workspace();
+                const ws = global.workspace_manager.get_active_workspace();
                 const wa = ws.get_work_area_for_monitor(mon.index);
                 const px = this._basePx();
                 const [, y] = this._root.get_transformed_position();

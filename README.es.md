@@ -6,15 +6,17 @@ Cinco widgets de escritorio (desklets de Cinnamon) con el estilo **Monterra**: u
 
 ![Monterra Extension Suite](previews/monterra-extension-suite.jpg)
 
+> **Solo para Linux Mint 27 Cinnamon (Wayland).** Todas las aplicaciones de la serie Monterra se han desarrollado y optimizado exclusivamente para Linux Mint 27 Cinnamon (Wayland). X11 ya no es compatible.
+
 | Widget | Qué hace |
 |---|---|
-| **Monterra Tiempo** 1.5.1 | Tiempo actual, previsión por horas y de 5 días con barras de temperatura. Datos de Open-Meteo: gratis, sin cuenta, sin clave API. |
-| **Monterra Tareas** 1.3.1 | Lista de tareas para marcar. Varias listas a la vez («Compra», «Proyecto»…). |
-| **Monterra Notas** 1.1.1 | Notas con el teclado o **a mano**: con tableta gráfica, presión del lápiz y el extremo borrador del lápiz. |
-| **Monterra Reloj** 1.1.1 | Hora y fecha – digital o analógico, en una tarjeta o **transparente** sobre el fondo de escritorio, opcionalmente con calendario del mes u otra zona horaria. |
-| **Monterra Media Reminder** 1.2.1 | Recuerda temporada, disco y episodio de cada serie que ves en DVD, Blu-ray o en un servicio de streaming – un clic en los números del 1 al 10. |
+| **Monterra Tiempo** 1.6.0 | Tiempo actual, previsión por horas y de 5 días con barras de temperatura. Datos de Open-Meteo: gratis, sin cuenta, sin clave API. |
+| **Monterra Tareas** 1.4.0 | Lista de tareas para marcar. Varias listas a la vez («Compra», «Proyecto»…). |
+| **Monterra Notas** 1.2.0 | Notas con el teclado o **a mano**: con tableta gráfica, presión del lápiz y el extremo borrador del lápiz. |
+| **Monterra Reloj** 1.2.0 | Hora y fecha – digital o analógico, en una tarjeta o **transparente** sobre el fondo de escritorio, opcionalmente con calendario del mes u otra zona horaria. |
+| **Monterra Media Reminder** 1.3.0 | Recuerda temporada, disco y episodio de cada serie que ves en DVD, Blu-ray o en un servicio de streaming – un clic en los números del 1 al 10. |
 
-Pensado para Linux Mint 22.x (Cinnamon 6.6) y Linux Mint 27 (Cinnamon 6.8), en la sesión X11 y en la sesión Wayland; funciona desde Cinnamon 5.8. Nítido en 4K: cada widget se escala del 50 al 300 %.
+Pensado para la **sesión Wayland** de Linux Mint 27 (Cinnamon 6.8). Las sesiones X11 no son compatibles: el instalador se detiene ahí. Nítido en 4K: cada widget se escala del 50 al 300 %.
 
 ## Galería
 
@@ -96,7 +98,22 @@ previews/             capturas de pantalla
 
 ## Cómo se hizo
 
-Los widgets se desarrollaron con la ayuda de un asistente de IA (Claude, de Anthropic). Yo decidí qué debían hacer y cómo debían verse, los probé en mis propios equipos con Linux Mint 22.3 / Cinnamon 6.6 y corregí los errores que aparecieron. Todo el código es abierto bajo la GPL-3.0: puedes leer, modificar y compartir cada línea. Los informes de errores y las pull requests son bienvenidos.
+Los widgets se desarrollaron con la ayuda de un asistente de IA (Claude, de Anthropic). Yo decidí qué debían hacer y cómo debían verse, los probé en mis propios equipos y corregí los errores que aparecieron. Todo el código es abierto bajo la GPL-3.0: puedes leer, modificar y compartir cada línea. Los informes de errores y las pull requests son bienvenidos.
+
+## La serie Monterra
+
+Un mismo estilo para todo el escritorio. Las demás aplicaciones de la serie:
+
+| App | Qué es |
+|---|---|
+| **[Monterra](https://github.com/planetblogger/Monterra)** | El tema: claro y oscuro, dock, barra de menús, 13 colores de acento, iconos y fondos |
+| **[Monterra Files](https://github.com/planetblogger/Monterra-Files)** | Gestor de archivos con cinco vistas, vista previa rápida, dos paneles y etiquetas |
+| **[Monterra Disc Player](https://github.com/planetblogger/Monterra-Disc-Player)** | Reproductor de DVD y Blu-ray con menús de disco |
+| **[Monterra Analog Audio Recorder](https://github.com/planetblogger/Monterra-Analog-Audio-Recorder)** | Reproduce y graba vinilos, casetes y cintas, con vúmetros |
+| **Monterra Wallpaper Pack (4-Seasons)** | Ocho fondos 4K con movimiento suave, también para bloqueo e inicio de sesión |
+| **[Monterra Cleaner](https://github.com/planetblogger/Monterra-Cleaner)** | Elimina sin riesgo lo que dejan los programas |
+
+![La serie Monterra](previews/monterra-series.jpg)
 
 ## Licencia
 

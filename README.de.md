@@ -6,15 +6,17 @@ Fünf Schreibtisch-Widgets (Cinnamon-Desklets) im **Monterra**-Stil: eine Karte 
 
 ![Monterra Extension Suite](previews/monterra-extension-suite.jpg)
 
+> **Nur für Linux Mint 27 Cinnamon (Wayland).** Alle Apps der Monterra-Serie sind ausschließlich für Linux Mint 27 Cinnamon (Wayland) entwickelt und optimiert. Es gibt keinen X11-Support mehr.
+
 | Widget | Was es kann |
 |---|---|
-| **Monterra Wetter** 1.5.1 | Aktuelles Wetter, stündliche Vorhersage und 5-Tage-Vorhersage mit Temperaturbalken. Daten von Open-Meteo – kostenlos, ohne Konto, ohne API-Schlüssel. |
-| **Monterra To-Do** 1.3.1 | Aufgabenliste zum Abhaken. Mehrere Listen nebeneinander („Einkauf“, „Projekt“ …). |
-| **Monterra Notizen** 1.1.1 | Notizen getippt oder **handschriftlich** – mit Grafiktablett, Stiftdruck und Radierer-Ende des Stifts. |
-| **Monterra Uhr** 1.1.1 | Uhrzeit und Datum – digital oder analog, auf einer Karte oder **transparent** direkt auf dem Hintergrundbild, wahlweise mit Monatskalender oder anderer Zeitzone. |
-| **Monterra Media Reminder** 1.2.1 | Merkt sich Staffel, Disc und Folge jeder Serie, die du auf DVD, Blu-ray oder bei einem Streaming-Dienst schaust – ein Klick auf die Zahlen 1–10. |
+| **Monterra Wetter** 1.6.0 | Aktuelles Wetter, stündliche Vorhersage und 5-Tage-Vorhersage mit Temperaturbalken. Daten von Open-Meteo – kostenlos, ohne Konto, ohne API-Schlüssel. |
+| **Monterra To-Do** 1.4.0 | Aufgabenliste zum Abhaken. Mehrere Listen nebeneinander („Einkauf“, „Projekt“ …). |
+| **Monterra Notizen** 1.2.0 | Notizen getippt oder **handschriftlich** – mit Grafiktablett, Stiftdruck und Radierer-Ende des Stifts. |
+| **Monterra Uhr** 1.2.0 | Uhrzeit und Datum – digital oder analog, auf einer Karte oder **transparent** direkt auf dem Hintergrundbild, wahlweise mit Monatskalender oder anderer Zeitzone. |
+| **Monterra Media Reminder** 1.3.0 | Merkt sich Staffel, Disc und Folge jeder Serie, die du auf DVD, Blu-ray oder bei einem Streaming-Dienst schaust – ein Klick auf die Zahlen 1–10. |
 
-Gemacht für Linux Mint 22.x (Cinnamon 6.6) und Linux Mint 27 (Cinnamon 6.8) – in der X11- und in der Wayland-Sitzung; läuft ab Cinnamon 5.8. Scharf auf 4K: Jedes Widget lässt sich von 50 bis 300 % skalieren.
+Gemacht für die **Wayland-Sitzung** von Linux Mint 27 (Cinnamon 6.8). X11-Sitzungen werden nicht unterstützt – der Installer bricht dort ab. Scharf auf 4K: Jedes Widget lässt sich von 50 bis 300 % skalieren.
 
 ## Ansichten
 
@@ -96,7 +98,22 @@ previews/             Bildschirmfotos
 
 ## Entstehung
 
-Die Widgets wurden mit Hilfe eines KI-Assistenten (Claude von Anthropic) entwickelt. Ich habe festgelegt, was sie können und wie sie aussehen sollen, jeden Teil auf meinen eigenen Rechnern mit Linux Mint 22.3 / Cinnamon 6.6 getestet und die dabei gefundenen Fehler behoben. Der gesamte Code ist Open Source unter der GPL-3.0 – jede Zeile lässt sich lesen, ändern und weitergeben. Fehlerberichte und Pull Requests sind willkommen.
+Die Widgets wurden mit Hilfe eines KI-Assistenten (Claude von Anthropic) entwickelt. Ich habe festgelegt, was sie können und wie sie aussehen sollen, jeden Teil auf meinen eigenen Rechnern getestet und die dabei gefundenen Fehler behoben. Der gesamte Code ist Open Source unter der GPL-3.0 – jede Zeile lässt sich lesen, ändern und weitergeben. Fehlerberichte und Pull Requests sind willkommen.
+
+## Die Monterra-Serie
+
+Ein Look für den ganzen Desktop. Die anderen Apps der Serie:
+
+| App | Was es ist |
+|---|---|
+| **[Monterra](https://github.com/planetblogger/Monterra)** | Das Theme selbst: hell und dunkel, Dock, Menüleiste, 13 Akzentfarben, Symbole und Hintergründe |
+| **[Monterra Files](https://github.com/planetblogger/Monterra-Files)** | Dateimanager mit fünf Ansichten, Schnellvorschau, zwei Bereichen und Tags |
+| **[Monterra Disc Player](https://github.com/planetblogger/Monterra-Disc-Player)** | DVD- und Blu-ray-Player mit Disc-Menüs |
+| **[Monterra Analog Audio Recorder](https://github.com/planetblogger/Monterra-Analog-Audio-Recorder)** | Spielt Schallplatten, Kassetten und Tonbänder ab und nimmt sie auf, mit VU-Metern |
+| **Monterra Wallpaper Pack (4-Seasons)** | Acht 4K-Hintergründe mit ruhiger Bewegung, auch für Sperr- und Anmeldebildschirm |
+| **[Monterra Cleaner](https://github.com/planetblogger/Monterra-Cleaner)** | Entfernt gefahrlos, was Programme zurücklassen |
+
+![Die Monterra-Serie](previews/monterra-series.jpg)
 
 ## Lizenz
 
