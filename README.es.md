@@ -108,6 +108,7 @@ Un mismo estilo para todo el escritorio. Las demás aplicaciones de la serie:
 |---|---|
 | **[Monterra](https://github.com/planetblogger/Monterra)** | El tema: claro y oscuro, dock, barra de menús, 13 colores de acento, iconos y fondos |
 | **[Monterra Files](https://github.com/planetblogger/Monterra-Files)** | Gestor de archivos con cinco vistas, vista previa rápida, dos paneles y etiquetas |
+| **[Monterra AVision Center](https://github.com/planetblogger/Monterra-AVision-Center)** | Centro multimedia para imágenes, vídeos, música, radio web, IPTV, YouTube y mediatecas |
 | **[Monterra Disc Player](https://github.com/planetblogger/Monterra-Disc-Player)** | Reproductor de DVD y Blu-ray con menús de disco |
 | **[Monterra Analog Audio Recorder](https://github.com/planetblogger/Monterra-Analog-Audio-Recorder)** | Reproduce y graba vinilos, casetes y cintas, con vúmetros |
 | **[Monterra Wallpaper Pack (4-Seasons)](https://github.com/planetblogger/Monterra-Wallpaper-Pack-4-Seasons)** | Ocho fondos 4K con movimiento suave, también para bloqueo e inicio de sesión |
